@@ -3984,6 +3984,8 @@
         @include('components.aplikasi')
     @endif
 
+    @include('components.layanan')
+
 
     {{-- ════ PREMIUM GALLERY & TESTIMONIALS CSS ════ --}}
     <style>

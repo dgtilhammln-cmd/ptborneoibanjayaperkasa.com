@@ -37,6 +37,33 @@ class DatabaseSeeder extends Seeder
             PjeArticleSeeder::class,
         ]);
 
+        // ── Kategori Jasa Fabrikasi Logam (PT BIJP Compro) ──────────
+        $jasaCategories = [
+            [
+                'slug'        => 'jasa-potong-logam',
+                'name'        => 'Jasa Potong Material Logam',
+                'description' => 'Pemotongan plat dan material logam secara presisi sesuai ukuran, gambar kerja, dan spesifikasi kontrak industri.',
+            ],
+            [
+                'slug'        => 'jasa-plong-logam',
+                'name'        => 'Jasa Plong (Punching Logam)',
+                'description' => 'Pelubangan plat dan komponen logam dengan tingkat akurasi konsisten untuk produksi massal maupun pesanan custom.',
+            ],
+            [
+                'slug'        => 'jasa-tekuk-logam',
+                'name'        => 'Jasa Tekuk (Bending Presisi)',
+                'description' => 'Pembentukan sudut dan lipatan plat logam yang rapi dan presisi untuk bracket, part pagar, dan komponen manufaktur.',
+            ],
+            [
+                'slug'        => 'jasa-swaging-pipa',
+                'name'        => 'Jasa Swaging & Tiruskan Pipa',
+                'description' => 'Pembentukan dan penirusan diameter ujung pipa secara presisi untuk kebutuhan sambungan pipa industri dan konstruksi.',
+            ],
+        ];
+        foreach ($jasaCategories as $jCat) {
+            \App\Models\ServiceCategory::updateOrCreate(['slug' => $jCat['slug']], $jCat);
+        }
+
         // ── Admin users are seeded via AdminUserSeeder (called above) ─
 
         // ── WA Settings ─────────────────────────────────────────────
