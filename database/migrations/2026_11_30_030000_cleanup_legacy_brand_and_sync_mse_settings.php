@@ -183,7 +183,7 @@ return new class extends Migration
                 'name'       => 'Ir. Bambang Trihatmojo',
                 'company'    => 'PT. Krakatau Steel Tbk',
                 'position'   => 'Maintenance Manager',
-                'content'    => 'PT. Mardika Sarana Engineering telah menjadi mitra andalan kami dalam purifikasi oli trafo secara online. Pekerjaan terlaksana tepat waktu tanpa ada downtime pada lini produksi baja kami.',
+                'content'    => 'PT. Borneotelah menjadi mitra andalan kami dalam purifikasi oli trafo secara online. Pekerjaan terlaksana tepat waktu tanpa ada downtime pada lini produksi baja kami.',
                 'rating'     => 5,
                 'is_active'  => 1,
                 'order'      => 1,
