@@ -193,9 +193,7 @@
         <div class="bijp-testi-inner">
             <div class="bijp-testi-top" data-aos="fade-up">
                 <h2 class="bijp-testi-headline">
-                    Kepercayaan Mitra &amp; Klien<br>
-                    atas Presisi, Kualitas, dan<br>
-                    Ketepatan Pengiriman Kami
+                    Kepuasan Pelanggan Kami
                 </h2>
 
                 <div class="bijp-testi-google-pill" aria-label="Rating Google 5.0 dari 5">
