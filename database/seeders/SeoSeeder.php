@@ -90,7 +90,7 @@ class SeoSeeder extends Seeder
             'seo_business_type'   => '["LocalBusiness", "WholesaleStore", "GeneralContractor"]',
             'seo_price_range'     => 'Rp10.000 - Rp500.000.000',
             'seo_area_served'     => 'Sidoarjo, Surabaya, Jawa Timur, Jakarta, Jawa Barat, Jawa Tengah, Kalimantan, Sulawesi, Seluruh Indonesia',
-            'seo_slogan'          => 'Presisi Manufaktur Logam, Kualitas Tanpa Kompromi',
+            'seo_slogan'          => 'Manufaktur Logam, Kualitas Tanpa Kompromi',
             'seo_founding_date'   => '2007',
             'seo_founder_name'    => 'P. Mashudi',
             'company_legal_name'  => 'PT Borneo Iban Jaya Perkasa',

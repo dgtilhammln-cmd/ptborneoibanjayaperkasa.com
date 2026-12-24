@@ -18,7 +18,7 @@ class HeroSlideSeeder extends Seeder
 
         $slides = [
             [
-                'title'        => "Presisi Manufaktur Logam,\nKualitas Tanpa Kompromi",
+                'title'        => "Manufaktur Logam,\nKualitas Tanpa Kompromi",
                 'subtitle'     => 'PT Borneo Iban Jaya Perkasa',
                 'description'  => 'Perusahaan kontraktor industri, perdagangan, dan jasa fabrikasi logam terpercaya sejak 2007 dengan legalitas resmi dan standar mutu terjaga.',
                 'tags'         => 'Seal Spacer, Long Screw, Bracket TV, Pedal Rem, Fabrikasi Logam',
