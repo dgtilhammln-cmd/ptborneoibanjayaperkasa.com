@@ -4989,36 +4989,36 @@
                 }
 
                 .pje-cov-header {
-                    text-align: center;
-                    max-width: 760px;
-                    margin: 0 auto 2.5rem;
+                    display: grid;
+                    grid-template-columns: 1fr 340px;
+                    gap: 2rem;
+                    align-items: start;
+                    margin-bottom: 3rem;
                 }
 
-                .pje-cov-watermark {
-                    text-align: center;
-                    font-size: clamp(3.25rem, 9vw, 6.5rem);
-                    font-weight: 700;
-                    letter-spacing: -0.04em;
-                    line-height: 0.92;
+                .pje-cov-title {
+                    font-size: clamp(1.6rem, 2.9vw, 2.35rem);
+                    font-weight: 500;
+                    line-height: 1.2;
+                    letter-spacing: -0.02em;
+                    color: #0F172A;
                     margin: 0;
-                    color: #0F172A;
-                    user-select: none;
-                    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 20%, rgba(0, 0, 0, 0.1) 95%);
-                    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 20%, rgba(0, 0, 0, 0.1) 95%);
-                }
-
-                .pje-cov-subtitle {
-                    font-size: 1.15rem;
-                    font-weight: 600;
-                    color: #0F172A;
-                    margin: 0.75rem 0 0.45rem;
                 }
 
                 .pje-cov-desc {
-                    font-size: 0.95rem;
+                    font-size: 0.82rem;
+                    line-height: 1.58;
                     color: #64748B;
-                    line-height: 1.6;
                     margin: 0;
+                    padding-top: 0.25rem;
+                }
+
+                @media (max-width: 1024px) {
+                    .pje-cov-header {
+                        grid-template-columns: 1fr;
+                        gap: 0.85rem;
+                        margin-bottom: 2.25rem;
+                    }
                 }
 
                 .pje-cov-stats {
@@ -5277,10 +5277,9 @@
 
             <div class="pje-cov-inner">
                 <div class="pje-cov-header" data-aos="fade-up">
-                    <h2 class="pje-cov-watermark" aria-label="Jangkauan Nasional">Jangkauan</h2>
-                    <p class="pje-cov-subtitle">
+                    <h2 class="pje-cov-title">
                         {!! nl2br(e($settings['kota_section_title'] ?? 'Melayani Kemitraan Industri & Perdagangan Nasional')) !!}
-                    </p>
+                    </h2>
                     <p class="pje-cov-desc">
                         {{ $settings['kota_section_desc'] ?? $companyName . ' berbasis di Waru, Sidoarjo dan siap memenuhi kebutuhan kontrak industri, distribusi produk perdagangan, serta jasa fabrikasi logam ke seluruh Indonesia.' }}
                     </p>
