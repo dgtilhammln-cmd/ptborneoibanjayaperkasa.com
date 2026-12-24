@@ -249,36 +249,43 @@ class DatabaseSeeder extends Seeder
         // ── MCP Server Settings & Tokens ─────────────────────────────
         $this->call(McpSeeder::class);
 
-        // ── Testimonials ─────────────────────────────────────────────
+        // ── Testimonials (5 Testimoni PT Borneo Iban Jaya Perkasa) ───
         Testimonial::truncate();
         Testimonial::insert([
             [
-                'name'=>'PT Kartika Sari Mulia',
-                'company'=>'Dealer & Bengkel Otomotif',
-                'position'=>'Workshop Operations',
-                'content'=>'Instalasi two post lift dan peralatan bengkel oleh tim Panca Jaya Equipment berjalan rapi, aman, dan disertai pelatihan operasional yang jelas untuk mekanik kami.',
+                'name'=>'Mitra Kontrak Industri',
+                'company'=>'Manufaktur Jawa Timur',
+                'position'=>'Procurement Manager',
+                'content'=>'Produksi Seal Spacer dan Long Screw sesuai surat kontrak selalu presisi, rapi, dan tepat jadwal pengiriman.',
                 'rating'=>5,'is_active'=>1,'order'=>1,'created_at'=>now(),'updated_at'=>now()
             ],
             [
-                'name'=>'Shell Quick Workshop',
-                'company'=>'Shell Oil Change Express',
-                'position'=>'Service Station Partner',
-                'content'=>'Panca Jaya Equipment menyediakan peralatan service station yang handal dengan dukungan teknis dan ketersediaan suku cadang yang terjamin.',
+                'name'=>'Distributor Perdagangan',
+                'company'=>'Surabaya & Sidoarjo',
+                'position'=>'Supply Partner',
+                'content'=>'Kualitas Bracket TV, Bracket AC, dan perkakas dari PT Borneo Iban Jaya Perkasa konsisten dengan harga yang sangat kompetitif.',
                 'rating'=>5,'is_active'=>1,'order'=>2,'created_at'=>now(),'updated_at'=>now()
             ],
             [
-                'name'=>'Institusi Pendidikan Kejuruan',
-                'company'=>'SMK & Lembaga Pelatihan Otomotif',
-                'position'=>'Kepala Program Keahlian',
-                'content'=>'Peralatan praktik otomotif dan engine trainer dari PJE sangat membantu meningkatkan kompetensi siswa sesuai standar bengkel modern.',
+                'name'=>'Bengkel & Part Otomotif',
+                'company'=>'Jawa Timur',
+                'position'=>'Purchasing Lead',
+                'content'=>'Pedal rem belakang, pangkon plat nomor, dan kunci busi selalu kokoh dan siap memenuhi kebutuhan stok rutin kami.',
                 'rating'=>5,'is_active'=>1,'order'=>3,'created_at'=>now(),'updated_at'=>now()
             ],
             [
-                'name'=>'Bengkel Tyre & Spooring',
-                'company'=>'Surabaya & Jawa Timur',
-                'position'=>'Owner & Kepala Bengkel',
-                'content'=>'Mesin tyre changer, wheel balancer, dan spooring 3D dari Panca Jaya Equipment sangat presisi dan mempercepat pengerjaan servis ban harian kami.',
+                'name'=>'Kontraktor Konstruksi',
+                'company'=>'Sidoarjo',
+                'position'=>'Project Coordinator',
+                'content'=>'Jasa potong, plong, tekuk, dan swaging pipa sangat membantu mempercepat fabrikasi part pagar dan komponen proyek kami.',
                 'rating'=>5,'is_active'=>1,'order'=>4,'created_at'=>now(),'updated_at'=>now()
+            ],
+            [
+                'name'=>'Produsen Audio & Custom',
+                'company'=>'Indonesia',
+                'position'=>'Production Owner',
+                'content'=>'Pengerjaan grill speaker, terminal salon, dan pesanan custom logam selalu responsif dengan hasil akhir yang presisi.',
+                'rating'=>5,'is_active'=>1,'order'=>5,'created_at'=>now(),'updated_at'=>now()
             ],
         ]);
     }
