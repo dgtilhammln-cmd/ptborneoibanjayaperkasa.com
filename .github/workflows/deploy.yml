@@ -57,7 +57,7 @@ jobs:
         script: |
           cd /home/u664715641
 
-          for DIR in domains/pancajayaequipment.hvmdigital.id; do
+          for DIR in domains/ptborneoibanjayaperkasa.hvmdigital.id; do
             if [ -d "$DIR" ]; then
               echo "=== Deploying to $DIR ==="
               tar -xzf deploy_patch.tar.gz -C "$DIR/" 2>&1 || true

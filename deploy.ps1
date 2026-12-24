@@ -1,5 +1,5 @@
-# ============================================================
-# DEPLOY SCRIPT — pancajayaequipment.hvmdigital.id
+﻿# ============================================================
+# DEPLOY SCRIPT — ptborneoibanjayaperkasa.hvmdigital.id
 # Cara pakai: ./deploy
 # ============================================================
 
@@ -9,7 +9,7 @@ $SSH_USER = "u664715641"
 
 Write-Host ""
 Write-Host "==============================================" -ForegroundColor Cyan
-Write-Host "  DEPLOY - pancajayaequipment.hvmdigital.id" -ForegroundColor Cyan
+Write-Host "  DEPLOY - ptborneoibanjayaperkasa.hvmdigital.id" -ForegroundColor Cyan
 Write-Host "==============================================" -ForegroundColor Cyan
 Write-Host ""
 
@@ -37,8 +37,8 @@ Write-Host "[3/3] Deploy ke Hosting..." -ForegroundColor Yellow
 # Semua $ di sini adalah milik bash, bukan PowerShell
 $bashScript = @'
 #!/bin/bash
-DEPLOY_DIR="/home/u664715641/domains/pancajayaequipment.hvmdigital.id"
-REPO_URL="https://github.com/dgtilhammln-cmd/pancajayaeuipment.hvmdigital.id.git"
+DEPLOY_DIR="/home/u664715641/domains/ptborneoibanjayaperkasa.hvmdigital.id"
+REPO_URL="https://github.com/dgtilhammln-cmd/ptborneoibanjayaperkasa.com.git"
 
 deploy_target() {
     TARGET_DIR="$1"
@@ -70,7 +70,7 @@ APP_NAME="Panca Jaya Equipment"
 APP_ENV=production
 APP_KEY=base64:8v7nZVLpqpXmf3DacvEgc4/ohLjd4ABdBqOc5hTG5rg=
 APP_DEBUG=true
-APP_URL=https://pancajayaequipment.hvmdigital.id
+APP_URL=https://ptborneoibanjayaperkasa.hvmdigital.id
 
 APP_LOCALE=id
 APP_FALLBACK_LOCALE=en
@@ -88,8 +88,8 @@ LOG_LEVEL=debug
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=u664715641_PJE
-DB_USERNAME=u664715641_PJE
+DB_DATABASE=u664715641_PTBIJPCOM
+DB_USERNAME=u664715641_PTBIJPCOM
 DB_PASSWORD="#Ilhammaulana23"
 
 SESSION_DRIVER=file
@@ -110,16 +110,16 @@ MAIL_HOST=127.0.0.1
 MAIL_PORT=2525
 MAIL_USERNAME=null
 MAIL_PASSWORD=null
-MAIL_FROM_ADDRESS="info@pancajayaequipment.hvmdigital.id"
+MAIL_FROM_ADDRESS="info@ptborneoibanjayaperkasa.hvmdigital.id"
 MAIL_FROM_NAME="${APP_NAME}"
 
 VITE_APP_NAME="${APP_NAME}"
 EOF
     else
         sed -i 's/APP_DEBUG=false/APP_DEBUG=true/g' "$TARGET_DIR/.env"
-        sed -i 's|APP_URL=.*|APP_URL=https://pancajayaequipment.hvmdigital.id|g' "$TARGET_DIR/.env"
-        sed -i 's|DB_DATABASE=.*|DB_DATABASE=u664715641_PJE|g' "$TARGET_DIR/.env"
-        sed -i 's|DB_USERNAME=.*|DB_USERNAME=u664715641_PJE|g' "$TARGET_DIR/.env"
+        sed -i 's|APP_URL=.*|APP_URL=https://ptborneoibanjayaperkasa.hvmdigital.id|g' "$TARGET_DIR/.env"
+        sed -i 's|DB_DATABASE=.*|DB_DATABASE=u664715641_PTBIJPCOM|g' "$TARGET_DIR/.env"
+        sed -i 's|DB_USERNAME=.*|DB_USERNAME=u664715641_PTBIJPCOM|g' "$TARGET_DIR/.env"
         sed -i 's|DB_PASSWORD=.*|DB_PASSWORD="#Ilhammaulana23"|g' "$TARGET_DIR/.env"
     fi
 
@@ -216,7 +216,7 @@ echo "--- DEPLOY SELESAI! ---"
 $bashScript = $bashScript.Replace("`r`n", "`n").Replace("`r", "`n")
 
 # Tulis script ke file temp berformat Unix LF lalu pipe ke SSH bash -s
-$tmpScript = "$env:TEMP\deploy_pancajayaeuipment.sh"
+$tmpScript = "$env:TEMP\deploy_ptborneoibanjayaperkasa.sh"
 [System.IO.File]::WriteAllText($tmpScript, $bashScript, (New-Object System.Text.UTF8Encoding($false)))
 
 Get-Content $tmpScript -Raw | & ssh -p $SSH_PORT -o ConnectTimeout=30 -o ServerAliveInterval=20 -o ServerAliveCountMax=6 -o StrictHostKeyChecking=no "${SSH_USER}@${SSH_HOST}" "tr -d '\r' | bash"
@@ -226,5 +226,5 @@ Remove-Item $tmpScript -ErrorAction SilentlyContinue
 Write-Host ""
 Write-Host "==============================================" -ForegroundColor Green
 Write-Host "  Deploy Berhasil!" -ForegroundColor Green
-Write-Host "  https://pancajayaequipment.hvmdigital.id" -ForegroundColor Green
+Write-Host "  https://ptborneoibanjayaperkasa.hvmdigital.id" -ForegroundColor Green
 Write-Host "==============================================" -ForegroundColor Green
