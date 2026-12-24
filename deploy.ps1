@@ -1,4 +1,4 @@
-# ============================================================
+﻿# ============================================================
 # DEPLOY SCRIPT — ptborneoibanjayaperkasa.hvmdigital.id
 # Cara pakai: ./deploy
 # ============================================================
@@ -44,18 +44,20 @@ deploy_target() {
     TARGET_DIR="$1"
     echo "=== Deploying to target: $TARGET_DIR ==="
     if [ -d "$TARGET_DIR/.git" ]; then
-        echo "--- [UPDATE] Repo ada, menarik update dari GitHub..."
+        echo "--- [UPDATE] Repo ada, update remote & menarik update dari GitHub (shallow)..."
         cd "$TARGET_DIR"
-        git fetch origin main
-        git reset --hard origin/main
+        git remote set-url origin "$REPO_URL" 2>/dev/null || git remote add origin "$REPO_URL"
+        GIT_TERMINAL_PROMPT=0 git fetch --depth=1 origin main < /dev/null
+        echo "--- Reset ke origin/main..."
+        git reset --hard origin/main < /dev/null
     elif [ -d "$TARGET_DIR" ]; then
         echo "--- Setup repo di $TARGET_DIR..."
         cd "$TARGET_DIR"
         git init -b main 2>/dev/null || git init
         git remote add origin "$REPO_URL" 2>/dev/null || git remote set-url origin "$REPO_URL"
-        git fetch origin main
-        git checkout -B main origin/main
-        git reset --hard origin/main
+        GIT_TERMINAL_PROMPT=0 git fetch --depth=1 origin main < /dev/null
+        git checkout -B main origin/main < /dev/null
+        git reset --hard origin/main < /dev/null
     else
         echo "[ERROR] Folder $TARGET_DIR belum ada di Hostinger!"
         echo "Daftar folder di /home/u664715641/domains/:"
@@ -125,8 +127,9 @@ EOF
 
     if [ -d "$TARGET_DIR/.git" ]; then
         cd "$TARGET_DIR"
-        php artisan migrate --force 2>/dev/null || true
-        php artisan db:seed --class=DatabaseSeeder --force 2>/dev/null || true
+        echo "--- Menjalankan migrate & seed..."
+        php artisan migrate --force < /dev/null 2>&1 || true
+        php artisan db:seed --class=DatabaseSeeder --force < /dev/null 2>&1 || true
         # Remove any static sitemap.xml so Laravel dynamically generates /sitemap.xml from DB
         rm -f "$TARGET_DIR/public/sitemap.xml" "$TARGET_DIR/public_html/sitemap.xml" "$TARGET_DIR/public_html/sitemap.xsl"
         mkdir -p "$TARGET_DIR/public_html"
