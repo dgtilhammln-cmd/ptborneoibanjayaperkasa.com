@@ -11,7 +11,7 @@
 
         .sh-page {
             background: #f8fafc;
-            padding: 2.25rem 0 4.5rem;
+            padding: 6.25rem 0 4.5rem;
             overflow-x: clip;
             max-width: 100%;
         }

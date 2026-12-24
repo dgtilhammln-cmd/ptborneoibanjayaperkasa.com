@@ -1410,7 +1410,7 @@
             }
             .pje-cars-hero-outer {
                 background: #f8fafc;
-                padding: 1.25rem 0 0;
+                padding: 5.75rem 0 0;
                 overflow-x: clip;
             }
             .pje-cars-hero-wrap {
