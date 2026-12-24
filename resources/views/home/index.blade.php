@@ -1552,6 +1552,15 @@
                 object-fit: cover;
                 object-position: center;
                 display: block;
+                z-index: 0;
+            }
+
+            .bijp-hero-photo-overlay {
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(315deg, rgba(12, 32, 92, 0.72) 0%, rgba(21, 52, 136, 0.36) 40%, rgba(30, 68, 168, 0.08) 76%, transparent 100%);
+                pointer-events: none;
+                z-index: 1;
             }
 
             @media (max-width: 960px) {
@@ -1656,6 +1665,7 @@
                     <img src="{{ asset('images/hero/hero-banner-ptbijp.webp') }}?v={{ file_exists(public_path('images/hero/hero-banner-ptbijp.webp')) ? filemtime(public_path('images/hero/hero-banner-ptbijp.webp')) : '1' }}"
                         alt="PT Borneo Iban Jaya Perkasa - Manufaktur Komponen Logam, Kontraktor Industri & Jasa Fabrikasi"
                         class="bijp-hero-photo" width="1000" height="800" loading="eager" fetchpriority="high">
+                    <div class="bijp-hero-photo-overlay" aria-hidden="true"></div>
                 </div>
             </div>
         </section>
