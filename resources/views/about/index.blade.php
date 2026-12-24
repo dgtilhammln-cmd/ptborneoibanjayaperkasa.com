@@ -4,7 +4,7 @@
 
 <style>
     /* ════════════════════════════════════
-       ABOUT PAGE — Mobile-First, DB-Driven
+       ABOUT PAGE - Mobile-First, DB-Driven
     ════════════════════════════════════ */
     :root {
         --font: 'Montserrat', sans-serif;
@@ -392,7 +392,7 @@
                     <img src="{{ $testi->photo_url }}" alt="{{ $testi->name }}" class="ab-testi-avatar">
                     <div>
                         <div class="ab-testi-name">{{ $testi->name }}</div>
-                        <div class="ab-testi-pos">{{ $testi->position }} — {{ $testi->company }}</div>
+                        <div class="ab-testi-pos">{{ $testi->position }} - {{ $testi->company }}</div>
                     </div>
                 </div>
             </div>

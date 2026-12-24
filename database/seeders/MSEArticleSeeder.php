@@ -84,7 +84,7 @@ class MSEArticleSeeder extends Seeder
 
 <h2>Metode Purifikasi Online: Mengapa Memilih Proses Tanpa Downtime?</h2>
 <p>Sejak tahun 1995, <strong>PT. Mardika Sarana Engineering (MSE)</strong> telah melayani perawatan dan filtrasi lebih dari 500 unit transformator di 300 perusahaan ternama di seluruh Indonesia. Bagi industri manufaktur modern, pembangkit listrik, dan smelter, mematikan trafo selama berhari-hari (shutdown/downtime) untuk perbaikan menimbulkan kerugian operasional yang luar biasa besar.</p>
-<p>Solusi unggulan kami adalah metode <strong>Online Purification (Hot Line Process)</strong>. Menggunakan mesin purifikasi khusus bersistem isolasi terintegrasi, minyak trafo disirkulasikan keluar trafo, melalui tahapan pemanasan terkendali, ruang degassing vakum tinggi bertingkat, dan filter mikro mikronik, lalu dikembalikan ke trafo dalam keadaan kering dan murni—semuanya dilakukan saat trafo berbeban penuh tanpa interupsi aliran listrik.</p>
+<p>Solusi unggulan kami adalah metode <strong>Online Purification (Hot Line Process)</strong>. Menggunakan mesin purifikasi khusus bersistem isolasi terintegrasi, minyak trafo disirkulasikan keluar trafo, melalui tahapan pemanasan terkendali, ruang degassing vakum tinggi bertingkat, dan filter mikro mikronik, lalu dikembalikan ke trafo dalam keadaan kering dan murni-semuanya dilakukan saat trafo berbeban penuh tanpa interupsi aliran listrik.</p>
 
 <h2>Standar Pengujian Laboratorium Minyak Trafo (JIS & ASTM)</h2>
 <p>Setiap proses pemeliharaan minyak di PT. Mardika Sarana Engineering diverifikasi melalui uji laboratorium berstandar internasional:</p>
@@ -287,7 +287,7 @@ class MSEArticleSeeder extends Seeder
                     'url'  => '/contact',
                     'type' => 'url',
                 ],
-                'content'      => '<p>Pertumbuhan fasilitas industri berskala besar seperti pabrik manufaktur, smelter pengolahan mineral, data center, dan kawasan petrokimia menuntut pasokan energi listrik tegangan tinggi (70 kV hingga 150 kV atau lebih) yang stabil tanpa kedip. Pemilihan tipe gardu induk—apakah <strong>Air Insulated Substation (AIS)</strong> atau <strong>Gas Insulated Substation (GIS)</strong>—adalah salah satu keputusan rekayasa paling strategis dalam tahap perencanaan fasilitas.</p>
+                'content'      => '<p>Pertumbuhan fasilitas industri berskala besar seperti pabrik manufaktur, smelter pengolahan mineral, data center, dan kawasan petrokimia menuntut pasokan energi listrik tegangan tinggi (70 kV hingga 150 kV atau lebih) yang stabil tanpa kedip. Pemilihan tipe gardu induk-apakah <strong>Air Insulated Substation (AIS)</strong> atau <strong>Gas Insulated Substation (GIS)</strong>-adalah salah satu keputusan rekayasa paling strategis dalam tahap perencanaan fasilitas.</p>
 
 <h2>Tantangan Kebutuhan Daya Listrik Industri Modern</h2>
 <p>Keterbatasan ketersediaan lahan, polusi lingkungan industri yang agresif, serta tuntutan keandalan operasi 24 jam non-stop menuntut pertimbangan cermat antara modal investasi awal (Capex) dengan biaya operasional dan pemeliharaan jangka panjang (Opex).</p>
@@ -389,7 +389,7 @@ class MSEArticleSeeder extends Seeder
                     'url'  => '/contact',
                     'type' => 'url',
                 ],
-                'content'      => '<p>Pekerjaan pada infrastruktur kelistrikan Tegangan Menengah (TM) dan Tegangan Tinggi (TT)—seperti transmisi saluran udara (SUTT), kabel bawah tanah (SKTT), maupun pemeliharaan transformator daya gardu induk—adalah aktivitas dengan tingkat risiko ekstrem (*high risk activity*). Sengatan listrik (electrocution), ledakan busur api (*arc flash*), dan bahaya ketinggian menuntut komitmen tanpa kompromi terhadap keselamatan kerja.</p>
+                'content'      => '<p>Pekerjaan pada infrastruktur kelistrikan Tegangan Menengah (TM) dan Tegangan Tinggi (TT)-seperti transmisi saluran udara (SUTT), kabel bawah tanah (SKTT), maupun pemeliharaan transformator daya gardu induk-adalah aktivitas dengan tingkat risiko ekstrem (*high risk activity*). Sengatan listrik (electrocution), ledakan busur api (*arc flash*), dan bahaya ketinggian menuntut komitmen tanpa kompromi terhadap keselamatan kerja.</p>
 
 <h2>Risiko Ekstrem dalam Pekerjaan Listrik Tegangan Menengah dan Tinggi</h2>
 <p>Dalam radius kerja switchyard tegangan tinggi, tegangan induksi elektrostatik dan elektromagnetik selalu hadir bahkan pada peralatan yang telah dipadamkan jika tidak dilakukan pentanahan (*grounding*) yang benar. Kesalahan sekecil apa pun dalam prosedur kerja dapat berakibat fatal bagi keselamatan jiwa dan kerugian aset infrastruktur energi.</p>

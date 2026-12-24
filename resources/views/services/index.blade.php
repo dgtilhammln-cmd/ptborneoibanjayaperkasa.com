@@ -585,17 +585,19 @@
     <section class="sv-catalog-wrap">
         {{-- Left Vertical Category Sidebar (Produk & Jasa dalam 1 tampilan) --}}
         <aside class="sv-sidebar" aria-label="Kategori Produk dan Jasa">
-            <div class="sv-sidebar-title">
-                <span>Kategori Produk &amp; Jasa</span>
-                <span style="font-size:0.75rem;color:#94a3b8;font-weight:600;">{{ $categories->count() }}</span>
-            </div>
             @php
                 $prodCats = $productCategories ?? $categories->filter(fn($c) => !str_starts_with((string) $c->slug, 'jasa-'));
                 $svcCats  = $jasaCategories ?? $categories->filter(fn($c) => str_starts_with((string) $c->slug, 'jasa-'));
                 $prodTotalCount = \App\Models\Service::active()->catalog()->whereIn('service_category_id', $prodCats->pluck('id'))->count();
                 $jasaTotalCount = \App\Models\Service::active()->catalog()->whereIn('service_category_id', $svcCats->pluck('id'))->count();
                 $activeType = $catalogType ?? null;
+                $sidebarTitle = $activeType === 'jasa' ? 'Kategori Jasa' : ($activeType === 'produk' ? 'Kategori Produk' : 'Kategori Produk & Jasa');
+                $sidebarCount = $activeType === 'jasa' ? $svcCats->count() : ($activeType === 'produk' ? $prodCats->count() : $categories->count());
             @endphp
+            <div class="sv-sidebar-title">
+                <span>{{ $sidebarTitle }}</span>
+                <span style="font-size:0.75rem;color:#94a3b8;font-weight:600;">{{ $sidebarCount }}</span>
+            </div>
             <ul class="sv-sidebar-list">
                 <li>
                     <a href="{{ route('products') }}" class="sv-sidebar-link {{ (!$currentCat && $activeType === 'produk') ? 'is-active' : '' }}">
@@ -623,7 +625,7 @@
                     </a>
                 </li>
 
-                @if($prodCats->count() > 0)
+                @if($activeType !== 'jasa' && $prodCats->count() > 0)
                     <li style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#64748b;padding:0.75rem 0.5rem 0.25rem;">
                         Kategori Produk
                     </li>
@@ -642,7 +644,7 @@
                     @endforeach
                 @endif
 
-                @if($svcCats->count() > 0)
+                @if($activeType !== 'produk' && $svcCats->count() > 0)
                     <li style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#64748b;padding:0.85rem 0.5rem 0.25rem;border-top:1px solid #f1f5f9;margin-top:0.35rem;">
                         Kategori Jasa
                     </li>

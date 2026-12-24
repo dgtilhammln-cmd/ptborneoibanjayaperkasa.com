@@ -778,7 +778,9 @@
         $imgs = [];
         $imgs[] = $service->image_url;
         if ($service->image) {
-            $origUrl = asset('storage/' . $service->image);
+            $origUrl = str_starts_with((string) $service->image, 'http')
+                ? $service->image
+                : asset('storage/' . ltrim((string) $service->image, '/'));
             if (!in_array($origUrl, $imgs)) {
                 $imgs[] = $origUrl;
             }
@@ -790,7 +792,9 @@
         }
         if (is_array($service->gallery)) {
             foreach ($service->gallery as $g) {
-                $gUrl = asset('storage/' . $g);
+                $gUrl = str_starts_with((string) $g, 'http')
+                    ? $g
+                    : asset('storage/' . ltrim((string) $g, '/'));
                 if (!in_array($gUrl, $imgs)) {
                     $imgs[] = $gUrl;
                 }
@@ -801,9 +805,9 @@
             : (1050 + (($service->id * 137) % 1950));
 
         $faqs = !empty($faq) ? $faq : [
-            ['q' => 'Apakah melayani pengiriman dan instalasi ke seluruh Indonesia?', 'a' => 'Ya, Panca Jaya Equipment melayani pengiriman, instalasi, serta pelatihan penggunaan alat bengkel ke seluruh wilayah Indonesia dari basis kami di Surabaya.'],
-            ['q' => 'Apakah produk bergaransi resmi dan tersedia suku cadang?', 'a' => 'Tentu saja. Seluruh unit peralatan bengkel bergaransi resmi serta didukung teknisi berpengalaman dan ketersediaan suku cadang purna jual.'],
-            ['q' => 'Bagaimana cara berkonsultasi dan mendapatkan penawaran harga?', 'a' => 'Anda dapat menghubungi tim sales & teknis kami melalui tombol WhatsApp atau halaman kontak untuk konsultasi spesifikasi dan penawaran harga resmi.']
+            ['q' => 'Apakah melayani pembelian grosir, satuan, dan pengiriman seluruh Indonesia?', 'a' => 'Ya, PT Borneo Iban Jaya Perkasa melayani pembelian grosir maupun satuan serta pengiriman aman ke seluruh Indonesia dari workshop kami di Waru, Sidoarjo.'],
+            ['q' => 'Apakah produk dan jasa PT Borneo Iban Jaya Perkasa memiliki legalitas resmi?', 'a' => 'Ya, perusahaan kami berbadan hukum resmi dengan SK Kemenkumham AHU-0045445.AH.01.01 Tahun 2019, NPWP 92.781.045.7-643.000, dan NIB 9120206942602.'],
+            ['q' => 'Bagaimana cara berkonsultasi dan mendapatkan penawaran harga?', 'a' => 'Silakan hubungi tim kami via WhatsApp 0812-5989-6884, telepon (031) 8559-7449, atau melalui halaman kontak untuk penawaran harga terbaik.']
         ];
     @endphp
 

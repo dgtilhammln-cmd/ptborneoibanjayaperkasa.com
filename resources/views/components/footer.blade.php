@@ -750,7 +750,7 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
 </style>
 
 {{-- ══════════════════════════════════════════════════
-HTML MARKUP — INDUSTRIAL FOOTER
+HTML MARKUP - INDUSTRIAL FOOTER
 ══════════════════════════════════════════════════ --}}
 <footer class="mse-footer-wrapper" role="contentinfo">
 

@@ -6,7 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     @php
-        // Single cached DB call for ALL settings — prevents N+1 queries per page load
+        // Single cached DB call for ALL settings - prevents N+1 queries per page load
         $layoutSettings  = \App\Models\Setting::getAllAsArray();
         $favRel          = ltrim((string) ($layoutSettings['favicon'] ?? ''), '/');
         if ($favRel !== '' && file_exists(public_path('storage/' . $favRel))) {
@@ -51,7 +51,7 @@
     {{-- Google Fonts: Montserrat (standard stylesheet with display=swap so iOS Safari always loads it) --}}
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800&display=swap" rel="stylesheet">
 
-    {{-- AOS Animate on Scroll — Non-blocking (deferred via media trick, self-hosted) --}}
+    {{-- AOS Animate on Scroll - Non-blocking (deferred via media trick, self-hosted) --}}
     <link href="{{ asset('vendor/aos/aos.css') }}" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="{{ asset('vendor/aos/aos.css') }}" rel="stylesheet"></noscript>
 
@@ -233,7 +233,7 @@
     {{-- Request Order Modal (global) --}}
     @include('components.order-modal')
 
-    {{-- AOS — Defer --}}
+    {{-- AOS - Defer --}}
     <script>
     (function() {
         var style = document.createElement('style');
@@ -251,7 +251,7 @@
     {{-- Intersection Observer Lazy Load: enable native lazy load fallback --}}
     <script>
     if ('loading' in HTMLImageElement.prototype) {
-        // Browser supports native lazy loading — already handled by loading="lazy" attributes
+        // Browser supports native lazy loading - already handled by loading="lazy" attributes
     } else {
         // Fallback: dynamically load lozad.js for older browsers
         var s = document.createElement('script');

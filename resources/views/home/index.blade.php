@@ -9,7 +9,7 @@
         @endif
     @endpush
     {{-- ════════════════════════════════════════════════
-    HOME PAGE — {{ $companyName }}
+    HOME PAGE - {{ $companyName }}
     ════════════════════════════════════════════════ --}}
 
     <link rel="preload" as="style" href="{{ asset('vendor/swiper/swiper-bundle.min.css') }}" onload="this.onload=null;this.rel='stylesheet'">
@@ -99,7 +99,7 @@
                 !important;
         }
 
-        /* Desc color applies only to non-image cards — card-image always forces white */
+        /* Desc color applies only to non-image cards - card-image always forces white */
         .cv-about-premium .ab-card-gray .ab-card-desc,
         .cv-about-premium .ab-card-accent .ab-card-desc {
             color:
@@ -379,7 +379,7 @@
             transform: scale(1.01);
         }
 
-        /* Banner card — placeholder: proportional to 3448/914 on desktop, safe height on mobile */
+        /* Banner card - placeholder: proportional to 3448/914 on desktop, safe height on mobile */
         .cv-banner-card {
             position: relative;
             width: 100%;
@@ -393,7 +393,7 @@
             align-items: center;
         }
 
-        /* Uploaded image card — same ratio, image fills entirely */
+        /* Uploaded image card - same ratio, image fills entirely */
         .cv-banner-card.has-image {
             align-items: stretch;
         }
@@ -570,11 +570,11 @@
         }
 
         /* ═══════════════════════════════════════
-                   MOBILE HERO — Full Bleed Image Layout
+                   MOBILE HERO - Full Bleed Image Layout
                    ═══════════════════════════════════════ */
         @media (max-width: 768px) {
 
-            /* Section becomes the banner — full-height, image as background */
+            /* Section becomes the banner - full-height, image as background */
             .cv-hero-modern {
                 position: relative;
                 padding: 4.5rem 0 2rem !important;
@@ -734,7 +734,7 @@
                 color: #ffffff !important;
             }
 
-            /* Pagination dots — still visible at bottom on mobile */
+            /* Pagination dots - still visible at bottom on mobile */
             .cv-hero-mob-dots {
                 display: flex;
                 justify-content: center;
@@ -1843,7 +1843,7 @@
                 }
                 .bijp-about-left {
                     position: relative;
-                    padding: 3.5rem 2.75rem 12.5rem;
+                    padding: 3.5rem 2.75rem 15.5rem;
                     background:
                         linear-gradient(135deg, rgba(10, 14, 24, 0.78) 0%, rgba(16, 40, 102, 0.62) 60%, rgba(10, 14, 24, 0.85) 100%),
                         url('{{ asset('images/layanan-3d-metal.png') }}') center right / cover no-repeat,
@@ -1863,7 +1863,7 @@
                 }
                 .bijp-about-right {
                     position: relative;
-                    padding: 3.5rem 3rem 12.5rem;
+                    padding: 3.5rem 3rem 15.5rem;
                     background: linear-gradient(160deg, #1E44A8 0%, #153488 55%, #0C205C 100%);
                     color: #FFFFFF;
                     display: flex;
@@ -1889,10 +1889,10 @@
                     display: flex;
                     align-items: flex-start;
                     gap: 1.15rem;
-                    padding: 0.95rem 0;
+                    padding: 0.78rem 0;
                     border-bottom: 1px solid rgba(255, 255, 255, 0.24);
                     font-size: 0.84rem;
-                    line-height: 1.52;
+                    line-height: 1.5;
                     color: rgba(255, 255, 255, 0.9);
                 }
                 .bijp-about-li-arrow {
@@ -1996,7 +1996,7 @@
 
             <div class="bijp-about-left" data-aos="fade-right">
                 <h2 class="bijp-about-headline">
-                    About Us —<br>
+                    About Us -<br>
                     Manufaktur Logam Presisi<br>
                     Sejak 2007 di Sidoarjo.
                 </h2>
@@ -2004,7 +2004,7 @@
 
             <div class="bijp-about-right" data-aos="fade-left">
                 <p class="bijp-about-intro">
-                    Berawal dari UD. Borneo Putra pada 2007 dan resmi menjadi PT Borneo Iban Jaya Perkasa pada 2019 — kami menghadirkan komponen logam presisi dengan komitmen mutu dan harga terbaik.
+                    Berawal dari UD. Borneo Putra pada 2007 dan resmi menjadi PT Borneo Iban Jaya Perkasa pada 2019 - kami menghadirkan komponen logam presisi dengan komitmen mutu dan harga terbaik.
                 </p>
 
                 <ul class="bijp-about-list">
@@ -2024,7 +2024,7 @@
                         <span class="bijp-about-li-arrow" aria-hidden="true">
                             <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
                         </span>
-                        <span>Melayani pembelian grosir &amp; satuan serta jasa potong, plong, tekuk, dan swaging pipa ke seluruh Indonesia.</span>
+                        <span>Grosir, satuan &amp; jasa potong, plong, tekuk, serta swaging pipa ke seluruh Indonesia.</span>
                     </li>
                 </ul>
             </div>
@@ -3705,7 +3705,7 @@
                         <p class="pje-prod-subhead">{{ str_replace(["\r\n", "\n", "
 "], ' ', $settings['product_section_title'] ?? 'Produk & Komponen Logam Berkualitas') }}</p>
                         <p class="pje-prod-subdesc">
-                            {{ !empty($settings['product_section_desc']) && !str_contains(strtolower($settings['product_section_desc']), 'coating') && !str_contains(strtolower($settings['product_section_desc']), 'piring') ? $settings['product_section_desc'] : 'Dari kebutuhan kontrak industri (Seal Spacer, Long Screw), otomotif & motor, perkakas tukang, hingga part pagar, bracket, dan sound system — diproduksi presisi dengan standar mutu terjaga.' }}
+                            {{ !empty($settings['product_section_desc']) && !str_contains(strtolower($settings['product_section_desc']), 'coating') && !str_contains(strtolower($settings['product_section_desc']), 'piring') ? $settings['product_section_desc'] : 'Dari kebutuhan kontrak industri (Seal Spacer, Long Screw), otomotif & motor, perkakas tukang, hingga part pagar, bracket, dan sound system - diproduksi presisi dengan standar mutu terjaga.' }}
                         </p>
                     </div>
                 </div>
@@ -3763,6 +3763,40 @@
                     window.addEventListener('resize', updateProdProgress);
                     window.addEventListener('load', updateProdProgress);
                     updateProdProgress();
+
+                    // Enable smooth mouse drag-to-scroll + swipe on #pjeProdTrack
+                    var isDown = false, startX = 0, startScroll = 0, isDragged = false;
+                    track.style.cursor = 'grab';
+                    track.addEventListener('mousedown', function(e) {
+                        isDown = true;
+                        isDragged = false;
+                        startX = e.pageX - track.offsetLeft;
+                        startScroll = track.scrollLeft;
+                        track.style.cursor = 'grabbing';
+                        track.style.scrollSnapType = 'none';
+                    });
+                    window.addEventListener('mouseup', function() {
+                        if (!isDown) return;
+                        isDown = false;
+                        track.style.cursor = 'grab';
+                        track.style.scrollSnapType = '';
+                        setTimeout(function() { isDragged = false; }, 60);
+                    });
+                    track.addEventListener('mousemove', function(e) {
+                        if (!isDown) return;
+                        var x = e.pageX - track.offsetLeft;
+                        var walk = x - startX;
+                        if (Math.abs(walk) > 6) {
+                            isDragged = true;
+                            e.preventDefault();
+                            track.scrollLeft = startScroll - walk;
+                        }
+                    });
+                    track.querySelectorAll('a').forEach(function(link) {
+                        link.addEventListener('click', function(e) {
+                            if (isDragged) e.preventDefault();
+                        });
+                    });
                 })();
             </script>
         </section>
@@ -5762,7 +5796,7 @@
     @endif
 
     {{-- ═════════════════════════════════════════════════════════════════════════════
-         AEO (ANSWER ENGINE OPTIMIZATION) & FAQ SECTION — PT. MSE
+         AEO (ANSWER ENGINE OPTIMIZATION) & FAQ SECTION - PT. MSE
     ═════════════════════════════════════════════════════════════════════════════ --}}
     @php
         $faqRaw = \App\Models\Setting::get('seo_faq_json');

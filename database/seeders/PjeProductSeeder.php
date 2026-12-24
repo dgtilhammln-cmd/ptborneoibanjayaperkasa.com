@@ -219,7 +219,7 @@ class PjeProductSeeder extends Seeder
             foreach ($catData['items'] as $item) {
                 $name = $item['name'];
                 $slug = Str::slug($name);
-                $desc = "<h3>Produsen &amp; Distributor {$name} Berkualitas — PT Borneo Iban Jaya Perkasa</h3>"
+                $desc = "<h3>Produsen &amp; Distributor {$name} Berkualitas - PT Borneo Iban Jaya Perkasa</h3>"
                       . "<p><strong>{$name}</strong> merupakan salah satu produk unggulan kategori <strong>{$catData['name']}</strong> yang diproduksi langsung oleh <strong>PT Borneo Iban Jaya Perkasa</strong> di Waru, Sidoarjo. Berawal dari UD. Borneo Putra sejak tahun <strong>2007</strong> dan resmi berbadan hukum PT pada <strong>2019</strong>, kami menghadirkan komponen logam presisi dengan daya tahan tinggi dan harga langsung dari produsen.</p>"
                       . "<h4>Mengapa Memilih {$name} dari PT Borneo Iban Jaya Perkasa?</h4>"
                       . "<ul>"
@@ -229,7 +229,7 @@ class PjeProductSeeder extends Seeder
                       . "<li><strong>Legalitas Resmi &amp; Terpercaya:</strong> Perusahaan terdaftar resmi dengan Akta Notaris No. 03 (2019), SK Kemenkumham <strong>AHU-0045445.AH.01.01 Tahun 2019</strong>, NPWP <strong>92.781.045.7-643.000</strong>, dan NIB <strong>9120206942602</strong>.</li>"
                       . "</ul>"
                       . "<h4>Aplikasi Penggunaan &amp; Tips Pemilihan</h4>"
-                      . "<p>{$name} sangat ideal digunakan untuk {$useCase}. Saat memilih {$name}, pastikan spesifikasi ketebalan, ukuran, dan finishing sesuai dengan beban kerja di lapangan—tim kami siap membantu merekomendasikan varian terbaik maupun menerima penyesuaian custom sesuai kebutuhan Anda.</p>"
+                      . "<p>{$name} sangat ideal digunakan untuk {$useCase}. Saat memilih {$name}, pastikan spesifikasi ketebalan, ukuran, dan finishing sesuai dengan beban kerja di lapangan-tim kami siap membantu merekomendasikan varian terbaik maupun menerima penyesuaian custom sesuai kebutuhan Anda.</p>"
                       . "<h4>Area Layanan &amp; Pemesanan Seluruh Indonesia</h4>"
                       . "<p>Berlokasi di <strong>Jim Ngingas Selatan RT 2 RW 1 Nomor 29, Waru, Sidoarjo, Jawa Timur</strong>, kami melayani pengiriman aman dan tepat waktu ke <strong>seluruh Indonesia</strong> (Surabaya, Sidoarjo, Jawa Timur, Jabodetabek, Jawa Tengah, Jawa Barat, Sumatera, Kalimantan, Sulawesi, Bali, hingga Indonesia Timur). Hubungi tim kami di <strong>(031) 8559-7449</strong>, WhatsApp <strong>0812-5989-6884</strong>, atau email <strong>pt.borneoibanjayaperkasa@gmail.com</strong> untuk konsultasi dan penawaran harga terbaik.</p>";
 
@@ -291,7 +291,7 @@ class PjeProductSeeder extends Seeder
             foreach ($catData['items'] as $item) {
                 $name = $item['name'];
                 $slug = Str::slug($name);
-                $desc = "<h3>Layanan {$name} Presisi &amp; Profesional — PT Borneo Iban Jaya Perkasa</h3>"
+                $desc = "<h3>Layanan {$name} Presisi &amp; Profesional - PT Borneo Iban Jaya Perkasa</h3>"
                       . "<p><strong>{$name}</strong> adalah layanan fabrikasi dan pemrosesan logam profesional dari <strong>PT Borneo Iban Jaya Perkasa</strong> (Waru, Sidoarjo, berpengalaman sejak <strong>2007</strong>). Layanan ini dirancang untuk membantu kontraktor industri, bengkel konstruksi, produsen komponen otomotif, dan pelaku manufaktur menghasilkan komponen logam yang presisi dan siap rakit.</p>"
                       . "<h4>Keunggulan Layanan {$name} Kami</h4>"
                       . "<ul>"

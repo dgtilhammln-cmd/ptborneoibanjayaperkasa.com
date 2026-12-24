@@ -3,7 +3,7 @@
 
     <style>
         /* ═══════════════════════════════════════
-       DESIGN TOKENS — seragam dengan /about & /products
+       DESIGN TOKENS - seragam dengan /about & /products
     ═══════════════════════════════════════ */
         :root {
             --c-bg: #ffffff;
@@ -28,7 +28,7 @@
         }
 
         /* ═══════════════════════════════════════
-       PAGE HERO — 100% sama dengan /about & /products
+       PAGE HERO - 100% sama dengan /about & /products
     ═══════════════════════════════════════ */
         .sv-hero-premium {
             position: relative;
@@ -70,7 +70,7 @@
             text-align: center;
         }
 
-        /* Breadcrumb — identik dengan /about & /products */
+        /* Breadcrumb - identik dengan /about & /products */
         .sv-breadcrumb {
             display: flex;
             align-items: center;
@@ -104,7 +104,7 @@
             font-weight: 600;
         }
 
-        /* Label — identik */
+        /* Label - identik */
         .sv-label {
             display: inline-flex;
             align-items: center;
@@ -128,7 +128,7 @@
             border-radius: 50%;
         }
 
-        /* Title & Intro — identik */
+        /* Title & Intro - identik */
         .sv-title {
             font-size: clamp(2rem, 4vw, 3.5rem);
             font-weight: 500;
@@ -345,7 +345,7 @@
         }
 
         /* ═══════════════════════════════════════
-       CTA — sama dengan /products
+       CTA - sama dengan /products
     ═══════════════════════════════════════ */
         .sv-cta-premium {
             background: var(--c-surface);
@@ -448,7 +448,7 @@
         }
 
         /* ═══════════════════════════════════════
-       RESPONSIVE — MOBILE FRIENDLY
+       RESPONSIVE - MOBILE FRIENDLY
     ═══════════════════════════════════════ */
         @media (max-width: 1024px) {
             .gl-grid {

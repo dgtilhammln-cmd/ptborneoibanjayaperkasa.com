@@ -150,7 +150,7 @@ class PjeArticleSeeder extends Seeder
                     . '<h2>Peralatan Inti untuk Bengkel Servis Berkala</h2>'
                     . '<ul><li><strong>Unit Pengangkat:</strong> Two Post Lift atau Scissor Lift kapasitas 3,3–4 ton untuk pekerjaan kaki-kaki, rem, dan servis bawah mesin.</li><li><strong>Suplai Udara:</strong> Air Compressor (Kohands / Super Power / Puma) dengan kapasitas tangki memadai untuk impact wrench dan tyre changer.</li><li><strong>Servis Oli &amp; Fluida:</strong> Oil Drain &amp; Suction 72 liter serta ATF Exchanger untuk kuras oli transmisi matic.</li><li><strong>Diagnostik &amp; Tune Up:</strong> Engine Scanner, Fuel Injector Cleaner, dan Gas Analyzer untuk pengecekan emisi.</li><li><strong>Hand Tools &amp; Penyimpanan:</strong> Tool Trolley Cabinet berisi kunci ring-pas, socket set, dan kunci torsi.</li></ul>'
                     . '<h2>Solusi Satu Pintu dari Surabaya ke Seluruh Indonesia</h2>'
-                    . '<p>Dengan pengalaman lebih dari 20 tahun, <strong>Panca Jaya Equipment</strong> membantu Anda merancang daftar kebutuhan alat yang tepat guna—lengkap dengan pengiriman aman, instalasi oleh teknisi berpengalaman, training mekanik, dan garansi suku cadang resmi.</p>',
+                    . '<p>Dengan pengalaman lebih dari 20 tahun, <strong>Panca Jaya Equipment</strong> membantu Anda merancang daftar kebutuhan alat yang tepat guna-lengkap dengan pengiriman aman, instalasi oleh teknisi berpengalaman, training mekanik, dan garansi suku cadang resmi.</p>',
             ],
         ];
 

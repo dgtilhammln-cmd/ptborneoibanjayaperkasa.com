@@ -197,7 +197,7 @@ body { font-family: 'Montserrat', sans-serif; background: var(--bg); color: var(
   opacity: 1;
 }
 
-/* Nav link — Floating Circle/Pill */
+/* Nav link - Floating Circle/Pill */
 .sb-link {
   display: flex;
   align-items: center;
@@ -246,7 +246,7 @@ body { font-family: 'Montserrat', sans-serif; background: var(--bg); color: var(
 }
 .sb-link:hover svg { stroke: #0F172A; }
 
-/* Active link — Hitam Elegan Minimalis */
+/* Active link - Hitam Elegan Minimalis */
 .sb-link.active {
   background: #0F172A !important;
   color: #FFFFFF !important;
