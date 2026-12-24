@@ -12,40 +12,44 @@
     HOME PAGE - {{ $companyName }}
     ════════════════════════════════════════════════ --}}
 
-    <link rel="preload" as="style" href="{{ asset('vendor/swiper/swiper-bundle.min.css') }}" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="{{ asset('vendor/swiper/swiper-bundle.min.css') }}"></noscript>
+    <link rel="preload" as="style" href="{{ asset('vendor/swiper/swiper-bundle.min.css') }}"
+        onload="this.onload=null;this.rel='stylesheet'">
+    <noscript>
+        <link rel="stylesheet" href="{{ asset('vendor/swiper/swiper-bundle.min.css') }}">
+    </noscript>
     <style>
         @if(($settings['hero_model'] ?? 'model_1') !== 'model_2')
-        .cv-hero-modern {
-            background-color:
-                {{ $settings['page_home_hero_bg'] ?? '#FAFAFA' }}
-            ;
-            padding-top: calc(80px + 3rem);
-            padding-bottom: 2rem;
-            position: relative;
-            overflow: hidden;
-            font-family: var(--font);
-        }
+            .cv-hero-modern {
+                background-color:
+                    {{ $settings['page_home_hero_bg'] ?? '#FAFAFA' }}
+                ;
+                padding-top: calc(80px + 3rem);
+                padding-bottom: 2rem;
+                position: relative;
+                overflow: hidden;
+                font-family: var(--font);
+            }
 
-        .cv-hero-title,
-        h2.cv-hero-title {
-            color:
-                {{ $settings['page_home_hero_title_color'] ?? '#0A1930' }}
-            ;
-        }
+            .cv-hero-title,
+            h2.cv-hero-title {
+                color:
+                    {{ $settings['page_home_hero_title_color'] ?? '#0A1930' }}
+                ;
+            }
 
-        .cv-hero-desc {
-            color:
-                {{ $settings['page_home_hero_text_color'] ?? '#64748b' }}
-            ;
-        }
+            .cv-hero-desc {
+                color:
+                    {{ $settings['page_home_hero_text_color'] ?? '#64748b' }}
+                ;
+            }
 
-        .cv-hero-stats-box,
-        .cv-hero-bg-block {
-            background:
-                {{ $settings['page_home_hero_card_bg'] ?? '#0A1930' }}
-            ;
-        }
+            .cv-hero-stats-box,
+            .cv-hero-bg-block {
+                background:
+                    {{ $settings['page_home_hero_card_bg'] ?? '#0A1930' }}
+                ;
+            }
+
         @endif
 
         /* ── Product / Catalog Section ── */
@@ -184,579 +188,579 @@
         @endif
 
         @if(($settings['hero_model'] ?? 'model_1') !== 'model_2')
-        /* ── NEW COMPACT HERO REDESIGN (IMAGE 2 STYLE) ── */
-        .cv-hero-modern {
-            background-color:
-                {{ $settings['page_home_hero_bg'] ?? '#FAFAFA' }}
-            ;
-            padding-top: calc(65px + 0.75rem);
-            padding-bottom: 1rem;
-            position: relative;
-            overflow: hidden;
-            font-family: var(--font);
-        }
-
-        .cv-hero-grid {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 1.25rem;
-            width: 100%;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Mobile-only hero layers: hidden on desktop */
-        .cv-hero-mob-bg,
-        .cv-hero-mob-grad,
-        .cv-hero-mob-content {
-            display: none;
-        }
-
-        /* Top Section */
-        .cv-hero-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 0.6rem;
-            gap: 1.5rem;
-        }
-
-        .cv-hero-top-left {
-            max-width: 78%;
-        }
-
-        .cv-hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: #64748B;
-            margin-bottom: 0.25rem;
-            letter-spacing: 0.01em;
-        }
-
-        .cv-hero-badge::before {
-            content: '';
-            width: 18px;
-            height: 2px;
-            background: var(--brand, #00A664);
-            border-radius: 2px;
-        }
-
-        .cv-hero-title,
-        h2.cv-hero-title {
-            font-size: clamp(1.4rem, 2.4vw, 2.1rem);
-            font-weight: 500;
-            color:
-                {{ $settings['page_home_hero_title_color'] ?? '#0A1930' }}
-            ;
-            line-height: 1.2;
-            letter-spacing: -0.02em;
-            margin: 0;
-            white-space: pre-line;
-            word-break: normal;
-        }
-
-        .cv-hero-title span,
-        h2.cv-hero-title span {
-            color:
-                {{ $settings['page_home_hero_title_color'] ?? '#0A1930' }}
-            ;
-            font-weight: 700;
-        }
-
-        /* Static Logo Badge */
-        .cv-static-logo-badge {
-            flex-shrink: 0;
-            display: inline-flex;
-            align-items: center;
-        }
-
-        .cv-static-logo-badge img {
-            height: 46px;
-            width: auto;
-            max-width: 200px;
-            object-fit: contain;
-        }
-
-        /* Middle Section */
-        .cv-hero-mid {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 0.6rem;
-            gap: 1.5rem;
-        }
-
-        .cv-hero-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.4rem;
-            flex: 1;
-            align-items: center;
-        }
-
-        .cv-hero-tags span {
-            font-size: 0.73rem;
-            font-weight: 500;
-            color:
-                {{ $settings['page_home_hero_tags_color'] ?? '#475569' }}
-            ;
-            background:
-                {{ $settings['page_home_hero_tags_bg'] ?? '#ffffff' }}
-            ;
-            border: 1px solid
-                {{ $settings['page_home_hero_tags_border'] ?? '#E2E8F0' }}
-            ;
-            padding: 0.25rem 0.75rem;
-            border-radius: 50px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
-            white-space: nowrap;
-        }
-
-        .cv-hero-desc {
-            font-size: 0.8rem;
-            font-weight: 400;
-            color:
-                {{ $settings['page_home_hero_text_color'] ?? '#64748B' }}
-            ;
-            line-height: 1.45;
-            padding-left: 0.85rem;
-            border-left: 3px solid var(--brand, #00A664);
-            max-width: 440px;
-            flex-shrink: 0;
-        }
-
-        /* Banner Card & Carousel Wrap (Image 2 style with side-peeking & edge fade gradients) */
-        .cv-hero-banner-wrap {
-            position: relative;
-            width: 100%;
-            max-width: 1280px;
-            margin: 0.4rem auto 0;
-            overflow: hidden;
-            padding: 0.25rem 0 0.5rem;
-            box-sizing: border-box;
-        }
-
-        .cv-hero-banner-wrap::before,
-        .cv-hero-banner-wrap::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            width: 120px;
-            z-index: 10;
-            pointer-events: none;
-        }
-
-        .cv-hero-banner-wrap::before {
-            left: 0;
-            background: linear-gradient(to right,
+            /* ── NEW COMPACT HERO REDESIGN (IMAGE 2 STYLE) ── */
+            .cv-hero-modern {
+                background-color:
                     {{ $settings['page_home_hero_bg'] ?? '#FAFAFA' }}
-                    30%, rgba(250, 250, 250, 0) 100%);
-        }
+                ;
+                padding-top: calc(65px + 0.75rem);
+                padding-bottom: 1rem;
+                position: relative;
+                overflow: hidden;
+                font-family: var(--font);
+            }
 
-        .cv-hero-banner-wrap::after {
-            right: 0;
-            background: linear-gradient(to left,
-                    {{ $settings['page_home_hero_bg'] ?? '#FAFAFA' }}
-                    30%, rgba(250, 250, 250, 0) 100%);
-        }
+            .cv-hero-grid {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 0 1.25rem;
+                width: 100%;
+                position: relative;
+                z-index: 1;
+            }
 
-        .hero-banner-swiper {
-            width: 100%;
-            overflow: visible !important;
-        }
+            /* Mobile-only hero layers: hidden on desktop */
+            .cv-hero-mob-bg,
+            .cv-hero-mob-grad,
+            .cv-hero-mob-content {
+                display: none;
+            }
 
-        .hero-banner-swiper .swiper-slide {
-            transition: transform 0.4s ease, opacity 0.4s ease;
-            opacity: 0.75;
-        }
-
-        .hero-banner-swiper .swiper-slide-active {
-            opacity: 1;
-            transform: scale(1.01);
-        }
-
-        /* Banner card - placeholder: proportional to 3448/914 on desktop, safe height on mobile */
-        .cv-banner-card {
-            position: relative;
-            width: 100%;
-            height: auto;
-            aspect-ratio: 3448 / 914;
-            border-radius: 18px;
-            overflow: hidden;
-            background: linear-gradient(135deg, #005F41 0%, #00875A 50%, #004D34 100%);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-            display: flex;
-            align-items: center;
-        }
-
-        /* Uploaded image card - same ratio, image fills entirely */
-        .cv-banner-card.has-image {
-            align-items: stretch;
-        }
-
-        .cv-banner-uploaded-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            border-radius: 18px;
-        }
-
-        .cv-banner-bg {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            z-index: 1;
-        }
-
-        .cv-banner-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(90deg, var(--brand, #005F41) 0%, rgba(0, 95, 65, 0.94) 45%, rgba(0, 95, 65, 0.3) 80%, transparent 100%);
-            z-index: 2;
-        }
-
-        .cv-banner-content {
-            position: relative;
-            z-index: 3;
-            padding: 1.5rem 2rem;
-            max-width: 580px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            height: 100%;
-            gap: 0.65rem;
-        }
-
-        .cv-banner-header {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: rgba(255, 255, 255, 0.18);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            padding: 0.3rem 0.75rem;
-            border-radius: 50px;
-            width: fit-content;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-        }
-
-        .cv-banner-brand-logo {
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 2px;
-        }
-
-        .cv-banner-brand-logo img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-
-        .cv-banner-brand-name {
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: #ffffff;
-            letter-spacing: 0.02em;
-        }
-
-        .cv-banner-headline {
-            font-size: clamp(1.05rem, 1.8vw, 1.45rem);
-            font-weight: 400;
-            color: #ffffff;
-            line-height: 1.3;
-            margin: 0;
-            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
-        }
-
-        .cv-banner-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.4rem;
-            margin-top: 0.15rem;
-        }
-
-        .cv-banner-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            background: rgba(255, 255, 255, 0.18);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            color: #ffffff;
-            padding: 0.25rem 0.7rem;
-            border-radius: 50px;
-            font-size: 0.7rem;
-            font-weight: 500;
-            text-decoration: none;
-            transition: all 0.2s;
-        }
-
-        .cv-banner-pill:hover {
-            background: rgba(255, 255, 255, 0.32);
-            color: #ffffff;
-        }
-
-        /* Swiper pagination below card (Dark Navy / Slate Gray, NOT green) */
-        .hero-banner-swiper-pagination {
-            position: relative !important;
-            bottom: auto !important;
-            margin-top: 0.65rem !important;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 6px;
-            z-index: 12;
-        }
-
-        .hero-banner-swiper-pagination .swiper-pagination-bullet {
-            background: #64748B !important;
-            opacity: 0.35 !important;
-            width: 8px;
-            height: 8px;
-            transition: all 0.3s ease;
-            margin: 0 !important;
-        }
-
-        .hero-banner-swiper-pagination .swiper-pagination-bullet-active {
-            background: #0A1930 !important;
-            opacity: 1 !important;
-            width: 22px !important;
-            border-radius: 10px !important;
-        }
-
-        /* Responsive adjustments */
-        @media (max-width: 991px) {
+            /* Top Section */
             .cv-hero-top {
-                flex-direction: column;
-                gap: 0.5rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                margin-bottom: 0.6rem;
+                gap: 1.5rem;
             }
 
             .cv-hero-top-left {
-                max-width: 100%;
+                max-width: 78%;
             }
 
+            .cv-hero-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.4rem;
+                font-size: 0.78rem;
+                font-weight: 600;
+                color: #64748B;
+                margin-bottom: 0.25rem;
+                letter-spacing: 0.01em;
+            }
+
+            .cv-hero-badge::before {
+                content: '';
+                width: 18px;
+                height: 2px;
+                background: var(--brand, #00A664);
+                border-radius: 2px;
+            }
+
+            .cv-hero-title,
+            h2.cv-hero-title {
+                font-size: clamp(1.4rem, 2.4vw, 2.1rem);
+                font-weight: 500;
+                color:
+                    {{ $settings['page_home_hero_title_color'] ?? '#0A1930' }}
+                ;
+                line-height: 1.2;
+                letter-spacing: -0.02em;
+                margin: 0;
+                white-space: pre-line;
+                word-break: normal;
+            }
+
+            .cv-hero-title span,
+            h2.cv-hero-title span {
+                color:
+                    {{ $settings['page_home_hero_title_color'] ?? '#0A1930' }}
+                ;
+                font-weight: 700;
+            }
+
+            /* Static Logo Badge */
+            .cv-static-logo-badge {
+                flex-shrink: 0;
+                display: inline-flex;
+                align-items: center;
+            }
+
+            .cv-static-logo-badge img {
+                height: 46px;
+                width: auto;
+                max-width: 200px;
+                object-fit: contain;
+            }
+
+            /* Middle Section */
             .cv-hero-mid {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 0.6rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 0.6rem;
+                gap: 1.5rem;
+            }
+
+            .cv-hero-tags {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.4rem;
+                flex: 1;
+                align-items: center;
+            }
+
+            .cv-hero-tags span {
+                font-size: 0.73rem;
+                font-weight: 500;
+                color:
+                    {{ $settings['page_home_hero_tags_color'] ?? '#475569' }}
+                ;
+                background:
+                    {{ $settings['page_home_hero_tags_bg'] ?? '#ffffff' }}
+                ;
+                border: 1px solid
+                    {{ $settings['page_home_hero_tags_border'] ?? '#E2E8F0' }}
+                ;
+                padding: 0.25rem 0.75rem;
+                border-radius: 50px;
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+                white-space: nowrap;
             }
 
             .cv-hero-desc {
-                max-width: 100%;
+                font-size: 0.8rem;
+                font-weight: 400;
+                color:
+                    {{ $settings['page_home_hero_text_color'] ?? '#64748B' }}
+                ;
+                line-height: 1.45;
+                padding-left: 0.85rem;
+                border-left: 3px solid var(--brand, #00A664);
+                max-width: 440px;
+                flex-shrink: 0;
             }
 
-            .cv-banner-card {
-                aspect-ratio: 3448 / 914;
-                height: auto;
-                min-height: 160px;
-            }
-
-            .cv-banner-content {
-                padding: 1.25rem 1.5rem;
-            }
-        }
-
-        /* ═══════════════════════════════════════
-                   MOBILE HERO - Full Bleed Image Layout
-                   ═══════════════════════════════════════ */
-        @media (max-width: 768px) {
-
-            /* Section becomes the banner - full-height, image as background */
-            .cv-hero-modern {
+            /* Banner Card & Carousel Wrap (Image 2 style with side-peeking & edge fade gradients) */
+            .cv-hero-banner-wrap {
                 position: relative;
-                padding: 4.5rem 0 2rem !important;
+                width: 100%;
+                max-width: 1280px;
+                margin: 0.4rem auto 0;
                 overflow: hidden;
-                min-height: 80dvh;
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                background-color: #030712 !important;
+                padding: 0.25rem 0 0.5rem;
+                box-sizing: border-box;
             }
 
-            /* Full-bleed background image layer */
-            .cv-hero-mob-bg {
+            .cv-hero-banner-wrap::before,
+            .cv-hero-banner-wrap::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                width: 120px;
+                z-index: 10;
+                pointer-events: none;
+            }
+
+            .cv-hero-banner-wrap::before {
+                left: 0;
+                background: linear-gradient(to right,
+                        {{ $settings['page_home_hero_bg'] ?? '#FAFAFA' }}
+                        30%, rgba(250, 250, 250, 0) 100%);
+            }
+
+            .cv-hero-banner-wrap::after {
+                right: 0;
+                background: linear-gradient(to left,
+                        {{ $settings['page_home_hero_bg'] ?? '#FAFAFA' }}
+                        30%, rgba(250, 250, 250, 0) 100%);
+            }
+
+            .hero-banner-swiper {
+                width: 100%;
+                overflow: visible !important;
+            }
+
+            .hero-banner-swiper .swiper-slide {
+                transition: transform 0.4s ease, opacity 0.4s ease;
+                opacity: 0.75;
+            }
+
+            .hero-banner-swiper .swiper-slide-active {
+                opacity: 1;
+                transform: scale(1.01);
+            }
+
+            /* Banner card - placeholder: proportional to 3448/914 on desktop, safe height on mobile */
+            .cv-banner-card {
+                position: relative;
+                width: 100%;
+                height: auto;
+                aspect-ratio: 3448 / 914;
+                border-radius: 18px;
+                overflow: hidden;
+                background: linear-gradient(135deg, #005F41 0%, #00875A 50%, #004D34 100%);
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+                display: flex;
+                align-items: center;
+            }
+
+            /* Uploaded image card - same ratio, image fills entirely */
+            .cv-banner-card.has-image {
+                align-items: stretch;
+            }
+
+            .cv-banner-uploaded-img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+                border-radius: 18px;
+            }
+
+            .cv-banner-bg {
                 position: absolute;
                 inset: 0;
                 width: 100%;
                 height: 100%;
                 object-fit: cover;
-                object-position: center top;
-                display: block;
-                z-index: 0;
+                z-index: 1;
             }
 
-            /* Dark gradient overlay: Extra dark for maximum legibility */
-            .cv-hero-mob-grad {
+            .cv-banner-overlay {
                 position: absolute;
                 inset: 0;
-                z-index: 1;
-                background: linear-gradient(160deg,
-                        rgba(1, 4, 10, 0.98) 0%,
-                        rgba(3, 8, 20, 0.92) 40%,
-                        rgba(5, 12, 26, 0.80) 75%,
-                        rgba(5, 12, 26, 0.50) 100%);
-                pointer-events: none;
-            }
-
-            /* Content sits on top */
-            .cv-hero-grid {
-                position: relative;
+                background: linear-gradient(90deg, var(--brand, #005F41) 0%, rgba(0, 95, 65, 0.94) 45%, rgba(0, 95, 65, 0.3) 80%, transparent 100%);
                 z-index: 2;
-                padding: 0 1.25rem calc(env(safe-area-inset-bottom, 0px) + 2.5rem);
-                width: 100%;
-                max-width: 100%;
             }
 
-            /* Hide desktop elements on mobile */
-            .cv-hero-top,
-            .cv-hero-mid,
-            .cv-hero-banner-wrap,
-            .cv-static-logo-badge {
-                display: none !important;
-            }
-
-            /* Mobile-only content block */
-            .cv-hero-mob-content {
-                display: flex !important;
+            .cv-banner-content {
+                position: relative;
+                z-index: 3;
+                padding: 1.5rem 2rem;
+                max-width: 580px;
+                display: flex;
                 flex-direction: column;
-                gap: 1.25rem;
-                padding-bottom: 0;
+                justify-content: center;
+                height: 100%;
+                gap: 0.65rem;
             }
 
-            .cv-hero-mob-badge {
+            .cv-banner-header {
                 display: inline-flex;
                 align-items: center;
-                gap: 0.45rem;
-                font-size: 0.72rem;
-                font-weight: 700;
-                letter-spacing: 0.1em;
-                text-transform: uppercase;
-                color: rgba(255, 255, 255, 0.85);
+                gap: 0.5rem;
+                background: rgba(255, 255, 255, 0.18);
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+                padding: 0.3rem 0.75rem;
+                border-radius: 50px;
+                width: fit-content;
+                border: 1px solid rgba(255, 255, 255, 0.25);
             }
 
-            .cv-hero-mob-badge::before {
-                content: '';
-                width: 20px;
-                height: 2px;
-                background: #00D68F;
-                border-radius: 2px;
-                flex-shrink: 0;
-            }
-
-            .cv-hero-mob-title {
-                font-size: 2.25rem;
-                font-weight: 500;
-                color: #ffffff;
-                line-height: 1.18;
-                letter-spacing: -0.025em;
-                margin: 0;
-                white-space: pre-line;
-                text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
-            }
-
-            .cv-hero-mob-desc {
-                font-size: 0.83rem;
-                color: rgba(255, 255, 255, 0.85);
-                line-height: 1.55;
-                margin: 0;
-                padding-left: 0.85rem;
-                border-left: 2.5px solid #00D68F;
-                max-width: 90%;
-            }
-
-            /* Capsule buttons with dynamic gradient support */
-            .cv-hero-mob-ctas {
-                display: flex;
-                flex-direction: column;
-                gap: 0.65rem;
-                width: 100%;
-            }
-
-            .cv-hero-mob-btn {
+            .cv-banner-brand-logo {
+                width: 18px;
+                height: 18px;
+                border-radius: 50%;
+                background: #ffffff;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                gap: 0.55rem;
-                padding: 0.85rem 1.5rem;
-                border-radius: 100px;
-                font-size: 0.88rem;
-                font-weight: 600;
+                padding: 2px;
+            }
+
+            .cv-banner-brand-logo img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+            }
+
+            .cv-banner-brand-name {
+                font-size: 0.75rem;
+                font-weight: 700;
+                color: #ffffff;
+                letter-spacing: 0.02em;
+            }
+
+            .cv-banner-headline {
+                font-size: clamp(1.05rem, 1.8vw, 1.45rem);
+                font-weight: 400;
+                color: #ffffff;
+                line-height: 1.3;
+                margin: 0;
+                text-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+            }
+
+            .cv-banner-pills {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.4rem;
+                margin-top: 0.15rem;
+            }
+
+            .cv-banner-pill {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.35rem;
+                background: rgba(255, 255, 255, 0.18);
+                backdrop-filter: blur(6px);
+                -webkit-backdrop-filter: blur(6px);
+                border: 1px solid rgba(255, 255, 255, 0.28);
+                color: #ffffff;
+                padding: 0.25rem 0.7rem;
+                border-radius: 50px;
+                font-size: 0.7rem;
+                font-weight: 500;
                 text-decoration: none;
-                transition: all 0.22s ease;
-                letter-spacing: 0.01em;
+                transition: all 0.2s;
             }
 
-            .cv-hero-mob-btn-primary {
-                background: linear-gradient({{ $settings['hero_btn_primary_dir'] ?? '135deg' }},
-                        {{ $settings['hero_btn_primary_start'] ?? '#00D68F' }}
-                        ,
-                        {{ $settings['hero_btn_primary_end'] ?? '#00A664' }}
-                    );
-                color: #ffffff !important;
-                border: none;
-                box-shadow: 0 6px 20px rgba(0, 166, 100, 0.45);
+            .cv-banner-pill:hover {
+                background: rgba(255, 255, 255, 0.32);
+                color: #ffffff;
             }
 
-            .cv-hero-mob-btn-primary:hover {
-                filter: brightness(1.08);
-                transform: translateY(-1px);
-            }
-
-            .cv-hero-mob-btn-outline {
-                background: linear-gradient(135deg,
-                        {{ $settings['hero_btn_secondary_start'] ?? 'rgba(255,255,255,0.18)' }}
-                        ,
-                        {{ $settings['hero_btn_secondary_end'] ?? 'rgba(255,255,255,0.08)' }}
-                    );
-                color: #ffffff !important;
-                border: 1.5px solid
-                    {{ $settings['hero_btn_secondary_border'] ?? 'rgba(255,255,255,0.45)' }}
-                ;
-                backdrop-filter: blur(8px);
-                -webkit-backdrop-filter: blur(8px);
-            }
-
-            .cv-hero-mob-btn-outline:hover {
-                background: rgba(255, 255, 255, 0.25);
-                color: #ffffff !important;
-            }
-
-            /* Pagination dots - still visible at bottom on mobile */
-            .cv-hero-mob-dots {
+            /* Swiper pagination below card (Dark Navy / Slate Gray, NOT green) */
+            .hero-banner-swiper-pagination {
+                position: relative !important;
+                bottom: auto !important;
+                margin-top: 0.65rem !important;
                 display: flex;
                 justify-content: center;
-                gap: 5px;
-                margin-top: 1rem;
+                align-items: center;
+                gap: 6px;
+                z-index: 12;
             }
 
-            .cv-hero-mob-dots span {
-                width: 6px;
-                height: 6px;
-                border-radius: 50%;
-                background: rgba(255, 255, 255, 0.35);
-                display: inline-block;
-                transition: all 0.3s;
+            .hero-banner-swiper-pagination .swiper-pagination-bullet {
+                background: #64748B !important;
+                opacity: 0.35 !important;
+                width: 8px;
+                height: 8px;
+                transition: all 0.3s ease;
+                margin: 0 !important;
             }
 
-            .cv-hero-mob-dots span.active {
-                width: 18px;
-                border-radius: 10px;
-                background: #ffffff;
+            .hero-banner-swiper-pagination .swiper-pagination-bullet-active {
+                background: #0A1930 !important;
+                opacity: 1 !important;
+                width: 22px !important;
+                border-radius: 10px !important;
             }
-        }
+
+            /* Responsive adjustments */
+            @media (max-width: 991px) {
+                .cv-hero-top {
+                    flex-direction: column;
+                    gap: 0.5rem;
+                }
+
+                .cv-hero-top-left {
+                    max-width: 100%;
+                }
+
+                .cv-hero-mid {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 0.6rem;
+                }
+
+                .cv-hero-desc {
+                    max-width: 100%;
+                }
+
+                .cv-banner-card {
+                    aspect-ratio: 3448 / 914;
+                    height: auto;
+                    min-height: 160px;
+                }
+
+                .cv-banner-content {
+                    padding: 1.25rem 1.5rem;
+                }
+            }
+
+            /* ═══════════════════════════════════════
+                           MOBILE HERO - Full Bleed Image Layout
+                           ═══════════════════════════════════════ */
+            @media (max-width: 768px) {
+
+                /* Section becomes the banner - full-height, image as background */
+                .cv-hero-modern {
+                    position: relative;
+                    padding: 4.5rem 0 2rem !important;
+                    overflow: hidden;
+                    min-height: 80dvh;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                    background-color: #030712 !important;
+                }
+
+                /* Full-bleed background image layer */
+                .cv-hero-mob-bg {
+                    position: absolute;
+                    inset: 0;
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    object-position: center top;
+                    display: block;
+                    z-index: 0;
+                }
+
+                /* Dark gradient overlay: Extra dark for maximum legibility */
+                .cv-hero-mob-grad {
+                    position: absolute;
+                    inset: 0;
+                    z-index: 1;
+                    background: linear-gradient(160deg,
+                            rgba(1, 4, 10, 0.98) 0%,
+                            rgba(3, 8, 20, 0.92) 40%,
+                            rgba(5, 12, 26, 0.80) 75%,
+                            rgba(5, 12, 26, 0.50) 100%);
+                    pointer-events: none;
+                }
+
+                /* Content sits on top */
+                .cv-hero-grid {
+                    position: relative;
+                    z-index: 2;
+                    padding: 0 1.25rem calc(env(safe-area-inset-bottom, 0px) + 2.5rem);
+                    width: 100%;
+                    max-width: 100%;
+                }
+
+                /* Hide desktop elements on mobile */
+                .cv-hero-top,
+                .cv-hero-mid,
+                .cv-hero-banner-wrap,
+                .cv-static-logo-badge {
+                    display: none !important;
+                }
+
+                /* Mobile-only content block */
+                .cv-hero-mob-content {
+                    display: flex !important;
+                    flex-direction: column;
+                    gap: 1.25rem;
+                    padding-bottom: 0;
+                }
+
+                .cv-hero-mob-badge {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.45rem;
+                    font-size: 0.72rem;
+                    font-weight: 700;
+                    letter-spacing: 0.1em;
+                    text-transform: uppercase;
+                    color: rgba(255, 255, 255, 0.85);
+                }
+
+                .cv-hero-mob-badge::before {
+                    content: '';
+                    width: 20px;
+                    height: 2px;
+                    background: #00D68F;
+                    border-radius: 2px;
+                    flex-shrink: 0;
+                }
+
+                .cv-hero-mob-title {
+                    font-size: 2.25rem;
+                    font-weight: 500;
+                    color: #ffffff;
+                    line-height: 1.18;
+                    letter-spacing: -0.025em;
+                    margin: 0;
+                    white-space: pre-line;
+                    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+                }
+
+                .cv-hero-mob-desc {
+                    font-size: 0.83rem;
+                    color: rgba(255, 255, 255, 0.85);
+                    line-height: 1.55;
+                    margin: 0;
+                    padding-left: 0.85rem;
+                    border-left: 2.5px solid #00D68F;
+                    max-width: 90%;
+                }
+
+                /* Capsule buttons with dynamic gradient support */
+                .cv-hero-mob-ctas {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 0.65rem;
+                    width: 100%;
+                }
+
+                .cv-hero-mob-btn {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 0.55rem;
+                    padding: 0.85rem 1.5rem;
+                    border-radius: 100px;
+                    font-size: 0.88rem;
+                    font-weight: 600;
+                    text-decoration: none;
+                    transition: all 0.22s ease;
+                    letter-spacing: 0.01em;
+                }
+
+                .cv-hero-mob-btn-primary {
+                    background: linear-gradient({{ $settings['hero_btn_primary_dir'] ?? '135deg' }},
+                            {{ $settings['hero_btn_primary_start'] ?? '#00D68F' }}
+                            ,
+                            {{ $settings['hero_btn_primary_end'] ?? '#00A664' }}
+                        );
+                    color: #ffffff !important;
+                    border: none;
+                    box-shadow: 0 6px 20px rgba(0, 166, 100, 0.45);
+                }
+
+                .cv-hero-mob-btn-primary:hover {
+                    filter: brightness(1.08);
+                    transform: translateY(-1px);
+                }
+
+                .cv-hero-mob-btn-outline {
+                    background: linear-gradient(135deg,
+                            {{ $settings['hero_btn_secondary_start'] ?? 'rgba(255,255,255,0.18)' }}
+                            ,
+                            {{ $settings['hero_btn_secondary_end'] ?? 'rgba(255,255,255,0.08)' }}
+                        );
+                    color: #ffffff !important;
+                    border: 1.5px solid
+                        {{ $settings['hero_btn_secondary_border'] ?? 'rgba(255,255,255,0.45)' }}
+                    ;
+                    backdrop-filter: blur(8px);
+                    -webkit-backdrop-filter: blur(8px);
+                }
+
+                .cv-hero-mob-btn-outline:hover {
+                    background: rgba(255, 255, 255, 0.25);
+                    color: #ffffff !important;
+                }
+
+                /* Pagination dots - still visible at bottom on mobile */
+                .cv-hero-mob-dots {
+                    display: flex;
+                    justify-content: center;
+                    gap: 5px;
+                    margin-top: 1rem;
+                }
+
+                .cv-hero-mob-dots span {
+                    width: 6px;
+                    height: 6px;
+                    border-radius: 50%;
+                    background: rgba(255, 255, 255, 0.35);
+                    display: inline-block;
+                    transition: all 0.3s;
+                }
+
+                .cv-hero-mob-dots span.active {
+                    width: 18px;
+                    border-radius: 10px;
+                    background: #ffffff;
+                }
+            }
 
         @endif
 
@@ -1404,20 +1408,24 @@
     {{-- ════ HERO SECTION: CINEMATIC FULL-BLEED WORKSHOP + GLASS MENU (100% REFERENSI) ════ --}}
     @if(($settings['section_show_hero'] ?? '1') === '1')
         <style>
-            html, body {
+            html,
+            body {
                 overflow-x: clip;
                 max-width: 100%;
             }
+
             .pje-cars-hero-outer {
                 background: #f8fafc;
                 padding: 96px 0 0 !important;
                 overflow-x: clip;
             }
+
             .pje-cars-hero-wrap {
                 max-width: 1340px;
                 margin: 0 auto;
                 padding: 0 1.25rem;
             }
+
             .pje-cars-hero-card {
                 position: relative;
                 border-radius: 26px;
@@ -1430,6 +1438,7 @@
                 background: #0f172a;
                 box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
             }
+
             .pje-cars-hero-bg {
                 position: absolute;
                 inset: 0;
@@ -1439,6 +1448,7 @@
                 object-position: center;
                 z-index: 0;
             }
+
             .pje-cars-hero-scrim {
                 position: absolute;
                 inset: 0;
@@ -1448,6 +1458,7 @@
                 z-index: 1;
                 pointer-events: none;
             }
+
             /* Top Row inside Hero */
             .pje-cars-hero-top {
                 position: relative;
@@ -1457,6 +1468,7 @@
                 justify-content: space-between;
                 gap: 1.5rem;
             }
+
             .pje-cars-badge {
                 display: inline-flex;
                 align-items: center;
@@ -1472,6 +1484,7 @@
                 font-weight: 700;
                 letter-spacing: 0.04em;
             }
+
             .pje-cars-badge-dot {
                 width: 8px;
                 height: 8px;
@@ -1479,6 +1492,7 @@
                 background: #0084ff;
                 box-shadow: 0 0 0 3px rgba(0, 132, 255, 0.35);
             }
+
             /* Floating Dark-Glass Menu Card (Right) */
             .pje-cars-glass-nav {
                 width: 240px;
@@ -1490,6 +1504,7 @@
                 padding: 0.55rem 0.35rem;
                 box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
             }
+
             .pje-cars-glass-link {
                 display: flex;
                 align-items: center;
@@ -1502,11 +1517,13 @@
                 font-weight: 600;
                 transition: all 0.2s ease;
             }
+
             .pje-cars-glass-link:hover,
             .pje-cars-glass-link.is-primary {
                 color: #ffffff;
                 background: rgba(255, 255, 255, 0.12);
             }
+
             .pje-cars-glass-link.is-primary svg {
                 color: #60a5fa;
             }
@@ -1522,6 +1539,7 @@
                 margin-top: auto;
                 padding-top: 10rem;
             }
+
             .pje-cars-headline {
                 font-size: clamp(1.35rem, 3.1vw, 2.75rem);
                 font-weight: 500;
@@ -1531,20 +1549,24 @@
                 margin: 0;
                 text-shadow: 0 6px 24px rgba(0, 0, 0, 0.38);
             }
+
             .pje-cars-headline-line {
                 display: block;
                 white-space: nowrap;
             }
+
             .pje-cars-headline .pje-blue-txt {
                 color: #60a5fa;
                 font-weight: 600;
             }
+
             .pje-cars-ctas {
                 display: flex;
                 align-items: center;
                 gap: 0.85rem;
                 flex-shrink: 0;
             }
+
             .pje-cars-btn-glass {
                 display: inline-flex;
                 align-items: center;
@@ -1562,11 +1584,13 @@
                 transition: all 0.25s ease;
                 white-space: nowrap;
             }
+
             .pje-cars-btn-glass:hover {
                 background: rgba(255, 255, 255, 0.28);
                 color: #ffffff;
                 transform: translateY(-2px);
             }
+
             .pje-cars-btn-glass-circle {
                 width: 34px;
                 height: 34px;
@@ -1577,6 +1601,7 @@
                 align-items: center;
                 justify-content: center;
             }
+
             .pje-cars-btn-white {
                 display: inline-flex;
                 align-items: center;
@@ -1594,11 +1619,13 @@
                 border: none;
                 cursor: pointer;
             }
+
             .pje-cars-btn-white:hover {
                 transform: translateY(-2px);
                 color: #0084ff;
                 box-shadow: 0 16px 34px rgba(0, 132, 255, 0.3);
             }
+
             .pje-cars-btn-white-circle {
                 width: 34px;
                 height: 34px;
@@ -1619,6 +1646,7 @@
                 -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
                 mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
             }
+
             .pje-hero-clients-track {
                 display: flex;
                 align-items: center;
@@ -1626,13 +1654,21 @@
                 width: max-content;
                 animation: pjeClientMarquee 32s linear infinite;
             }
+
             .pje-hero-clients-strip:hover .pje-hero-clients-track {
                 animation-play-state: paused;
             }
+
             @keyframes pjeClientMarquee {
-                0% { transform: translateX(0); }
-                100% { transform: translateX(-50%); }
+                0% {
+                    transform: translateX(0);
+                }
+
+                100% {
+                    transform: translateX(-50%);
+                }
             }
+
             .pje-hero-client-item {
                 display: inline-flex;
                 align-items: center;
@@ -1645,10 +1681,12 @@
                 flex-shrink: 0;
                 transition: opacity 0.2s ease;
             }
+
             .pje-hero-client-item:hover {
                 opacity: 1;
                 color: #0f172a;
             }
+
             .pje-hero-client-item img {
                 height: 30px;
                 max-width: 130px;
@@ -1657,6 +1695,7 @@
                 opacity: 0.78;
                 transition: all 0.25s ease;
             }
+
             .pje-hero-client-item:hover img {
                 filter: grayscale(0%);
                 opacity: 1;
@@ -1668,52 +1707,63 @@
                     padding: 1.5rem;
                     border-radius: 20px;
                 }
+
                 .pje-cars-glass-nav {
                     display: none;
                 }
+
                 .pje-cars-hero-bottom {
                     flex-direction: column;
                     align-items: flex-start;
                     gap: 1.1rem;
                     padding-top: 8rem;
                 }
+
                 .pje-cars-ctas {
                     flex-wrap: nowrap;
                     width: 100%;
                     gap: 0.55rem;
                 }
+
                 .pje-hero-clients-track {
                     gap: 2rem;
                 }
             }
+
             @media (max-width: 520px) {
                 .pje-cars-hero-card {
                     min-height: 360px;
                     padding: 1.15rem;
                     border-radius: 18px;
                 }
+
                 .pje-cars-hero-bottom {
                     padding-top: 5.5rem;
                     gap: 0.9rem;
                 }
+
                 .pje-cars-headline {
                     font-size: clamp(1.18rem, 5.1vw, 1.5rem);
                 }
+
                 .pje-cars-ctas {
                     flex-wrap: nowrap;
                     gap: 0.45rem;
                 }
+
                 .pje-cars-btn-glass,
                 .pje-cars-btn-white {
                     font-size: clamp(0.7rem, 3.1vw, 0.8rem);
                     padding: 0.3rem 0.35rem 0.3rem 0.75rem;
                     gap: 0.45rem;
                 }
+
                 .pje-cars-btn-glass-circle,
                 .pje-cars-btn-white-circle {
                     width: 26px;
                     height: 26px;
                 }
+
                 .pje-cars-btn-glass-circle svg,
                 .pje-cars-btn-white-circle svg {
                     width: 13px;
@@ -1726,25 +1776,25 @@
             <div class="pje-cars-hero-wrap">
                 <div class="pje-cars-hero-card">
                     <img src="{{ asset('images/hero-workshop-pje.jpg') }}?v={{ file_exists(public_path('images/hero-workshop-pje.jpg')) ? filemtime(public_path('images/hero-workshop-pje.jpg')) : '1' }}"
-                         alt="PT Borneo Iban Jaya Perkasa - Manufaktur Komponen Logam, Kontraktor Industri & Jasa Fabrikasi"
-                         class="pje-cars-hero-bg"
-                         width="1280" height="720"
-                         loading="eager" fetchpriority="high">
+                        alt="PT Borneo Iban Jaya Perkasa - Manufaktur Komponen Logam, Kontraktor Industri & Jasa Fabrikasi"
+                        class="pje-cars-hero-bg" width="1280" height="720" loading="eager" fetchpriority="high">
                     <div class="pje-cars-hero-scrim"></div>
 
                     {{-- Bottom Row: Bold-Medium 2-Line Headline + Dual Pill CTAs --}}
                     <div class="pje-cars-hero-bottom">
                         <h1 class="pje-cars-headline">
                             <span class="pje-cars-headline-line">Presisi Manufaktur Logam,</span>
-                            <span class="pje-cars-headline-line"><span class="pje-blue-txt">Kualitas</span> Tanpa Kompromi.</span>
+                            <span class="pje-cars-headline-line"><span class="pje-blue-txt">Kualitas</span> Tanpa
+                                Kompromi.</span>
                         </h1>
 
                         <div class="pje-cars-ctas">
                             <a href="{{ route('products') }}" class="pje-cars-btn-glass">
                                 <span>Jelajahi Katalog</span>
                                 <span class="pje-cars-btn-glass-circle">
-                                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
+                                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
                                     </svg>
                                 </span>
                             </a>
@@ -1752,8 +1802,9 @@
                             <a href="{{ route('contact') }}" class="pje-cars-btn-white">
                                 <span>Konsultasi &amp; Penawaran</span>
                                 <span class="pje-cars-btn-white-circle">
-                                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
+                                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
                                     </svg>
                                 </span>
                             </a>
@@ -1788,8 +1839,8 @@
             ? $clients->map(function ($c) use ($resolveClientSrc) {
                 $src = $resolveClientSrc($c);
                 return $src ? [
-                    'src'  => $src,
-                    'alt'  => $c->auto_alt,
+                    'src' => $src,
+                    'alt' => $c->auto_alt,
                     'name' => $c->name,
                 ] : null;
             })->filter()->values()
@@ -1798,8 +1849,8 @@
         $displayClients = $dbLogoClients->count() >= 18
             ? $dbLogoClients
             : collect(\Database\Seeders\ClientSeeder::clientData())->map(fn($c) => [
-                'src'  => asset('images/clients/' . $c['slug'] . '.png'),
-                'alt'  => 'Logo ' . $c['name'] . ' customer ' . ($companyName ?? 'Panca Jaya Equipment'),
+                'src' => asset('images/clients/' . $c['slug'] . '.png'),
+                'alt' => 'Logo ' . $c['name'] . ' customer ' . ($companyName ?? 'Panca Jaya Equipment'),
                 'name' => $c['name'],
             ]);
     @endphp
@@ -1814,8 +1865,8 @@
                     @foreach([1, 2] as $loopGroup)
                         @foreach($displayClients as $client)
                             <div class="cv-client-minimal-item">
-                                <img src="{{ $client['src'] }}" alt="{{ $client['alt'] }}"
-                                    class="cv-client-logo-img" title="{{ $client['name'] }}" loading="lazy">
+                                <img src="{{ $client['src'] }}" alt="{{ $client['alt'] }}" class="cv-client-logo-img"
+                                    title="{{ $client['name'] }}" loading="lazy">
                             </div>
                         @endforeach
                     @endforeach
@@ -1844,6 +1895,7 @@
                     overflow: hidden;
                     background: #0B1120;
                 }
+
                 .bijp-about-left {
                     position: relative;
                     padding: 3.5rem 2.75rem 15.5rem 1.5rem;
@@ -1856,10 +1908,12 @@
                     align-items: flex-end;
                     justify-content: flex-start;
                 }
+
                 .bijp-about-left-inner {
                     width: 100%;
                     max-width: 590px;
                 }
+
                 .bijp-about-headline {
                     font-size: clamp(1.75rem, 3vw, 2.55rem);
                     font-weight: 500;
@@ -1869,6 +1923,7 @@
                     margin: 0;
                     max-width: 440px;
                 }
+
                 .bijp-about-right {
                     position: relative;
                     padding: 3.5rem 1.5rem 15.5rem 3rem;
@@ -1879,10 +1934,12 @@
                     align-items: flex-start;
                     justify-content: flex-start;
                 }
+
                 .bijp-about-right-inner {
                     width: 100%;
                     max-width: 590px;
                 }
+
                 .bijp-about-intro {
                     font-size: clamp(1.02rem, 1.35vw, 1.22rem);
                     font-weight: 400;
@@ -1891,6 +1948,7 @@
                     margin: 0 0 1.85rem;
                     max-width: 560px;
                 }
+
                 .bijp-about-list {
                     list-style: none;
                     margin: 0;
@@ -1898,6 +1956,7 @@
                     border-top: 1px solid rgba(255, 255, 255, 0.24);
                     max-width: 560px;
                 }
+
                 .bijp-about-list li {
                     display: flex;
                     align-items: flex-start;
@@ -1908,11 +1967,13 @@
                     line-height: 1.5;
                     color: rgba(255, 255, 255, 0.9);
                 }
+
                 .bijp-about-li-arrow {
                     color: rgba(191, 219, 254, 0.85);
                     flex-shrink: 0;
                     margin-top: 2px;
                 }
+
                 .bijp-about-strip-wrap {
                     position: absolute;
                     left: 0;
@@ -1923,9 +1984,11 @@
                     margin: 0 auto;
                     padding: 0 1.5rem;
                 }
+
                 .bijp-about-strip-shell {
                     position: relative;
                 }
+
                 .bijp-about-strip {
                     display: flex;
                     gap: 0.95rem;
@@ -1938,9 +2001,11 @@
                     cursor: grab;
                     user-select: none;
                 }
+
                 .bijp-about-strip::-webkit-scrollbar {
                     display: none;
                 }
+
                 .bijp-about-prod-box {
                     flex: 0 0 calc((100% - (5 * 0.95rem)) / 6);
                     scroll-snap-align: start;
@@ -1955,6 +2020,7 @@
                     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
                     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
                 }
+
                 .bijp-about-nav {
                     position: absolute;
                     top: 50%;
@@ -1975,22 +2041,27 @@
                     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
                     transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
                 }
+
                 .bijp-about-nav:hover {
                     background: #1D4ED8;
                     border-color: #93C5FD;
                     transform: translateY(-50%) scale(1.06);
                 }
+
                 .bijp-about-prev {
                     left: -14px;
                 }
+
                 .bijp-about-next {
                     right: -14px;
                 }
+
                 .bijp-about-prod-box:hover {
                     transform: translateY(-4px);
                     border-color: #60A5FA;
                     box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5);
                 }
+
                 .bijp-about-prod-box img {
                     width: 100%;
                     height: 100%;
@@ -1998,9 +2069,11 @@
                     display: block;
                     transition: transform 0.35s ease;
                 }
+
                 .bijp-about-prod-box:hover img {
                     transform: scale(1.06);
                 }
+
                 .bijp-about-prod-cap {
                     position: absolute;
                     left: 0;
@@ -2021,50 +2094,73 @@
                     .bijp-about-section {
                         grid-template-columns: 1fr;
                     }
+
                     .bijp-about-left {
                         padding: 3rem 1.5rem 2.5rem;
                         align-items: flex-start;
                     }
+
                     .bijp-about-right {
                         padding: 2.5rem 1.5rem 2.5rem;
                     }
+
                     .bijp-about-left-inner,
                     .bijp-about-right-inner {
                         max-width: 100%;
                     }
+
                     .bijp-about-strip-wrap {
                         position: static;
                         padding: 0 1.5rem 2.5rem;
                         background: #0C205C;
                     }
+
                     .bijp-about-prod-box {
                         flex: 0 0 calc((100% - (2 * 0.95rem)) / 3);
                     }
-                    .bijp-about-prev { left: -8px; }
-                    .bijp-about-next { right: -8px; }
+
+                    .bijp-about-prev {
+                        left: -8px;
+                    }
+
+                    .bijp-about-next {
+                        right: -8px;
+                    }
                 }
+
                 @media (max-width: 640px) {
                     .bijp-about-left {
                         padding: 2.5rem 1.25rem 2rem;
                     }
+
                     .bijp-about-right {
                         padding: 2rem 1.25rem 2rem;
                     }
+
                     .bijp-about-strip-wrap {
                         padding: 0 1.25rem 2.25rem;
                     }
+
                     .bijp-about-strip {
                         gap: 0.75rem;
                     }
+
                     .bijp-about-prod-box {
                         flex: 0 0 calc((100% - 0.75rem) / 2);
                     }
+
                     .bijp-about-nav {
                         width: 32px;
                         height: 32px;
                     }
-                    .bijp-about-prev { left: -6px; }
-                    .bijp-about-next { right: -6px; }
+
+                    .bijp-about-prev {
+                        left: -6px;
+                    }
+
+                    .bijp-about-next {
+                        right: -6px;
+                    }
                 }
             </style>
 
@@ -2081,27 +2177,40 @@
             <div class="bijp-about-right" data-aos="fade-left">
                 <div class="bijp-about-right-inner">
                     <p class="bijp-about-intro">
-                        Berawal dari UD. Borneo Putra pada 2007 dan resmi menjadi PT Borneo Iban Jaya Perkasa pada 2019 - kami menghadirkan komponen logam presisi dengan komitmen mutu dan harga terbaik.
+                        Berawal dari UD. Borneo Putra pada 2007 dan resmi menjadi PT Borneo Iban Jaya Perkasa pada 2019 - kami
+                        menghadirkan komponen logam presisi dengan komitmen mutu dan harga terbaik.
                     </p>
 
                     <ul class="bijp-about-list">
                         <li>
                             <span class="bijp-about-li-arrow" aria-hidden="true">
-                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
+                                    <path d="M7 17L17 7M17 7H7M17 7V17" />
+                                </svg>
                             </span>
-                            <span>Produksi komponen kontrak industri (Seal Spacer, Long Screw, Panggangan) sesuai spesifikasi surat kontrak.</span>
+                            <span>Produksi komponen kontrak industri (Seal Spacer, Long Screw, Panggangan) sesuai spesifikasi
+                                surat kontrak.</span>
                         </li>
                         <li>
                             <span class="bijp-about-li-arrow" aria-hidden="true">
-                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
+                                    <path d="M7 17L17 7M17 7H7M17 7V17" />
+                                </svg>
                             </span>
-                            <span>Memenuhi standar legalitas resmi pemerintah (SK Kemenkumham AHU-0045445, NIB 9120206942602, NPWP).</span>
+                            <span>Memenuhi standar legalitas resmi pemerintah (SK Kemenkumham AHU-0045445, NIB 9120206942602,
+                                NPWP).</span>
                         </li>
                         <li>
                             <span class="bijp-about-li-arrow" aria-hidden="true">
-                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
+                                    <path d="M7 17L17 7M17 7H7M17 7V17" />
+                                </svg>
                             </span>
-                            <span>Grosir, satuan &amp; jasa potong, plong, tekuk, serta swaging pipa ke seluruh Indonesia.</span>
+                            <span>Grosir, satuan &amp; jasa potong, plong, tekuk, serta swaging pipa ke seluruh
+                                Indonesia.</span>
                         </li>
                     </ul>
                 </div>
@@ -2110,8 +2219,11 @@
             @if($aboutProducts->count() > 0)
                 <div class="bijp-about-strip-wrap" data-aos="fade-up">
                     <div class="bijp-about-strip-shell">
-                        <button type="button" class="bijp-about-nav bijp-about-prev" id="bijpAboutPrev" aria-label="Produk Sebelumnya">
-                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                        <button type="button" class="bijp-about-nav bijp-about-prev" id="bijpAboutPrev"
+                            aria-label="Produk Sebelumnya">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                                <polyline points="15 18 9 12 15 6" />
+                            </svg>
                         </button>
                         <div class="bijp-about-strip" id="bijpAboutStrip">
                             @foreach($aboutProducts as $ap)
@@ -2121,13 +2233,16 @@
                                 </a>
                             @endforeach
                         </div>
-                        <button type="button" class="bijp-about-nav bijp-about-next" id="bijpAboutNext" aria-label="Produk Berikutnya">
-                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                        <button type="button" class="bijp-about-nav bijp-about-next" id="bijpAboutNext"
+                            aria-label="Produk Berikutnya">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                                <polyline points="9 18 15 12 9 6" />
+                            </svg>
                         </button>
                     </div>
                 </div>
                 <script>
-                    (function() {
+                    (function () {
                         var strip = document.getElementById('bijpAboutStrip');
                         var prev = document.getElementById('bijpAboutPrev');
                         var next = document.getElementById('bijpAboutNext');
@@ -2137,15 +2252,15 @@
                             var card = strip.querySelector('.bijp-about-prod-box');
                             return card ? (card.offsetWidth + 15) * 2 : 360;
                         }
-                        if (prev) prev.addEventListener('click', function() {
+                        if (prev) prev.addEventListener('click', function () {
                             strip.scrollBy({ left: -getStep(), behavior: 'smooth' });
                         });
-                        if (next) next.addEventListener('click', function() {
+                        if (next) next.addEventListener('click', function () {
                             strip.scrollBy({ left: getStep(), behavior: 'smooth' });
                         });
 
                         var isDown = false, startX = 0, startScroll = 0, isDragged = false;
-                        strip.addEventListener('mousedown', function(e) {
+                        strip.addEventListener('mousedown', function (e) {
                             isDown = true;
                             isDragged = false;
                             startX = e.pageX - strip.offsetLeft;
@@ -2153,14 +2268,14 @@
                             strip.style.cursor = 'grabbing';
                             strip.style.scrollSnapType = 'none';
                         });
-                        window.addEventListener('mouseup', function() {
+                        window.addEventListener('mouseup', function () {
                             if (!isDown) return;
                             isDown = false;
                             strip.style.cursor = 'grab';
                             strip.style.scrollSnapType = '';
-                            setTimeout(function() { isDragged = false; }, 60);
+                            setTimeout(function () { isDragged = false; }, 60);
                         });
-                        strip.addEventListener('mousemove', function(e) {
+                        strip.addEventListener('mousemove', function (e) {
                             if (!isDown) return;
                             var x = e.pageX - strip.offsetLeft;
                             var walk = x - startX;
@@ -2170,8 +2285,8 @@
                                 strip.scrollLeft = startScroll - walk;
                             }
                         });
-                        strip.querySelectorAll('a').forEach(function(link) {
-                            link.addEventListener('click', function(e) {
+                        strip.querySelectorAll('a').forEach(function (link) {
+                            link.addEventListener('click', function (e) {
                                 if (isDragged) e.preventDefault();
                             });
                         });
@@ -2957,8 +3072,8 @@
         }
 
         /* ══════════════════════════════════════════════════
-                   STYLE 2: LANDSCAPE POLYGON CARD (SESUAI GAMBAR)
-                   ══════════════════════════════════════════════════ */
+                       STYLE 2: LANDSCAPE POLYGON CARD (SESUAI GAMBAR)
+                       ══════════════════════════════════════════════════ */
         .cv-catalog-grid.is-style2 {
             display: grid;
             grid-template-columns: repeat({{ $cols }}, minmax(0, 1fr));
@@ -4124,6 +4239,7 @@
                     position: relative;
                     overflow: hidden;
                 }
+
                 .pje-cov-inner {
                     max-width: 1200px;
                     margin: 0 auto;
@@ -4131,11 +4247,13 @@
                     position: relative;
                     z-index: 2;
                 }
+
                 .pje-cov-header {
                     text-align: center;
                     max-width: 760px;
                     margin: 0 auto 2.5rem;
                 }
+
                 .pje-cov-watermark {
                     text-align: center;
                     font-size: clamp(3.25rem, 9vw, 6.5rem);
@@ -4148,24 +4266,28 @@
                     -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 20%, rgba(0, 0, 0, 0.1) 95%);
                     mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 20%, rgba(0, 0, 0, 0.1) 95%);
                 }
+
                 .pje-cov-subtitle {
                     font-size: 1.15rem;
                     font-weight: 600;
                     color: #0F172A;
                     margin: 0.75rem 0 0.45rem;
                 }
+
                 .pje-cov-desc {
                     font-size: 0.95rem;
                     color: #64748B;
                     line-height: 1.6;
                     margin: 0;
                 }
+
                 .pje-cov-stats {
                     display: grid;
                     grid-template-columns: repeat(3, 1fr);
                     gap: 1.25rem;
                     margin-bottom: 2.25rem;
                 }
+
                 .pje-cov-card {
                     position: relative;
                     background: #FFFFFF;
@@ -4176,6 +4298,7 @@
                     overflow: hidden;
                     transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
                 }
+
                 .pje-cov-card::before {
                     content: '';
                     position: absolute;
@@ -4183,11 +4306,13 @@
                     background: radial-gradient(ellipse at 50% 0%, rgba(0, 132, 255, 0.07) 0%, transparent 65%);
                     pointer-events: none;
                 }
+
                 .pje-cov-card:hover {
                     transform: translateY(-4px);
                     border-color: #0084ff;
                     box-shadow: 0 14px 32px rgba(0, 132, 255, 0.1);
                 }
+
                 .pje-cov-card-top {
                     position: relative;
                     z-index: 1;
@@ -4196,6 +4321,7 @@
                     gap: 0.85rem;
                     margin-bottom: 0.75rem;
                 }
+
                 .pje-cov-icon {
                     width: 40px;
                     height: 40px;
@@ -4207,12 +4333,14 @@
                     justify-content: center;
                     flex-shrink: 0;
                 }
+
                 .pje-cov-card-title {
                     font-size: 1rem;
                     font-weight: 600;
                     color: #0F172A;
                     margin: 0;
                 }
+
                 .pje-cov-card-sub {
                     position: relative;
                     z-index: 1;
@@ -4221,6 +4349,7 @@
                     color: #475569;
                     margin: 0;
                 }
+
                 .pje-cov-map-frame {
                     position: relative;
                     width: 100%;
@@ -4229,6 +4358,7 @@
                     box-shadow: none;
                     overflow: visible;
                 }
+
                 .pje-hq-hotspot {
                     position: absolute;
                     width: 96px;
@@ -4240,6 +4370,7 @@
                     z-index: 6;
                     padding: 0;
                 }
+
                 .pje-hq-card {
                     position: absolute;
                     z-index: 15;
@@ -4256,21 +4387,25 @@
                     transform: translate(-50%, calc(-100% - 14px)) scale(0.96);
                     transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s ease;
                 }
+
                 .pje-hq-card.is-visible {
                     opacity: 1;
                     visibility: visible;
                     pointer-events: auto;
                     transform: translate(-50%, calc(-100% - 18px)) scale(1);
                 }
+
                 .pje-hq-card-img {
                     width: 100%;
                     height: 132px;
                     object-fit: cover;
                     display: block;
                 }
+
                 .pje-hq-card-body {
                     padding: 0.85rem 0.95rem 0.95rem;
                 }
+
                 .pje-hq-card-title {
                     margin: 0 0 0.28rem;
                     font-size: 0.84rem;
@@ -4278,6 +4413,7 @@
                     color: #0F172A;
                     line-height: 1.3;
                 }
+
                 .pje-hq-rating {
                     display: inline-flex;
                     align-items: center;
@@ -4289,27 +4425,32 @@
                     border: 1px solid #E2E8F0;
                     line-height: 1;
                 }
+
                 .pje-hq-rating-score {
                     font-size: 0.72rem;
                     font-weight: 700;
                     color: #0F172A;
                 }
+
                 .pje-hq-rating-stars {
                     display: inline-flex;
                     align-items: center;
                     gap: 1.5px;
                 }
+
                 .pje-hq-rating-label {
                     font-size: 0.66rem;
                     font-weight: 500;
                     color: #64748B;
                 }
+
                 .pje-hq-card-addr {
                     margin: 0 0 0.65rem;
                     font-size: 0.72rem;
                     color: #64748B;
                     line-height: 1.48;
                 }
+
                 .pje-hq-maps-btn {
                     display: inline-flex;
                     align-items: center;
@@ -4324,11 +4465,13 @@
                     text-decoration: none;
                     transition: all 0.2s ease;
                 }
+
                 .pje-hq-maps-btn:hover {
                     border-color: #0084FF;
                     background: #EFF6FF;
                     color: #0084FF;
                 }
+
                 .pje-hq-close {
                     display: none;
                     position: absolute;
@@ -4344,6 +4487,7 @@
                     justify-content: center;
                     cursor: pointer;
                 }
+
                 @media (max-width: 640px) {
                     .pje-hq-card {
                         left: 50% !important;
@@ -4352,31 +4496,39 @@
                         width: min(292px, calc(100% - 1.5rem));
                         transform: translate(-50%, 8px) scale(0.96);
                     }
+
                     .pje-hq-card.is-visible {
                         transform: translate(-50%, 0) scale(1);
                     }
+
                     .pje-hq-card-img {
                         height: 118px;
                     }
+
                     .pje-hq-close {
                         display: inline-flex;
                     }
                 }
+
                 @media (max-width: 768px) {
                     .pje-cov-section {
                         padding: 3.75rem 0;
                     }
+
                     .pje-cov-header {
                         margin-bottom: 2rem;
                     }
+
                     .pje-cov-stats {
                         grid-template-columns: 1fr;
                         gap: 0.9rem;
                         margin-bottom: 1.75rem;
                     }
+
                     .pje-cov-card {
                         padding: 1.25rem;
                     }
+
                     .pje-cov-map-frame {
                         border-radius: 12px;
                     }
@@ -4396,30 +4548,41 @@
 
                 {{-- Transparent Interactive Dot-Matrix Coverage Map (Blue Dots, Cursor-Reactive) --}}
                 <div class="pje-cov-map-frame" id="pjeCovMapFrame" data-aos="fade-up" style="margin-top: 1.5rem;">
-                    <canvas id="mseIndonesiaMap" style="width: 100%; height: auto; display: block; max-width: 100%; background: transparent; cursor: crosshair;"></canvas>
+                    <canvas id="mseIndonesiaMap"
+                        style="width: 100%; height: auto; display: block; max-width: 100%; background: transparent; cursor: crosshair;"></canvas>
 
-                    <button type="button" id="pjeHqHotspot" class="pje-hq-hotspot" aria-label="Lihat Kantor PT Borneo Iban Jaya Perkasa Sidoarjo"></button>
+                    <button type="button" id="pjeHqHotspot" class="pje-hq-hotspot"
+                        aria-label="Lihat Kantor PT Borneo Iban Jaya Perkasa Sidoarjo"></button>
 
                     <div id="pjeHqCard" class="pje-hq-card" role="dialog" aria-label="Kantor PT Borneo Iban Jaya Perkasa">
                         <button type="button" id="pjeHqCloseBtn" class="pje-hq-close" aria-label="Tutup">
-                            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                                <path d="M18 6L6 18M6 6l12 12"/>
+                            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4"
+                                viewBox="0 0 24 24">
+                                <path d="M18 6L6 18M6 6l12 12" />
                             </svg>
                         </button>
-                        <img src="{{ asset('images/bijp-office-hq.jpg') }}" alt="PT Borneo Iban Jaya Perkasa Sidoarjo" class="pje-hq-card-img" loading="lazy">
+                        <img src="{{ asset('images/bijp-office-hq.jpg') }}" alt="PT Borneo Iban Jaya Perkasa Sidoarjo"
+                            class="pje-hq-card-img" loading="lazy">
                         <div class="pje-hq-card-body">
                             <h4 class="pje-hq-card-title">PT Borneo Iban Jaya Perkasa</h4>
                             <div class="pje-hq-rating" aria-label="Rating Google 5.0 dari 5">
                                 <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
-                                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-                                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
-                                    <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
-                                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+                                    <path fill="#4285F4"
+                                        d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z" />
+                                    <path fill="#34A853"
+                                        d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z" />
+                                    <path fill="#FBBC05"
+                                        d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z" />
+                                    <path fill="#EA4335"
+                                        d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z" />
                                 </svg>
                                 <span class="pje-hq-rating-score">5.0</span>
                                 <span class="pje-hq-rating-stars" aria-hidden="true">
                                     @for ($i = 0; $i < 5; $i++)
-                                        <svg width="11" height="11" viewBox="0 0 20 20" fill="#F59E0B"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.17c.969 0 1.371 1.24.588 1.81l-3.374 2.452a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.374-2.451a1 1 0 00-1.175 0l-3.374 2.451c-.784.57-1.838-.196-1.539-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.05 9.394c-.783-.57-.38-1.81.588-1.81h4.17a1 1 0 00.95-.69l1.286-3.967z"/></svg>
+                                        <svg width="11" height="11" viewBox="0 0 20 20" fill="#F59E0B">
+                                            <path
+                                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.17c.969 0 1.371 1.24.588 1.81l-3.374 2.452a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.374-2.451a1 1 0 00-1.175 0l-3.374 2.451c-.784.57-1.838-.196-1.539-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.05 9.394c-.783-.57-.38-1.81.588-1.81h4.17a1 1 0 00.95-.69l1.286-3.967z" />
+                                        </svg>
                                     @endfor
                                 </span>
                                 <span class="pje-hq-rating-label">Google</span>
@@ -4427,10 +4590,12 @@
                             <p class="pje-hq-card-addr">
                                 {{ $settings['address'] ?? 'Jl. Ngingas Selatan No.31, Ngingas, Kec. Waru, Kabupaten Sidoarjo, Jawa Timur 61256' }}
                             </p>
-                            <a href="https://maps.app.goo.gl/u5rqwb9sovjyFbzj6"
-                               target="_blank" rel="noopener noreferrer" class="pje-hq-maps-btn">
-                                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                            <a href="https://maps.app.goo.gl/u5rqwb9sovjyFbzj6" target="_blank" rel="noopener noreferrer"
+                                class="pje-hq-maps-btn">
+                                <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                                     <circle cx="12" cy="11" r="3" />
                                 </svg>
                                 Buka via Maps &rarr;
@@ -4443,386 +4608,386 @@
 
         {{-- Interactive Dot-Matrix Southeast Asia Coverage Map JS --}}
         <script>
-        (function() {
-            var canvas = document.getElementById('mseIndonesiaMap');
-            if (!canvas) return;
-            var dpr = Math.min(window.devicePixelRatio || 1, 2);
-            var W = 1200, H = 540;
-            canvas.width = W * dpr;
-            canvas.height = H * dpr;
-            canvas.style.width = '100%';
-            canvas.style.height = 'auto';
-            var ctx = canvas.getContext('2d');
+            (function () {
+                var canvas = document.getElementById('mseIndonesiaMap');
+                if (!canvas) return;
+                var dpr = Math.min(window.devicePixelRatio || 1, 2);
+                var W = 1200, H = 540;
+                canvas.width = W * dpr;
+                canvas.height = H * dpr;
+                canvas.style.width = '100%';
+                canvas.style.height = 'auto';
+                var ctx = canvas.getContext('2d');
 
-            var lonMin = 92.0, lonMax = 144.0;
-            var latMin = -12.0, latMax = 24.0;
-            var padX = 40, padY = 30;
-            var usableW = W - 2 * padX;
-            var usableH = H - 2 * padY;
+                var lonMin = 92.0, lonMax = 144.0;
+                var latMin = -12.0, latMax = 24.0;
+                var padX = 40, padY = 30;
+                var usableW = W - 2 * padX;
+                var usableH = H - 2 * padY;
 
-            function project(lon, lat) {
-                var x = padX + (lon - lonMin) / (lonMax - lonMin) * usableW;
-                var latRad = Math.max(-80, Math.min(80, lat)) * Math.PI / 180;
-                var latMinRad = latMin * Math.PI / 180;
-                var latMaxRad = latMax * Math.PI / 180;
-                var yProj = Math.log(Math.tan(Math.PI / 4 + latRad / 2));
-                var yMin  = Math.log(Math.tan(Math.PI / 4 + latMinRad / 2));
-                var yMax  = Math.log(Math.tan(Math.PI / 4 + latMaxRad / 2));
-                var y = padY + (1 - (yProj - yMin) / (yMax - yMin)) * usableH;
-                return [x, y];
-            }
-
-            var landDots = [];
-            var seaCanvas = null;
-            var cities = [
-                { name: 'SURABAYA (HQ)',      lon: 112.75, lat: -7.25, hq: true },
-                { name: 'JAKARTA',            lon: 106.85, lat: -6.21, hq: false },
-                { name: 'MEDAN',              lon: 98.67,  lat: 3.59,  hq: false },
-                { name: 'BALIKPAPAN',         lon: 116.83, lat: -1.27, hq: false },
-                { name: 'MAKASSAR',           lon: 119.42, lat: -5.14, hq: false },
-                { name: 'JAYAPURA',           lon: 140.72, lat: -2.53, hq: false },
-                { name: 'SINGAPORE',          lon: 103.82, lat: 1.35,  hq: false },
-                { name: 'KUALA LUMPUR',       lon: 101.69, lat: 3.14,  hq: false },
-                { name: 'HO CHI MINH',        lon: 106.63, lat: 10.82, hq: false },
-                { name: 'BANGKOK',            lon: 100.50, lat: 13.75, hq: false },
-                { name: 'MANILA',             lon: 120.98, lat: 14.60, hq: false },
-                { name: 'DILI (TIMOR LESTE)', lon: 125.58, lat: -8.56, hq: false }
-            ].map(function(c) {
-                var p = project(c.lon, c.lat);
-                c.cx = p[0];
-                c.cy = p[1];
-                return c;
-            });
-
-            var pointer = { x: -9999, y: -9999, vx: 0, vy: 0, active: false };
-            var rafId = null;
-
-            function drawFrame() {
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                ctx.clearRect(0, 0, W, H);
-
-                // 1. Blit pre-rendered static sea dots in 1 call (~0.1ms)
-                if (seaCanvas) {
-                    ctx.drawImage(seaCanvas, 0, 0, W, H);
+                function project(lon, lat) {
+                    var x = padX + (lon - lonMin) / (lonMax - lonMin) * usableW;
+                    var latRad = Math.max(-80, Math.min(80, lat)) * Math.PI / 180;
+                    var latMinRad = latMin * Math.PI / 180;
+                    var latMaxRad = latMax * Math.PI / 180;
+                    var yProj = Math.log(Math.tan(Math.PI / 4 + latRad / 2));
+                    var yMin = Math.log(Math.tan(Math.PI / 4 + latMinRad / 2));
+                    var yMax = Math.log(Math.tan(Math.PI / 4 + latMaxRad / 2));
+                    var y = padY + (1 - (yProj - yMin) / (yMax - yMin)) * usableH;
+                    return [x, y];
                 }
 
-                var radius = 120;
-                var radiusSq = radius * radius;
-                var stillMoving = pointer.active;
+                var landDots = [];
+                var seaCanvas = null;
+                var cities = [
+                    { name: 'SURABAYA (HQ)', lon: 112.75, lat: -7.25, hq: true },
+                    { name: 'JAKARTA', lon: 106.85, lat: -6.21, hq: false },
+                    { name: 'MEDAN', lon: 98.67, lat: 3.59, hq: false },
+                    { name: 'BALIKPAPAN', lon: 116.83, lat: -1.27, hq: false },
+                    { name: 'MAKASSAR', lon: 119.42, lat: -5.14, hq: false },
+                    { name: 'JAYAPURA', lon: 140.72, lat: -2.53, hq: false },
+                    { name: 'SINGAPORE', lon: 103.82, lat: 1.35, hq: false },
+                    { name: 'KUALA LUMPUR', lon: 101.69, lat: 3.14, hq: false },
+                    { name: 'HO CHI MINH', lon: 106.63, lat: 10.82, hq: false },
+                    { name: 'BANGKOK', lon: 100.50, lat: 13.75, hq: false },
+                    { name: 'MANILA', lon: 120.98, lat: 14.60, hq: false },
+                    { name: 'DILI (TIMOR LESTE)', lon: 125.58, lat: -8.56, hq: false }
+                ].map(function (c) {
+                    var p = project(c.lon, c.lat);
+                    c.cx = p[0];
+                    c.cy = p[1];
+                    return c;
+                });
 
-                // Subtle soft radial halo under cursor
-                if (pointer.active) {
-                    var grad = ctx.createRadialGradient(pointer.x, pointer.y, 4, pointer.x, pointer.y, radius);
-                    grad.addColorStop(0, 'rgba(0, 132, 255, 0.12)');
-                    grad.addColorStop(1, 'rgba(0, 132, 255, 0)');
-                    ctx.fillStyle = grad;
+                var pointer = { x: -9999, y: -9999, vx: 0, vy: 0, active: false };
+                var rafId = null;
+
+                function drawFrame() {
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                    ctx.clearRect(0, 0, W, H);
+
+                    // 1. Blit pre-rendered static sea dots in 1 call (~0.1ms)
+                    if (seaCanvas) {
+                        ctx.drawImage(seaCanvas, 0, 0, W, H);
+                    }
+
+                    var radius = 120;
+                    var radiusSq = radius * radius;
+                    var stillMoving = pointer.active;
+
+                    // Subtle soft radial halo under cursor
+                    if (pointer.active) {
+                        var grad = ctx.createRadialGradient(pointer.x, pointer.y, 4, pointer.x, pointer.y, radius);
+                        grad.addColorStop(0, 'rgba(0, 132, 255, 0.12)');
+                        grad.addColorStop(1, 'rgba(0, 132, 255, 0)');
+                        ctx.fillStyle = grad;
+                        ctx.beginPath();
+                        ctx.arc(pointer.x, pointer.y, radius, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    // 2. Batch all resting land dots into ONE single path, and collect ~150 active dots
+                    var activeDots = [];
                     ctx.beginPath();
-                    ctx.arc(pointer.x, pointer.y, radius, 0, Math.PI * 2);
-                    ctx.fill();
-                }
 
-                // 2. Batch all resting land dots into ONE single path, and collect ~150 active dots
-                var activeDots = [];
-                ctx.beginPath();
+                    for (var i = 0; i < landDots.length; i++) {
+                        var d = landDots[i];
+                        var dx = pointer.x - d.ox;
+                        var dy = pointer.y - d.oy;
+                        var distSq = pointer.active ? (dx * dx + dy * dy) : 99999999;
 
-                for (var i = 0; i < landDots.length; i++) {
-                    var d = landDots[i];
-                    var dx = pointer.x - d.ox;
-                    var dy = pointer.y - d.oy;
-                    var distSq = pointer.active ? (dx * dx + dy * dy) : 99999999;
+                        if (distSq < radiusSq) {
+                            var dist = Math.sqrt(distSq);
+                            var norm = 1 - (dist / radius);
+                            var ease = norm * norm;
+                            var invDist = dist > 0.001 ? (1 / dist) : 0;
 
-                    if (distSq < radiusSq) {
-                        var dist = Math.sqrt(distSq);
-                        var norm = 1 - (dist / radius);
-                        var ease = norm * norm;
-                        var invDist = dist > 0.001 ? (1 / dist) : 0;
+                            var targetX = d.ox + dx * invDist * (10 * ease) + (pointer.vx * 0.18 * ease);
+                            var targetY = d.oy + dy * invDist * (10 * ease) - (9 * ease) + (pointer.vy * 0.18 * ease);
+                            var targetR = 1.9 + (2.2 * ease);
+                            var targetA = Math.min(1, 0.55 + (0.43 * ease));
 
-                        var targetX = d.ox + dx * invDist * (10 * ease) + (pointer.vx * 0.18 * ease);
-                        var targetY = d.oy + dy * invDist * (10 * ease) - (9 * ease) + (pointer.vy * 0.18 * ease);
-                        var targetR = 1.9 + (2.2 * ease);
-                        var targetA = Math.min(1, 0.55 + (0.43 * ease));
-
-                        d.x += (targetX - d.x) * 0.24;
-                        d.y += (targetY - d.y) * 0.24;
-                        d.r += (targetR - d.r) * 0.24;
-                        d.a += (targetA - d.a) * 0.24;
-                        d.dirty = true;
-                        stillMoving = true;
-                        activeDots.push(d);
-                    } else if (d.dirty) {
-                        d.x += (d.ox - d.x) * 0.22;
-                        d.y += (d.oy - d.y) * 0.22;
-                        d.r += (1.9 - d.r) * 0.22;
-                        d.a += (0.55 - d.a) * 0.22;
-
-                        if (Math.abs(d.ox - d.x) < 0.08 && Math.abs(d.oy - d.y) < 0.08 && Math.abs(1.9 - d.r) < 0.04) {
-                            d.x = d.ox;
-                            d.y = d.oy;
-                            d.r = 1.9;
-                            d.a = 0.55;
-                            d.dirty = false;
-                            ctx.moveTo(d.ox + 1.9, d.oy);
-                            ctx.arc(d.ox, d.oy, 1.9, 0, Math.PI * 2);
-                        } else {
+                            d.x += (targetX - d.x) * 0.24;
+                            d.y += (targetY - d.y) * 0.24;
+                            d.r += (targetR - d.r) * 0.24;
+                            d.a += (targetA - d.a) * 0.24;
+                            d.dirty = true;
                             stillMoving = true;
                             activeDots.push(d);
-                        }
-                    } else {
-                        ctx.moveTo(d.ox + 1.9, d.oy);
-                        ctx.arc(d.ox, d.oy, 1.9, 0, Math.PI * 2);
-                    }
-                }
+                        } else if (d.dirty) {
+                            d.x += (d.ox - d.x) * 0.22;
+                            d.y += (d.oy - d.y) * 0.22;
+                            d.r += (1.9 - d.r) * 0.22;
+                            d.a += (0.55 - d.a) * 0.22;
 
-                ctx.fillStyle = 'rgba(0, 132, 255, 0.55)';
-                ctx.fill();
-
-                // 3. Draw only the ~150 active/elevated dots
-                for (var k = 0; k < activeDots.length; k++) {
-                    var ad = activeDots[k];
-                    ctx.beginPath();
-                    ctx.arc(ad.x, ad.y, ad.r, 0, Math.PI * 2);
-                    ctx.fillStyle = 'rgba(0, 132, 255, ' + ad.a.toFixed(2) + ')';
-                    ctx.fill();
-                }
-
-                // Decay pointer velocity
-                pointer.vx *= 0.85;
-                pointer.vy *= 0.85;
-
-                // City Hub Pins (also gently pop when cursor is near)
-                for (var j = 0; j < cities.length; j++) {
-                    var c = cities[j];
-                    var cx = c.cx, cy = c.cy;
-                    if (cx < 0 || cx > W || cy < 0 || cy > H) continue;
-
-                    var popScale = 1;
-                    var popLift = 0;
-                    if (pointer.active) {
-                        var cdx = pointer.x - cx;
-                        var cdy = pointer.y - cy;
-                        var cdist = Math.sqrt(cdx * cdx + cdy * cdy);
-                        if (cdist < 90) {
-                            var ce = 1 - (cdist / 90);
-                            popScale = 1 + 0.28 * ce;
-                            popLift = 5 * ce;
-                        }
-                    }
-
-                    var py = cy - popLift;
-
-                    if (c.hq) {
-                        ctx.beginPath();
-                        ctx.arc(cx, py, 8 * popScale, 0, Math.PI * 2);
-                        ctx.strokeStyle = '#0084ff';
-                        ctx.lineWidth = 2;
-                        ctx.stroke();
-
-                        ctx.beginPath();
-                        ctx.arc(cx, py, 3.5 * popScale, 0, Math.PI * 2);
-                        ctx.fillStyle = '#0084ff';
-                        ctx.fill();
-
-                        ctx.font = "bold 10px 'Montserrat', sans-serif";
-                        var txt = c.name;
-                        var tw = ctx.measureText(txt).width;
-                        ctx.fillStyle = '#0084ff';
-                        ctx.fillRect(cx - tw/2 - 6, py - 24, tw + 12, 16);
-                        ctx.fillStyle = '#FFFFFF';
-                        ctx.textAlign = 'center';
-                        ctx.textBaseline = 'middle';
-                        ctx.fillText(txt, cx, py - 16);
-                    } else {
-                        ctx.beginPath();
-                        ctx.arc(cx, py, 4 * popScale, 0, Math.PI * 2);
-                        ctx.strokeStyle = 'rgba(0, 132, 255, 0.72)';
-                        ctx.lineWidth = 1.25;
-                        ctx.stroke();
-
-                        ctx.beginPath();
-                        ctx.arc(cx, py, 2 * popScale, 0, Math.PI * 2);
-                        ctx.fillStyle = '#0084ff';
-                        ctx.fill();
-
-                        ctx.font = (popScale > 1.08 ? "700 10px" : "600 9px") + " 'Montserrat', sans-serif";
-                        ctx.textAlign = 'center';
-                        ctx.textBaseline = 'bottom';
-                        ctx.strokeStyle = '#FFFFFF';
-                        ctx.lineWidth = 3;
-                        ctx.strokeText(c.name, cx, py - 7);
-                        ctx.fillStyle = popScale > 1.08 ? '#0084ff' : '#0F172A';
-                        ctx.fillText(c.name, cx, py - 7);
-                    }
-                }
-
-                if (stillMoving) {
-                    rafId = requestAnimationFrame(drawFrame);
-                } else {
-                    rafId = null;
-                }
-            }
-
-            function scheduleDraw() {
-                if (!rafId) {
-                    rafId = requestAnimationFrame(drawFrame);
-                }
-            }
-
-            function updatePointer(clientX, clientY) {
-                var rect = canvas.getBoundingClientRect();
-                if (!rect.width || !rect.height) return;
-                var nx = (clientX - rect.left) * (W / rect.width);
-                var ny = (clientY - rect.top) * (H / rect.height);
-                if (pointer.active) {
-                    pointer.vx = nx - pointer.x;
-                    pointer.vy = ny - pointer.y;
-                }
-                pointer.x = nx;
-                pointer.y = ny;
-                pointer.active = true;
-                scheduleDraw();
-            }
-
-            canvas.addEventListener('mousemove', function(e) {
-                updatePointer(e.clientX, e.clientY);
-            });
-            canvas.addEventListener('mouseleave', function() {
-                pointer.active = false;
-                scheduleDraw();
-            });
-            canvas.addEventListener('touchmove', function(e) {
-                if (e.touches && e.touches[0]) {
-                    updatePointer(e.touches[0].clientX, e.touches[0].clientY);
-                }
-            }, { passive: true });
-            canvas.addEventListener('touchend', function() {
-                pointer.active = false;
-                scheduleDraw();
-            });
-
-            // Surabaya HQ Hover / Tap Popover Card
-            (function initHqPopover() {
-                var hqCity = cities.find(function(c) { return c.hq; });
-                var hotspot = document.getElementById('pjeHqHotspot');
-                var card = document.getElementById('pjeHqCard');
-                var closeBtn = document.getElementById('pjeHqCloseBtn');
-                var frame = document.getElementById('pjeCovMapFrame');
-                if (!hqCity || !hotspot || !card || !frame) return;
-
-                var leftPct = (hqCity.cx / W) * 100;
-                var topPct = (hqCity.cy / H) * 100;
-                hotspot.style.left = leftPct + '%';
-                hotspot.style.top = topPct + '%';
-                card.style.left = leftPct + '%';
-                card.style.top = topPct + '%';
-
-                var hideTimer = null;
-                function showCard() {
-                    clearTimeout(hideTimer);
-                    card.classList.add('is-visible');
-                }
-                function scheduleHide() {
-                    clearTimeout(hideTimer);
-                    hideTimer = setTimeout(function() {
-                        card.classList.remove('is-visible');
-                    }, 180);
-                }
-
-                hotspot.addEventListener('mouseenter', showCard);
-                hotspot.addEventListener('mouseleave', scheduleHide);
-                card.addEventListener('mouseenter', showCard);
-                card.addEventListener('mouseleave', scheduleHide);
-
-                hotspot.addEventListener('click', function(e) {
-                    e.stopPropagation();
-                    if (card.classList.contains('is-visible')) card.classList.remove('is-visible');
-                    else showCard();
-                });
-                if (closeBtn) {
-                    closeBtn.addEventListener('click', function(e) {
-                        e.stopPropagation();
-                        card.classList.remove('is-visible');
-                    });
-                }
-                document.addEventListener('click', function(e) {
-                    if (!frame.contains(e.target)) {
-                        card.classList.remove('is-visible');
-                    }
-                });
-            })();
-
-            fetch('{{ asset("data/seaGeo.json") }}')
-                .then(function(r) {
-                    if (!r.ok) throw new Error('Network error');
-                    return r.json();
-                })
-                .then(function(geo) {
-                    var off = document.createElement('canvas');
-                    off.width = W;
-                    off.height = H;
-                    var octx = off.getContext('2d');
-                    octx.fillStyle = '#000000';
-                    octx.fillRect(0, 0, W, H);
-                    octx.fillStyle = '#FFFFFF';
-
-                    geo.features.forEach(function(feat) {
-                        var geom = feat.geometry;
-                        if (!geom) return;
-                        var polys = geom.type === 'Polygon' ? [geom.coordinates] : (geom.type === 'MultiPolygon' ? geom.coordinates : []);
-                        polys.forEach(function(poly) {
-                            poly.forEach(function(ring) {
-                                octx.beginPath();
-                                ring.forEach(function(pt, idx) {
-                                    var p = project(pt[0], pt[1]);
-                                    if (idx === 0) octx.moveTo(p[0], p[1]);
-                                    else octx.lineTo(p[0], p[1]);
-                                });
-                                octx.closePath();
-                                octx.fill();
-                            });
-                        });
-                    });
-
-                    var imgData = octx.getImageData(0, 0, W, H).data;
-                    var step = 6;
-
-                    seaCanvas = document.createElement('canvas');
-                    seaCanvas.width = W;
-                    seaCanvas.height = H;
-                    var sctx = seaCanvas.getContext('2d');
-                    sctx.beginPath();
-
-                    for (var y = 0; y < H; y += step) {
-                        for (var x = 0; x < W; x += step) {
-                            var idx = (y * W + x) * 4;
-                            var isLand = imgData[idx] > 120;
-                            if (isLand) {
-                                landDots.push({
-                                    ox: x, oy: y,
-                                    x: x, y: y,
-                                    r: 1.9, a: 0.55,
-                                    dirty: false
-                                });
+                            if (Math.abs(d.ox - d.x) < 0.08 && Math.abs(d.oy - d.y) < 0.08 && Math.abs(1.9 - d.r) < 0.04) {
+                                d.x = d.ox;
+                                d.y = d.oy;
+                                d.r = 1.9;
+                                d.a = 0.55;
+                                d.dirty = false;
+                                ctx.moveTo(d.ox + 1.9, d.oy);
+                                ctx.arc(d.ox, d.oy, 1.9, 0, Math.PI * 2);
                             } else {
-                                sctx.moveTo(x + 0.8, y);
-                                sctx.arc(x, y, 0.8, 0, Math.PI * 2);
+                                stillMoving = true;
+                                activeDots.push(d);
+                            }
+                        } else {
+                            ctx.moveTo(d.ox + 1.9, d.oy);
+                            ctx.arc(d.ox, d.oy, 1.9, 0, Math.PI * 2);
+                        }
+                    }
+
+                    ctx.fillStyle = 'rgba(0, 132, 255, 0.55)';
+                    ctx.fill();
+
+                    // 3. Draw only the ~150 active/elevated dots
+                    for (var k = 0; k < activeDots.length; k++) {
+                        var ad = activeDots[k];
+                        ctx.beginPath();
+                        ctx.arc(ad.x, ad.y, ad.r, 0, Math.PI * 2);
+                        ctx.fillStyle = 'rgba(0, 132, 255, ' + ad.a.toFixed(2) + ')';
+                        ctx.fill();
+                    }
+
+                    // Decay pointer velocity
+                    pointer.vx *= 0.85;
+                    pointer.vy *= 0.85;
+
+                    // City Hub Pins (also gently pop when cursor is near)
+                    for (var j = 0; j < cities.length; j++) {
+                        var c = cities[j];
+                        var cx = c.cx, cy = c.cy;
+                        if (cx < 0 || cx > W || cy < 0 || cy > H) continue;
+
+                        var popScale = 1;
+                        var popLift = 0;
+                        if (pointer.active) {
+                            var cdx = pointer.x - cx;
+                            var cdy = pointer.y - cy;
+                            var cdist = Math.sqrt(cdx * cdx + cdy * cdy);
+                            if (cdist < 90) {
+                                var ce = 1 - (cdist / 90);
+                                popScale = 1 + 0.28 * ce;
+                                popLift = 5 * ce;
                             }
                         }
+
+                        var py = cy - popLift;
+
+                        if (c.hq) {
+                            ctx.beginPath();
+                            ctx.arc(cx, py, 8 * popScale, 0, Math.PI * 2);
+                            ctx.strokeStyle = '#0084ff';
+                            ctx.lineWidth = 2;
+                            ctx.stroke();
+
+                            ctx.beginPath();
+                            ctx.arc(cx, py, 3.5 * popScale, 0, Math.PI * 2);
+                            ctx.fillStyle = '#0084ff';
+                            ctx.fill();
+
+                            ctx.font = "bold 10px 'Montserrat', sans-serif";
+                            var txt = c.name;
+                            var tw = ctx.measureText(txt).width;
+                            ctx.fillStyle = '#0084ff';
+                            ctx.fillRect(cx - tw / 2 - 6, py - 24, tw + 12, 16);
+                            ctx.fillStyle = '#FFFFFF';
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'middle';
+                            ctx.fillText(txt, cx, py - 16);
+                        } else {
+                            ctx.beginPath();
+                            ctx.arc(cx, py, 4 * popScale, 0, Math.PI * 2);
+                            ctx.strokeStyle = 'rgba(0, 132, 255, 0.72)';
+                            ctx.lineWidth = 1.25;
+                            ctx.stroke();
+
+                            ctx.beginPath();
+                            ctx.arc(cx, py, 2 * popScale, 0, Math.PI * 2);
+                            ctx.fillStyle = '#0084ff';
+                            ctx.fill();
+
+                            ctx.font = (popScale > 1.08 ? "700 10px" : "600 9px") + " 'Montserrat', sans-serif";
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'bottom';
+                            ctx.strokeStyle = '#FFFFFF';
+                            ctx.lineWidth = 3;
+                            ctx.strokeText(c.name, cx, py - 7);
+                            ctx.fillStyle = popScale > 1.08 ? '#0084ff' : '#0F172A';
+                            ctx.fillText(c.name, cx, py - 7);
+                        }
                     }
 
-                    sctx.fillStyle = 'rgba(0, 132, 255, 0.08)';
-                    sctx.fill();
+                    if (stillMoving) {
+                        rafId = requestAnimationFrame(drawFrame);
+                    } else {
+                        rafId = null;
+                    }
+                }
 
-                    drawFrame();
-                })
-                .catch(function() {
-                    var fallbackImg = new Image();
-                    fallbackImg.onload = function() {
-                        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                        ctx.drawImage(fallbackImg, 0, 0, W, H);
-                    };
-                    fallbackImg.src = '{{ asset("images/sea_map_final_preview.png") }}';
+                function scheduleDraw() {
+                    if (!rafId) {
+                        rafId = requestAnimationFrame(drawFrame);
+                    }
+                }
+
+                function updatePointer(clientX, clientY) {
+                    var rect = canvas.getBoundingClientRect();
+                    if (!rect.width || !rect.height) return;
+                    var nx = (clientX - rect.left) * (W / rect.width);
+                    var ny = (clientY - rect.top) * (H / rect.height);
+                    if (pointer.active) {
+                        pointer.vx = nx - pointer.x;
+                        pointer.vy = ny - pointer.y;
+                    }
+                    pointer.x = nx;
+                    pointer.y = ny;
+                    pointer.active = true;
+                    scheduleDraw();
+                }
+
+                canvas.addEventListener('mousemove', function (e) {
+                    updatePointer(e.clientX, e.clientY);
                 });
-        })();
+                canvas.addEventListener('mouseleave', function () {
+                    pointer.active = false;
+                    scheduleDraw();
+                });
+                canvas.addEventListener('touchmove', function (e) {
+                    if (e.touches && e.touches[0]) {
+                        updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+                    }
+                }, { passive: true });
+                canvas.addEventListener('touchend', function () {
+                    pointer.active = false;
+                    scheduleDraw();
+                });
+
+                // Surabaya HQ Hover / Tap Popover Card
+                (function initHqPopover() {
+                    var hqCity = cities.find(function (c) { return c.hq; });
+                    var hotspot = document.getElementById('pjeHqHotspot');
+                    var card = document.getElementById('pjeHqCard');
+                    var closeBtn = document.getElementById('pjeHqCloseBtn');
+                    var frame = document.getElementById('pjeCovMapFrame');
+                    if (!hqCity || !hotspot || !card || !frame) return;
+
+                    var leftPct = (hqCity.cx / W) * 100;
+                    var topPct = (hqCity.cy / H) * 100;
+                    hotspot.style.left = leftPct + '%';
+                    hotspot.style.top = topPct + '%';
+                    card.style.left = leftPct + '%';
+                    card.style.top = topPct + '%';
+
+                    var hideTimer = null;
+                    function showCard() {
+                        clearTimeout(hideTimer);
+                        card.classList.add('is-visible');
+                    }
+                    function scheduleHide() {
+                        clearTimeout(hideTimer);
+                        hideTimer = setTimeout(function () {
+                            card.classList.remove('is-visible');
+                        }, 180);
+                    }
+
+                    hotspot.addEventListener('mouseenter', showCard);
+                    hotspot.addEventListener('mouseleave', scheduleHide);
+                    card.addEventListener('mouseenter', showCard);
+                    card.addEventListener('mouseleave', scheduleHide);
+
+                    hotspot.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        if (card.classList.contains('is-visible')) card.classList.remove('is-visible');
+                        else showCard();
+                    });
+                    if (closeBtn) {
+                        closeBtn.addEventListener('click', function (e) {
+                            e.stopPropagation();
+                            card.classList.remove('is-visible');
+                        });
+                    }
+                    document.addEventListener('click', function (e) {
+                        if (!frame.contains(e.target)) {
+                            card.classList.remove('is-visible');
+                        }
+                    });
+                })();
+
+                fetch('{{ asset("data/seaGeo.json") }}')
+                    .then(function (r) {
+                        if (!r.ok) throw new Error('Network error');
+                        return r.json();
+                    })
+                    .then(function (geo) {
+                        var off = document.createElement('canvas');
+                        off.width = W;
+                        off.height = H;
+                        var octx = off.getContext('2d');
+                        octx.fillStyle = '#000000';
+                        octx.fillRect(0, 0, W, H);
+                        octx.fillStyle = '#FFFFFF';
+
+                        geo.features.forEach(function (feat) {
+                            var geom = feat.geometry;
+                            if (!geom) return;
+                            var polys = geom.type === 'Polygon' ? [geom.coordinates] : (geom.type === 'MultiPolygon' ? geom.coordinates : []);
+                            polys.forEach(function (poly) {
+                                poly.forEach(function (ring) {
+                                    octx.beginPath();
+                                    ring.forEach(function (pt, idx) {
+                                        var p = project(pt[0], pt[1]);
+                                        if (idx === 0) octx.moveTo(p[0], p[1]);
+                                        else octx.lineTo(p[0], p[1]);
+                                    });
+                                    octx.closePath();
+                                    octx.fill();
+                                });
+                            });
+                        });
+
+                        var imgData = octx.getImageData(0, 0, W, H).data;
+                        var step = 6;
+
+                        seaCanvas = document.createElement('canvas');
+                        seaCanvas.width = W;
+                        seaCanvas.height = H;
+                        var sctx = seaCanvas.getContext('2d');
+                        sctx.beginPath();
+
+                        for (var y = 0; y < H; y += step) {
+                            for (var x = 0; x < W; x += step) {
+                                var idx = (y * W + x) * 4;
+                                var isLand = imgData[idx] > 120;
+                                if (isLand) {
+                                    landDots.push({
+                                        ox: x, oy: y,
+                                        x: x, y: y,
+                                        r: 1.9, a: 0.55,
+                                        dirty: false
+                                    });
+                                } else {
+                                    sctx.moveTo(x + 0.8, y);
+                                    sctx.arc(x, y, 0.8, 0, Math.PI * 2);
+                                }
+                            }
+                        }
+
+                        sctx.fillStyle = 'rgba(0, 132, 255, 0.08)';
+                        sctx.fill();
+
+                        drawFrame();
+                    })
+                    .catch(function () {
+                        var fallbackImg = new Image();
+                        fallbackImg.onload = function () {
+                            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                            ctx.drawImage(fallbackImg, 0, 0, W, H);
+                        };
+                        fallbackImg.src = '{{ asset("images/sea_map_final_preview.png") }}';
+                    });
+            })();
         </script>
     @endif
 
@@ -5156,6 +5321,7 @@
                     border-top: 1px solid #E2E8F0;
                     font-family: 'Montserrat', sans-serif;
                 }
+
                 .pje-art-split {
                     max-width: 1360px;
                     margin: 0 auto;
@@ -5165,12 +5331,14 @@
                     gap: 2.25rem;
                     align-items: center;
                 }
+
                 .pje-art-left {
                     position: relative;
                     display: flex;
                     align-items: center;
                     justify-content: flex-start;
                 }
+
                 .pje-art-left-copy {
                     position: relative;
                     z-index: 2;
@@ -5178,6 +5346,7 @@
                     padding: 0.5rem 1rem 0.5rem 0;
                     max-width: 380px;
                 }
+
                 .pje-art-headline {
                     font-size: clamp(1.65rem, 3.1vw, 2.45rem);
                     font-weight: 400;
@@ -5186,23 +5355,27 @@
                     margin: 0 0 0.85rem;
                     color: #0F172A !important;
                 }
+
                 .pje-art-subdesc {
                     font-size: 0.85rem;
                     line-height: 1.65;
                     color: #475569;
                     margin: 0;
                 }
+
                 .pje-art-right {
                     min-width: 0;
                     display: flex;
                     flex-direction: column;
                 }
+
                 .pje-art-top-bar {
                     display: flex;
                     justify-content: flex-end;
                     padding-right: 2rem;
                     margin-bottom: 1rem;
                 }
+
                 .pje-art-all-link {
                     display: inline-flex;
                     align-items: center;
@@ -5213,11 +5386,13 @@
                     text-decoration: none;
                     transition: opacity 0.2s ease, transform 0.2s ease;
                 }
+
                 .pje-art-all-link:hover {
                     opacity: 0.85;
                     transform: translateX(3px);
                     color: #0084ff;
                 }
+
                 .pje-art-track {
                     display: flex;
                     gap: 1.25rem;
@@ -5228,9 +5403,11 @@
                     scrollbar-width: none;
                     padding: 0.25rem 2rem 1.25rem 0.25rem;
                 }
+
                 .pje-art-track::-webkit-scrollbar {
                     display: none;
                 }
+
                 .pje-art-card {
                     flex: 0 0 285px;
                     min-width: 285px;
@@ -5249,15 +5426,18 @@
                     box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
                     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
                 }
+
                 .pje-art-card:hover {
                     transform: translateY(-4px);
                     border-color: #2563EB;
                     box-shadow: 0 18px 38px rgba(37, 99, 235, 0.14);
                 }
+
                 .pje-art-card-top {
                     position: relative;
                     z-index: 3;
                 }
+
                 .pje-art-card-arrow {
                     position: absolute;
                     top: 0;
@@ -5272,11 +5452,13 @@
                     justify-content: center;
                     transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
                 }
+
                 .pje-art-card:hover .pje-art-card-arrow {
                     background: #2563EB;
                     color: #FFFFFF;
                     transform: translate(1px, -1px);
                 }
+
                 .pje-art-title {
                     font-size: 0.96rem;
                     font-weight: 500;
@@ -5288,6 +5470,7 @@
                     -webkit-box-orient: vertical;
                     overflow: hidden;
                 }
+
                 .pje-art-desc {
                     font-size: 0.78rem;
                     line-height: 1.55;
@@ -5298,6 +5481,7 @@
                     -webkit-box-orient: vertical;
                     overflow: hidden;
                 }
+
                 .pje-art-visual {
                     position: relative;
                     width: 100%;
@@ -5312,6 +5496,7 @@
                     justify-content: center;
                     color: #2563EB;
                 }
+
                 .pje-art-visual img {
                     width: 100%;
                     height: 100%;
@@ -5319,9 +5504,11 @@
                     display: block;
                     transition: transform 0.35s ease;
                 }
+
                 .pje-art-card:hover .pje-art-visual img {
                     transform: scale(1.04);
                 }
+
                 .pje-art-meta {
                     margin-top: 0.75rem;
                     display: flex;
@@ -5332,6 +5519,7 @@
                     font-weight: 600;
                     color: #64748B;
                 }
+
                 .pje-art-progress-wrap {
                     margin-right: 2rem;
                     height: 2px;
@@ -5341,6 +5529,7 @@
                     overflow: hidden;
                     border-radius: 99px;
                 }
+
                 .pje-art-progress-bar {
                     width: 28%;
                     height: 100%;
@@ -5356,29 +5545,37 @@
                         padding: 0 1.25rem;
                         gap: 1.75rem;
                     }
+
                     .pje-art-left {
                         justify-content: flex-start;
                     }
+
                     .pje-art-top-bar {
                         padding-right: 0;
                     }
+
                     .pje-art-track {
                         padding-right: 0.25rem;
                     }
+
                     .pje-art-progress-wrap {
                         margin-right: 0;
                     }
                 }
+
                 @media (max-width: 640px) {
                     .pje-art-section {
                         padding: 3.5rem 0 3.25rem;
                     }
+
                     .pje-art-left-copy {
                         padding: 0;
                     }
+
                     .pje-art-headline {
                         font-size: 1.55rem;
                     }
+
                     .pje-art-card {
                         flex: 0 0 78vw;
                         min-width: 78vw;
@@ -5392,12 +5589,11 @@
                 <div class="pje-art-left" data-aos="fade-right">
                     <div class="pje-art-left-copy">
                         <h2 class="pje-art-headline">
-                            Artikel &amp; Insight<br>
-                            Manufaktur Logam<br>
-                            untuk Bisnis Anda
+                            Artikel &amp; Insight
                         </h2>
                         <p class="pje-art-subdesc">
-                            Wawasan seputar fabrikasi logam, standar pemilihan komponen industri, perawatan perkakas, dan solusi produksi custom untuk bisnis Anda.
+                            Wawasan seputar fabrikasi logam, standar pemilihan komponen industri, perawatan perkakas, dan solusi
+                            produksi custom untuk bisnis Anda.
                         </p>
                     </div>
                 </div>
@@ -5407,7 +5603,10 @@
                     <div class="pje-art-top-bar">
                         <a href="{{ route('articles') }}" class="pje-art-all-link">
                             Semua Artikel
-                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"
+                                viewBox="0 0 24 24">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
                         </a>
                     </div>
 
@@ -5416,22 +5615,28 @@
                             <a href="{{ route('articles.show', $article->slug) }}" class="pje-art-card">
                                 <div class="pje-art-card-top">
                                     <span class="pje-art-card-arrow" aria-hidden="true">
-                                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                                            viewBox="0 0 24 24">
+                                            <path d="M7 17L17 7M17 7H7M17 7V17" />
+                                        </svg>
                                     </span>
                                     <h3 class="pje-art-title">{{ $article->title }}</h3>
-                                    <p class="pje-art-desc">{{ Str::words(strip_tags($article->excerpt ?? $article->content), 16, '...') }}</p>
+                                    <p class="pje-art-desc">
+                                        {{ Str::words(strip_tags($article->excerpt ?? $article->content), 16, '...') }}</p>
                                 </div>
 
                                 <div>
                                     <div class="pje-art-visual">
                                         @if($article->image)
-                                            <img src="{{ asset('storage/' . $article->image) }}" alt="{{ $article->alt_text }}" width="400" height="225" loading="lazy">
+                                            <img src="{{ asset('storage/' . $article->image) }}" alt="{{ $article->alt_text }}"
+                                                width="400" height="225" loading="lazy">
                                         @else
-                                            <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                                                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
-                                                <polyline points="14 2 14 8 20 8"/>
-                                                <line x1="16" y1="13" x2="8" y2="13"/>
-                                                <line x1="16" y1="17" x2="8" y2="17"/>
+                                            <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6"
+                                                viewBox="0 0 24 24">
+                                                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                                                <polyline points="14 2 14 8 20 8" />
+                                                <line x1="16" y1="13" x2="8" y2="13" />
+                                                <line x1="16" y1="17" x2="8" y2="17" />
                                             </svg>
                                         @endif
                                     </div>
@@ -5451,9 +5656,9 @@
             </div>
 
             <script>
-                (function() {
+                (function () {
                     var track = document.getElementById('pjeArtTrack');
-                    var bar   = document.getElementById('pjeArtProgress');
+                    var bar = document.getElementById('pjeArtProgress');
                     if (!track || !bar) return;
                     function updateArtProgress() {
                         var wrap = bar.parentElement;
@@ -5477,7 +5682,7 @@
     @endif
 
     {{-- ═════════════════════════════════════════════════════════════════════════════
-         AEO (ANSWER ENGINE OPTIMIZATION) & FAQ SECTION - PT. MSE
+    AEO (ANSWER ENGINE OPTIMIZATION) & FAQ SECTION - PT. MSE
     ═════════════════════════════════════════════════════════════════════════════ --}}
     @php
         $faqRaw = \App\Models\Setting::get('seo_faq_json');
@@ -5489,44 +5694,44 @@
             $homeFaqs = [
                 [
                     'question' => 'Produk apa saja yang diproduksi dan dijual oleh PT Borneo Iban Jaya Perkasa?',
-                    'answer'   => 'Kami memproduksi dan menjual komponen kontrak industri (Seal Spacer, Long Screw, Panggangan), komponen otomotif & motor (Pangkon Plat Nomor Mobil, Pedal Rem Belakang, Footstep Penumpang, Kunci Busi 2-Tak Honda), perkakas & alat tajam (Parang, Kapak, Tojok/Tombak, Lot Tukang Bandul), part pagar/pintu besi, engsel bubut as, klem gala, bracket TV & AC, serta part sound system (Grill Speaker, Terminal Salon).',
-                    'show'     => '1'
+                    'answer' => 'Kami memproduksi dan menjual komponen kontrak industri (Seal Spacer, Long Screw, Panggangan), komponen otomotif & motor (Pangkon Plat Nomor Mobil, Pedal Rem Belakang, Footstep Penumpang, Kunci Busi 2-Tak Honda), perkakas & alat tajam (Parang, Kapak, Tojok/Tombak, Lot Tukang Bandul), part pagar/pintu besi, engsel bubut as, klem gala, bracket TV & AC, serta part sound system (Grill Speaker, Terminal Salon).',
+                    'show' => '1'
                 ],
                 [
                     'question' => 'Apakah PT Borneo Iban Jaya Perkasa menerima pesanan produk custom dan kontrak industri?',
-                    'answer'   => 'Ya. Dalam bidang kontraktor industri, kami memproduksi barang sesuai spesifikasi pada surat kontrak. Kami juga menerima berbagai pesanan produk custom sesuai syarat dan ketentuan dengan komitmen harga terbaik dan mutu terjaga.',
-                    'show'     => '1'
+                    'answer' => 'Ya. Dalam bidang kontraktor industri, kami memproduksi barang sesuai spesifikasi pada surat kontrak. Kami juga menerima berbagai pesanan produk custom sesuai syarat dan ketentuan dengan komitmen harga terbaik dan mutu terjaga.',
+                    'show' => '1'
                 ],
                 [
                     'question' => 'Jasa fabrikasi dan pemrosesan logam apa saja yang tersedia?',
-                    'answer'   => 'Kami menyediakan layanan jasa fabrikasi dan pemrosesan logam terpadu meliputi jasa potong, jasa plong, jasa tekuk, serta jasa swaging / tiruskan pipa.',
-                    'show'     => '1'
+                    'answer' => 'Kami menyediakan layanan jasa fabrikasi dan pemrosesan logam terpadu meliputi jasa potong, jasa plong, jasa tekuk, serta jasa swaging / tiruskan pipa.',
+                    'show' => '1'
                 ],
                 [
                     'question' => 'Apakah PT Borneo Iban Jaya Perkasa memiliki legalitas perusahaan yang resmi?',
-                    'answer'   => 'Ya, kami berbadan hukum resmi dengan Akta Pendirian Notaris Ida Arwike Frans, SH., KN. No. 03 (09 September 2019), SK Kemenkumham AHU-0045445.AH.01.01 Tahun 2019, NPWP 92.781.045.7-643.000, dan NIB 9120206942602.',
-                    'show'     => '1'
+                    'answer' => 'Ya, kami berbadan hukum resmi dengan Akta Pendirian Notaris Ida Arwike Frans, SH., KN. No. 03 (09 September 2019), SK Kemenkumham AHU-0045445.AH.01.01 Tahun 2019, NPWP 92.781.045.7-643.000, dan NIB 9120206942602.',
+                    'show' => '1'
                 ],
                 [
                     'question' => 'Di mana lokasi kantor dan workshop PT Borneo Iban Jaya Perkasa?',
-                    'answer'   => 'Kami berlokasi di Jim Ngingas Selatan RT 2 RW 1 Nomor 29, Waru, Sidoarjo, Jawa Timur, dan siap melayani kemitraan bisnis serta pengiriman ke berbagai wilayah di Indonesia.',
-                    'show'     => '1'
+                    'answer' => 'Kami berlokasi di Jim Ngingas Selatan RT 2 RW 1 Nomor 29, Waru, Sidoarjo, Jawa Timur, dan siap melayani kemitraan bisnis serta pengiriman ke berbagai wilayah di Indonesia.',
+                    'show' => '1'
                 ],
                 [
                     'question' => 'Bagaimana cara konsultasi atau meminta penawaran harga?',
-                    'answer'   => 'Silakan hubungi tim kami melalui telepon (031) 8559-7449, WhatsApp 0812-5989-6884, email pt.borneoibanjayaperkasa@gmail.com, atau kunjungi <a href="/contact" style="color:#0084ff;font-weight:700;text-decoration:underline;">Halaman Kontak</a> kami.',
-                    'show'     => '1'
+                    'answer' => 'Silakan hubungi tim kami melalui telepon (031) 8559-7449, WhatsApp 0812-5989-6884, email pt.borneoibanjayaperkasa@gmail.com, atau kunjungi <a href="/contact" style="color:#0084ff;font-weight:700;text-decoration:underline;">Halaman Kontak</a> kami.',
+                    'show' => '1'
                 ]
             ];
         }
     @endphp
 
-        {{-- ═════════════════════════════════════════════════════════════════════ --}}
-    {{-- SECTION: FAQ (LIGHT OVERLAPPING CARD GRID MATCHING SEGMENT STYLE)     --}}
+    {{-- ═════════════════════════════════════════════════════════════════════ --}}
+    {{-- SECTION: FAQ (LIGHT OVERLAPPING CARD GRID MATCHING SEGMENT STYLE) --}}
     {{-- ═════════════════════════════════════════════════════════════════════ --}}
     @include('components.faq-section', ['faqs' => $homeFaqs])
 
-@include('components.lightbox-assets')
+    @include('components.lightbox-assets')
 
     @php
         $heroAutoplaySec = isset($settings['hero_autoplay_interval']) && is_numeric($settings['hero_autoplay_interval'])
@@ -5537,128 +5742,128 @@
 
     <script defer src="{{ asset('vendor/swiper/swiper-bundle.min.js') }}"></script>
     @if(($settings['hero_model'] ?? 'model_1') !== 'model_2')
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            if (!document.querySelector('.hero-banner-swiper')) return;
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                if (!document.querySelector('.hero-banner-swiper')) return;
 
-            /* ── Desktop hero text elements ── */
-            const badgeEl = document.getElementById('hero-badge');
-            const titleEl = document.getElementById('hero-title');
-            const descEl = document.getElementById('hero-desc');
-            const tagsEl = document.getElementById('hero-tags');
+                /* ── Desktop hero text elements ── */
+                const badgeEl = document.getElementById('hero-badge');
+                const titleEl = document.getElementById('hero-title');
+                const descEl = document.getElementById('hero-desc');
+                const tagsEl = document.getElementById('hero-tags');
 
-            /* ── Mobile hero elements ── */
-            const mobContent = document.getElementById('cv-hero-mob-content');
-            const mobBgEl = document.getElementById('cv-hero-mob-bg-img');
-            const mobBadge = document.getElementById('cv-hero-mob-badge');
-            const mobTitle = document.getElementById('cv-hero-mob-title');
-            const mobDesc = document.getElementById('cv-hero-mob-desc');
-            const mobDots = document.getElementById('cv-hero-mob-dots');
+                /* ── Mobile hero elements ── */
+                const mobContent = document.getElementById('cv-hero-mob-content');
+                const mobBgEl = document.getElementById('cv-hero-mob-bg-img');
+                const mobBadge = document.getElementById('cv-hero-mob-badge');
+                const mobTitle = document.getElementById('cv-hero-mob-title');
+                const mobDesc = document.getElementById('cv-hero-mob-desc');
+                const mobDots = document.getElementById('cv-hero-mob-dots');
 
-            const isMobile = () => window.innerWidth <= 768;
+                const isMobile = () => window.innerWidth <= 768;
 
-            /* Show/hide mobile content block based on viewport */
-            function applyMobileLayout() {
-                if (!mobContent) return;
-                if (isMobile()) {
-                    mobContent.style.display = 'flex';
-                } else {
-                    mobContent.style.display = 'none';
-                }
-            }
-            applyMobileLayout();
-            window.addEventListener('resize', applyMobileLayout);
-
-            /* Update mobile hero background image + text on slide change */
-            function updateMobileHero(slide) {
-                if (!slide) return;
-                const imgMob = slide.dataset.imgMobile || '';
-                const imgDesk = slide.dataset.img || '';
-                const url = (isMobile() && imgMob) ? imgMob : (imgDesk || imgMob);
-                if (mobBgEl && url) {
-                    if (mobBgEl.tagName === 'IMG') {
-                        mobBgEl.src = url;
+                /* Show/hide mobile content block based on viewport */
+                function applyMobileLayout() {
+                    if (!mobContent) return;
+                    if (isMobile()) {
+                        mobContent.style.display = 'flex';
                     } else {
-                        mobBgEl.style.backgroundImage = 'url(' + url + ')';
+                        mobContent.style.display = 'none';
                     }
                 }
-                const title = slide.dataset.title || '';
-                const subtitle = slide.dataset.subtitle || '';
-                const desc = slide.dataset.desc || '';
-                if (mobBadge && subtitle) mobBadge.textContent = subtitle;
-                if (mobTitle && title) mobTitle.textContent = title;
-                if (mobDesc && desc) mobDesc.textContent = desc;
-            }
+                applyMobileLayout();
+                window.addEventListener('resize', applyMobileLayout);
 
-            /* Update mobile pagination dots */
-            function updateMobDots(realIdx) {
-                if (!mobDots) return;
-                const dots = mobDots.querySelectorAll('span');
-                dots.forEach((d, i) => d.classList.toggle('active', i === realIdx));
-            }
-
-            /* Desktop text update */
-            function updateHeroText(swiper) {
-                const slide = swiper.slides[swiper.activeIndex];
-                if (!slide) return;
-
-                const title = slide.dataset.title || '';
-                const subtitle = slide.dataset.subtitle || '';
-                const desc = slide.dataset.desc || '';
-                const tags = slide.dataset.tags || '';
-
-                if (badgeEl && subtitle) badgeEl.textContent = subtitle;
-                if (titleEl && title) titleEl.textContent = title;
-                if (descEl && desc) descEl.textContent = desc;
-                if (tagsEl && tags) {
-                    tagsEl.innerHTML = tags.split(',').map(function (t) {
-                        return '<span>' + t.trim() + '</span>';
-                    }).join('');
+                /* Update mobile hero background image + text on slide change */
+                function updateMobileHero(slide) {
+                    if (!slide) return;
+                    const imgMob = slide.dataset.imgMobile || '';
+                    const imgDesk = slide.dataset.img || '';
+                    const url = (isMobile() && imgMob) ? imgMob : (imgDesk || imgMob);
+                    if (mobBgEl && url) {
+                        if (mobBgEl.tagName === 'IMG') {
+                            mobBgEl.src = url;
+                        } else {
+                            mobBgEl.style.backgroundImage = 'url(' + url + ')';
+                        }
+                    }
+                    const title = slide.dataset.title || '';
+                    const subtitle = slide.dataset.subtitle || '';
+                    const desc = slide.dataset.desc || '';
+                    if (mobBadge && subtitle) mobBadge.textContent = subtitle;
+                    if (mobTitle && title) mobTitle.textContent = title;
+                    if (mobDesc && desc) mobDesc.textContent = desc;
                 }
 
-                /* Also update mobile hero */
-                updateMobileHero(slide);
-                updateMobDots(swiper.realIndex);
-            }
+                /* Update mobile pagination dots */
+                function updateMobDots(realIdx) {
+                    if (!mobDots) return;
+                    const dots = mobDots.querySelectorAll('span');
+                    dots.forEach((d, i) => d.classList.toggle('active', i === realIdx));
+                }
 
-            const autoplayDelay = {{ $heroAutoplayMs > 0 ? $heroAutoplayMs : 5000 }};
-            const autoplayConfig = autoplayDelay > 0 ? { delay: autoplayDelay, disableOnInteraction: false } : false;
+                /* Desktop text update */
+                function updateHeroText(swiper) {
+                    const slide = swiper.slides[swiper.activeIndex];
+                    if (!slide) return;
 
-            const heroSwiper = new Swiper('.hero-banner-swiper', {
-                loop: false,
-                centeredSlides: true,
-                spaceBetween: 24,
-                autoplay: autoplayConfig,
-                pagination: {
-                    el: '.hero-banner-swiper-pagination',
-                    clickable: true,
-                },
-                on: {
-                    slideChangeTransitionStart: updateHeroText,
-                    init: function (swiper) {
-                        updateHeroText(swiper);
+                    const title = slide.dataset.title || '';
+                    const subtitle = slide.dataset.subtitle || '';
+                    const desc = slide.dataset.desc || '';
+                    const tags = slide.dataset.tags || '';
+
+                    if (badgeEl && subtitle) badgeEl.textContent = subtitle;
+                    if (titleEl && title) titleEl.textContent = title;
+                    if (descEl && desc) descEl.textContent = desc;
+                    if (tagsEl && tags) {
+                        tagsEl.innerHTML = tags.split(',').map(function (t) {
+                            return '<span>' + t.trim() + '</span>';
+                        }).join('');
                     }
-                },
-                breakpoints: {
-                    0: {
-                        slidesPerView: 1,
-                        spaceBetween: 12,
-                        centeredSlides: true,
+
+                    /* Also update mobile hero */
+                    updateMobileHero(slide);
+                    updateMobDots(swiper.realIndex);
+                }
+
+                const autoplayDelay = {{ $heroAutoplayMs > 0 ? $heroAutoplayMs : 5000 }};
+                const autoplayConfig = autoplayDelay > 0 ? { delay: autoplayDelay, disableOnInteraction: false } : false;
+
+                const heroSwiper = new Swiper('.hero-banner-swiper', {
+                    loop: false,
+                    centeredSlides: true,
+                    spaceBetween: 24,
+                    autoplay: autoplayConfig,
+                    pagination: {
+                        el: '.hero-banner-swiper-pagination',
+                        clickable: true,
                     },
-                    640: {
-                        slidesPerView: 1.06,
-                        spaceBetween: 16,
-                        centeredSlides: true,
+                    on: {
+                        slideChangeTransitionStart: updateHeroText,
+                        init: function (swiper) {
+                            updateHeroText(swiper);
+                        }
                     },
-                    1024: {
-                        slidesPerView: 1.12,
-                        spaceBetween: 24,
-                        centeredSlides: true,
+                    breakpoints: {
+                        0: {
+                            slidesPerView: 1,
+                            spaceBetween: 12,
+                            centeredSlides: true,
+                        },
+                        640: {
+                            slidesPerView: 1.06,
+                            spaceBetween: 16,
+                            centeredSlides: true,
+                        },
+                        1024: {
+                            slidesPerView: 1.12,
+                            spaceBetween: 24,
+                            centeredSlides: true,
+                        }
                     }
-                }
+                });
             });
-        });
-    </script>
+        </script>
     @endif
 
 @endsection
