@@ -5149,11 +5149,11 @@
         <section class="pje-art-section" id="artikel">
             <style>
                 .pje-art-section {
-                    background: #FFFFFF !important;
-                    padding: 4.5rem 0 4rem;
+                    background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%) !important;
+                    padding: 5rem 0 4.5rem;
                     position: relative;
                     overflow: hidden;
-                    border-top: 1px solid #EEF2F6;
+                    border-top: 1px solid #E2E8F0;
                     font-family: 'Montserrat', sans-serif;
                 }
                 .pje-art-split {
@@ -5161,7 +5161,7 @@
                     margin: 0 auto;
                     padding: 0 0 0 1.5rem;
                     display: grid;
-                    grid-template-columns: 400px minmax(0, 1fr);
+                    grid-template-columns: 390px minmax(0, 1fr);
                     gap: 2.25rem;
                     align-items: center;
                 }
@@ -5176,28 +5176,20 @@
                     z-index: 2;
                     text-align: left;
                     padding: 0.5rem 1rem 0.5rem 0;
-                    max-width: 390px;
+                    max-width: 380px;
                 }
-                .pje-art-watermark {
-                    font-size: clamp(3rem, 5.2vw, 4.75rem);
-                    font-weight: 700;
-                    letter-spacing: -0.04em;
-                    line-height: 0.94;
-                    margin: 0 0 0.65rem;
+                .pje-art-headline {
+                    font-size: clamp(1.65rem, 3.1vw, 2.45rem);
+                    font-weight: 400;
+                    letter-spacing: -0.02em;
+                    line-height: 1.22;
+                    margin: 0 0 0.85rem;
                     color: #0F172A !important;
-                    -webkit-mask-image: linear-gradient(to bottom, rgba(15, 23, 42, 1) 45%, rgba(15, 23, 42, 0.35) 100%);
-                    mask-image: linear-gradient(to bottom, rgba(15, 23, 42, 1) 45%, rgba(15, 23, 42, 0.35) 100%);
-                }
-                .pje-art-subhead {
-                    font-size: 1.05rem;
-                    font-weight: 700;
-                    color: #0F172A;
-                    margin: 0 0 0.75rem;
                 }
                 .pje-art-subdesc {
                     font-size: 0.85rem;
                     line-height: 1.65;
-                    color: #64748B;
+                    color: #475569;
                     margin: 0;
                 }
                 .pje-art-right {
@@ -5242,25 +5234,25 @@
                 .pje-art-card {
                     flex: 0 0 285px;
                     min-width: 285px;
-                    min-height: 390px;
+                    min-height: 370px;
                     scroll-snap-align: start;
                     position: relative;
-                    background: #F8FAFC;
-                    border: 1px solid #E2E8F0;
-                    border-radius: 16px;
-                    padding: 1.5rem 1.35rem 1.25rem;
+                    background: linear-gradient(175deg, #FFFFFF 0%, #F8FAFC 58%, #EFF6FF 100%);
+                    border: 1px solid #CBD5E1;
+                    border-radius: 3px;
+                    padding: 1.25rem 1.25rem 1.3rem;
                     display: flex;
                     flex-direction: column;
                     justify-content: space-between;
                     text-decoration: none !important;
                     overflow: hidden;
                     box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
-                    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+                    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
                 }
                 .pje-art-card:hover {
-                    transform: translateY(-5px);
-                    border-color: rgba(0, 132, 255, 0.35);
-                    box-shadow: 0 18px 36px rgba(0, 132, 255, 0.12);
+                    transform: translateY(-4px);
+                    border-color: #2563EB;
+                    box-shadow: 0 18px 38px rgba(37, 99, 235, 0.14);
                 }
                 .pje-art-card-top {
                     position: relative;
@@ -5270,26 +5262,34 @@
                     position: absolute;
                     top: 0;
                     right: 0;
-                    color: #CBD5E1;
-                    transition: color 0.25s ease, transform 0.25s ease;
+                    width: 24px;
+                    height: 24px;
+                    border-radius: 50%;
+                    background: rgba(37, 99, 235, 0.12);
+                    color: #2563EB;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
                 }
                 .pje-art-card:hover .pje-art-card-arrow {
-                    color: #0084ff;
-                    transform: translate(2px, -2px);
+                    background: #2563EB;
+                    color: #FFFFFF;
+                    transform: translate(1px, -1px);
                 }
                 .pje-art-title {
-                    font-size: 1rem;
-                    font-weight: 700;
+                    font-size: 0.96rem;
+                    font-weight: 500;
                     color: #0F172A;
                     line-height: 1.38;
-                    margin: 0 1.4rem 0.55rem 0;
+                    margin: 0 2rem 0.55rem 0;
                     display: -webkit-box;
                     -webkit-line-clamp: 2;
                     -webkit-box-orient: vertical;
                     overflow: hidden;
                 }
                 .pje-art-desc {
-                    font-size: 0.8rem;
+                    font-size: 0.78rem;
                     line-height: 1.55;
                     color: #475569;
                     margin: 0;
@@ -5300,15 +5300,17 @@
                 }
                 .pje-art-visual {
                     position: relative;
-                    height: 165px;
+                    width: 100%;
+                    aspect-ratio: 16 / 10;
                     margin-top: 1rem;
-                    border-radius: 12px;
+                    border-radius: 3px;
+                    border: 1px solid #E2E8F0;
                     overflow: hidden;
-                    background: linear-gradient(135deg, #EAF4FF 0%, #DBEAFE 100%);
+                    background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    color: #0084ff;
+                    color: #2563EB;
                 }
                 .pje-art-visual img {
                     width: 100%;
@@ -5374,13 +5376,13 @@
                     .pje-art-left-copy {
                         padding: 0;
                     }
-                    .pje-art-watermark {
-                        font-size: 2.75rem;
+                    .pje-art-headline {
+                        font-size: 1.55rem;
                     }
                     .pje-art-card {
                         flex: 0 0 78vw;
                         min-width: 78vw;
-                        min-height: 360px;
+                        min-height: 340px;
                     }
                 }
             </style>
@@ -5389,8 +5391,11 @@
                 {{-- Left Column --}}
                 <div class="pje-art-left" data-aos="fade-right">
                     <div class="pje-art-left-copy">
-                        <h2 class="pje-art-watermark" aria-label="Artikel">Artikel</h2>
-                        <p class="pje-art-subhead">Artikel &amp; Insight Manufaktur</p>
+                        <h2 class="pje-art-headline">
+                            Artikel &amp; Insight<br>
+                            Manufaktur Logam<br>
+                            untuk Bisnis Anda
+                        </h2>
                         <p class="pje-art-subdesc">
                             Wawasan seputar fabrikasi logam, standar pemilihan komponen industri, perawatan perkakas, dan solusi produksi custom untuk bisnis Anda.
                         </p>
