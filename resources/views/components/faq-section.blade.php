@@ -20,9 +20,51 @@
                 width: 100%;
             }
             .bijp-faq-split.is-embedded {
-                border-radius: 6px;
+                grid-template-columns: 1fr;
+                border-radius: 10px;
                 margin-top: 2rem;
                 border: 1px solid rgba(59, 130, 246, 0.25);
+            }
+            .bijp-faq-split.is-embedded .bijp-faq-left {
+                padding: 1.5rem 1.75rem;
+                align-items: flex-start;
+                text-align: left;
+            }
+            .bijp-faq-split.is-embedded .bijp-faq-top-meta {
+                margin-bottom: 0.75rem;
+            }
+            .bijp-faq-split.is-embedded .bijp-faq-center-wrap {
+                max-width: 100%;
+                align-items: flex-start;
+            }
+            .bijp-faq-split.is-embedded .bijp-faq-headline {
+                font-size: 1.35rem;
+                margin: 0 0 0.45rem;
+            }
+            .bijp-faq-split.is-embedded .bijp-faq-subcopy {
+                max-width: 100%;
+                font-size: 0.84rem;
+            }
+            .bijp-faq-split.is-embedded .bijp-faq-bottom-meta {
+                display: none;
+            }
+            .bijp-faq-split.is-embedded .bijp-faq-right {
+                padding: 1.25rem 1.75rem;
+            }
+            .bijp-faq-split.is-embedded .bijp-faq-rows {
+                max-width: 100%;
+            }
+            .bijp-faq-split.is-embedded .bijp-faq-row {
+                grid-template-columns: 22px 1fr;
+                gap: 0.4rem 0.75rem;
+                padding: 1.05rem 0;
+            }
+            .bijp-faq-split.is-embedded .bijp-faq-plus {
+                grid-row: 1 / span 2;
+            }
+            .bijp-faq-split.is-embedded .bijp-faq-q,
+            .bijp-faq-split.is-embedded .bijp-faq-a {
+                grid-column: 2;
             }
             .bijp-faq-left {
                 background: linear-gradient(175deg, rgba(7, 23, 66, 0.96) 0%, rgba(13, 45, 125, 0.97) 55%, rgba(22, 68, 184, 1) 100%);

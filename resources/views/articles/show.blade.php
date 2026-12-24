@@ -1039,7 +1039,7 @@
         <section class="ars-related-section">
             <div class="ars-related-inner">
                 <div class="ars-related-head">
-                    <h2 class="ars-related-title">Produk Bengkel Terkait</h2>
+                    <h2 class="ars-related-title">Produk &amp; Jasa Terkait</h2>
                     <a href="{{ route('products') }}" class="ars-related-all">
                         Semua Produk &rarr;
                     </a>
@@ -1047,17 +1047,9 @@
 
                 <div class="ars-related-grid is-four">
                     @foreach($relatedServices as $srv)
-                        <a href="{{ route('products.show', $srv->slug) }}" class="ars-card" data-aos="fade-up">
+                        <a href="{{ $srv->detail_url ?? route('products.show', $srv->slug) }}" class="ars-card" data-aos="fade-up">
                             <div class="ars-card-img is-square">
-                                @if($srv->image)
-                                    <img src="{{ asset('storage/' . $srv->image) }}" alt="{{ $srv->name }}" loading="lazy" style="object-fit:contain;padding:0.75rem;">
-                                @else
-                                    <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                                        <rect x="3" y="3" width="18" height="18" rx="3"/>
-                                        <circle cx="8.5" cy="8.5" r="1.5"/>
-                                        <polyline points="21 15 16 10 5 21"/>
-                                    </svg>
-                                @endif
+                                <img src="{{ $srv->image_url }}" alt="{{ $srv->alt_text }}" loading="lazy" style="object-fit:contain;padding:0.75rem;">
                             </div>
                             @if($srv->category)
                                 <span class="ars-card-pill">

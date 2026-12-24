@@ -174,9 +174,7 @@
     if (empty($rawOg) && isset($service)) {
         $rawOg = !empty($service->og_image)
             ? asset('storage/' . ltrim($service->og_image, '/'))
-            : (!empty($service->image)
-                ? asset('storage/' . ltrim($service->image, '/'))
-                : $service->image_url);
+            : $service->image_url;
     }
     // If controller fell back to square logo or empty, use landscape hero image for og:image
     $normalizedRawOg = $rawOg ? preg_replace('#^https?://[^/]+#', $appUrl, $rawOg) : null;
