@@ -4546,8 +4546,8 @@
         <section class="pje-art-section" id="artikel">
             <style>
                 .pje-art-section {
-                    background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%) !important;
-                    padding: 5rem 0 4.5rem;
+                    background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%) !important;
+                    padding: 5.5rem 0 5rem;
                     position: relative;
                     overflow: hidden;
                     border-top: 1px solid #E2E8F0;
@@ -4580,18 +4580,18 @@
                 }
 
                 .pje-art-headline {
-                    font-size: clamp(1.65rem, 3.1vw, 2.45rem);
-                    font-weight: 400;
+                    font-size: clamp(1.6rem, 2.9vw, 2.35rem);
+                    font-weight: 500;
                     letter-spacing: -0.02em;
-                    line-height: 1.22;
+                    line-height: 1.2;
                     margin: 0 0 0.85rem;
                     color: #0F172A !important;
                 }
 
                 .pje-art-subdesc {
-                    font-size: 0.85rem;
-                    line-height: 1.65;
-                    color: #475569;
+                    font-size: 0.82rem;
+                    line-height: 1.58;
+                    color: #64748B;
                     margin: 0;
                 }
 
@@ -4612,17 +4612,17 @@
                     display: inline-flex;
                     align-items: center;
                     gap: 0.45rem;
-                    font-size: 0.85rem;
+                    font-size: 0.82rem;
                     font-weight: 600;
-                    color: #0084ff;
+                    color: #1D4ED8;
                     text-decoration: none;
-                    transition: opacity 0.2s ease, transform 0.2s ease;
+                    transition: opacity 0.2s ease, transform 0.2s ease, color 0.2s ease;
                 }
 
                 .pje-art-all-link:hover {
-                    opacity: 0.85;
+                    opacity: 0.9;
                     transform: translateX(3px);
-                    color: #0084ff;
+                    color: #3B82F6;
                 }
 
                 .pje-art-track {
@@ -4633,7 +4633,7 @@
                     scroll-behavior: smooth;
                     -webkit-overflow-scrolling: touch;
                     scrollbar-width: none;
-                    padding: 0.25rem 2rem 1.25rem 0.25rem;
+                    padding: 0.35rem 2rem 1.35rem 0.25rem;
                 }
 
                 .pje-art-track::-webkit-scrollbar {
@@ -4643,26 +4643,36 @@
                 .pje-art-card {
                     flex: 0 0 285px;
                     min-width: 285px;
-                    min-height: 370px;
+                    min-height: 365px;
                     scroll-snap-align: start;
                     position: relative;
-                    background: linear-gradient(175deg, #FFFFFF 0%, #F8FAFC 58%, #EFF6FF 100%);
-                    border: 1px solid #CBD5E1;
-                    border-radius: 3px;
-                    padding: 1.25rem 1.25rem 1.3rem;
+                    background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
+                    border: 1px solid #E2E8F0;
+                    border-radius: 6px;
+                    padding: 1.5rem 1.35rem 1.4rem;
                     display: flex;
                     flex-direction: column;
                     justify-content: space-between;
                     text-decoration: none !important;
                     overflow: hidden;
-                    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
-                    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+                    box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+                    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
                 }
 
                 .pje-art-card:hover {
-                    transform: translateY(-4px);
-                    border-color: #2563EB;
-                    box-shadow: 0 18px 38px rgba(37, 99, 235, 0.14);
+                    transform: translateY(-5px);
+                    border-color: #3B82F6;
+                    box-shadow: 0 22px 46px rgba(37, 99, 235, 0.14);
+                }
+
+                .pje-art-card.is-highlight {
+                    background: linear-gradient(145deg, #DBEAFE 0%, #3B82F6 36%, #1D4ED8 70%, #0B2466 100%);
+                    border-color: rgba(59, 130, 246, 0.65);
+                    box-shadow: 0 20px 44px rgba(29, 78, 216, 0.28);
+                }
+
+                .pje-art-card.is-highlight:hover {
+                    box-shadow: 0 26px 52px rgba(29, 78, 216, 0.38);
                 }
 
                 .pje-art-card-top {
@@ -4674,11 +4684,11 @@
                     position: absolute;
                     top: 0;
                     right: 0;
-                    width: 24px;
-                    height: 24px;
+                    width: 26px;
+                    height: 26px;
                     border-radius: 50%;
-                    background: rgba(37, 99, 235, 0.12);
-                    color: #2563EB;
+                    background: rgba(29, 78, 216, 0.1);
+                    color: #1D4ED8;
                     display: inline-flex;
                     align-items: center;
                     justify-content: center;
@@ -4686,17 +4696,27 @@
                 }
 
                 .pje-art-card:hover .pje-art-card-arrow {
-                    background: #2563EB;
+                    background: #1D4ED8;
                     color: #FFFFFF;
                     transform: translate(1px, -1px);
                 }
 
+                .pje-art-card.is-highlight .pje-art-card-arrow {
+                    background: rgba(255, 255, 255, 0.22);
+                    color: #FFFFFF;
+                }
+
+                .pje-art-card.is-highlight:hover .pje-art-card-arrow {
+                    background: #FFFFFF;
+                    color: #1D4ED8;
+                }
+
                 .pje-art-title {
-                    font-size: 0.96rem;
-                    font-weight: 500;
+                    font-size: 1rem;
+                    font-weight: 700;
                     color: #0F172A;
-                    line-height: 1.38;
-                    margin: 0 2rem 0.55rem 0;
+                    line-height: 1.32;
+                    margin: 0 2.15rem 0.55rem 0;
                     display: -webkit-box;
                     -webkit-line-clamp: 2;
                     -webkit-box-orient: vertical;
@@ -4704,7 +4724,7 @@
                 }
 
                 .pje-art-desc {
-                    font-size: 0.78rem;
+                    font-size: 0.79rem;
                     line-height: 1.55;
                     color: #475569;
                     margin: 0;
@@ -4714,19 +4734,33 @@
                     overflow: hidden;
                 }
 
+                .pje-art-card.is-highlight .pje-art-title {
+                    color: #FFFFFF;
+                }
+
+                .pje-art-card.is-highlight .pje-art-desc {
+                    color: rgba(255, 255, 255, 0.9);
+                }
+
                 .pje-art-visual {
                     position: relative;
                     width: 100%;
                     aspect-ratio: 16 / 10;
                     margin-top: 1rem;
-                    border-radius: 3px;
+                    border-radius: 6px;
                     border: 1px solid #E2E8F0;
                     overflow: hidden;
                     background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    color: #2563EB;
+                    color: #1D4ED8;
+                }
+
+                .pje-art-card.is-highlight .pje-art-visual {
+                    border-color: rgba(255, 255, 255, 0.28);
+                    background: rgba(255, 255, 255, 0.14);
+                    color: #FFFFFF;
                 }
 
                 .pje-art-visual img {
@@ -4752,6 +4786,10 @@
                     color: #64748B;
                 }
 
+                .pje-art-card.is-highlight .pje-art-meta {
+                    color: rgba(255, 255, 255, 0.85);
+                }
+
                 .pje-art-progress-wrap {
                     margin-right: 2rem;
                     height: 2px;
@@ -4765,7 +4803,7 @@
                 .pje-art-progress-bar {
                     width: 28%;
                     height: 100%;
-                    background: #0084ff;
+                    background: linear-gradient(90deg, #3B82F6 0%, #1D4ED8 100%);
                     border-radius: 99px;
                     transform: translateX(0%);
                     transition: transform 0.15s ease-out;
@@ -4844,7 +4882,7 @@
 
                     <div class="pje-art-track" id="pjeArtTrack">
                         @foreach($articles as $article)
-                            <a href="{{ route('articles.show', $article->slug) }}" class="pje-art-card">
+                            <a href="{{ route('articles.show', $article->slug) }}" class="pje-art-card {{ $loop->first ? 'is-highlight' : '' }}">
                                 <div class="pje-art-card-top">
                                     <span class="pje-art-card-arrow" aria-hidden="true">
                                         <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
