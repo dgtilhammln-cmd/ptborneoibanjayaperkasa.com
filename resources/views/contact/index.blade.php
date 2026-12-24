@@ -465,7 +465,15 @@
         }
     </style>
 
-    <section class="ct-page">
+    @include('components.page-hero', [
+        'pageTitle' => 'Kontak Kami',
+        'crumbs'    => [
+            ['label' => 'Beranda', 'url' => route('home')],
+            ['label' => 'Kontak'],
+        ],
+    ])
+
+    <section class="ct-page" style="padding-top: 1.5rem;">
         <div class="ct-container">
 
             {{-- Header --}}
@@ -474,9 +482,9 @@
                     <span class="ct-pill-dot"></span>
                     Hubungi Kami
                 </span>
-                <h1 class="ct-title">Konsultasi &amp; Penawaran Peralatan Bengkel</h1>
+                <h1 class="ct-title">Konsultasi &amp; Penawaran Produk &amp; Jasa Logam</h1>
                 <p class="ct-subtitle">
-                    Tim {{ $settings['company_name'] ?? 'Panca Jaya Equipment' }} siap membantu konsultasi pemilihan alat, spesifikasi teknis, hingga pengadaan &amp; instalasi ke seluruh Indonesia.
+                    Tim {{ $settings['company_name'] ?? 'PT Borneo Iban Jaya Perkasa' }} siap membantu konsultasi pemesanan grosir/satuan, kontrak industri, hingga jasa fabrikasi logam ke seluruh Indonesia.
                 </p>
             </header>
 

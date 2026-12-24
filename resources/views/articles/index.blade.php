@@ -516,7 +516,15 @@
         }
     </style>
 
-    <section class="ar-page">
+    @include('components.page-hero', [
+        'pageTitle' => 'Artikel & Insight',
+        'crumbs'    => [
+            ['label' => 'Beranda', 'url' => route('home')],
+            ['label' => 'Artikel'],
+        ],
+    ])
+
+    <section class="ar-page" style="padding-top: 1.5rem;">
         <div class="ar-container">
             @if($featured || $articles->count())
 
@@ -580,7 +588,7 @@
                 <div>
                     <div class="ar-bottom-header" data-aos="fade-up">
                         <h2 class="ar-bottom-title">
-                            {{ $activeCategory ? $activeCategory : 'Panduan & Tips Bengkel' }}
+                            {{ $activeCategory ? $activeCategory : 'Artikel & Insight Manufaktur' }}
                         </h2>
 
                         @if($articles->count() > 3)
@@ -700,7 +708,7 @@
                         });
 
                         if (bottomTitle) {
-                            bottomTitle.textContent = selected === 'all' ? 'Panduan & Tips Bengkel' : selected;
+                            bottomTitle.textContent = selected === 'all' ? 'Artikel & Insight Manufaktur' : selected;
                         }
 
                         track.scrollTo({ left: 0, behavior: 'smooth' });
