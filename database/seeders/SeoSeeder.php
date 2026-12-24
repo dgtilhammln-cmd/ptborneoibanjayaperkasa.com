@@ -120,33 +120,33 @@ class SeoSeeder extends Seeder
         // 4. AEO FAQ Schema
         $faqs = [
             [
-                'question' => 'Produk apa saja yang disediakan oleh Panca Jaya Equipment?',
-                'answer'   => 'Panca Jaya Equipment menyediakan peralatan bengkel otomotif lengkap meliputi car lift (two post, four post, scissor lift), tyre changer, wheel balancer, wheel alignment (spooring), nitrogen generator, engine scanner, alat uji emisi, ATF changer, peralatan car wash, workshop tools, hingga suku cadang.',
+                'question' => 'Produk apa saja yang diproduksi dan dijual oleh PT Borneo Iban Jaya Perkasa?',
+                'answer'   => 'Kami memproduksi dan menjual komponen kontrak industri (Seal Spacer, Long Screw, Panggangan), komponen otomotif & motor (Pangkon Plat Nomor Mobil, Pedal Rem Belakang, Footstep Penumpang, Kunci Busi 2-Tak Honda), perkakas & alat tajam (Parang, Kapak, Tojok/Tombak, Lot Tukang Bandul), part pagar/pintu besi, engsel bubut as, klem gala, bracket TV & AC, serta part sound system (Grill Speaker, Terminal Salon).',
                 'show'     => '1',
             ],
             [
-                'question' => 'Apakah Panca Jaya Equipment menyediakan layanan instalasi dan pelatihan?',
-                'answer'   => 'Ya, kami memiliki tenaga teknis andal yang melayani pemasangan/instalasi peralatan bengkel, pelatihan operasional (training) untuk mekanik, perawatan berkala, perbaikan, serta penyediaan suku cadang.',
+                'question' => 'Apakah produk bisa dipesan secara grosir maupun satuan?',
+                'answer'   => 'Ya, PT Borneo Iban Jaya Perkasa melayani pembelian produk baik dalam jumlah satuan maupun grosir/partai besar serta pengadaan berbasis surat kontrak dengan harga kompetitif.',
                 'show'     => '1',
             ],
             [
-                'question' => 'Brand apa saja yang didistribusikan oleh Panca Jaya Equipment?',
-                'answer'   => 'Kami merupakan distributor produk dari brand internasional terpercaya antara lain HESHBON (Korea), Lawrence (USA), CEMB (Italia), HANATECH (Korea), EAE, GREENS, KOHANDS, MARUNI, dan TOOLS SPERO (Taiwan).',
+                'question' => 'Apakah PT Borneo Iban Jaya Perkasa menerima pesanan produk custom?',
+                'answer'   => 'Ya. Kami menerima berbagai pesanan produk custom berbahan logam sesuai syarat dan ketentuan serta gambar kerja, dengan komitmen kualitas dan ketepatan ukuran.',
                 'show'     => '1',
             ],
             [
-                'question' => 'Apakah melayani pengiriman dan instalasi ke luar Surabaya?',
-                'answer'   => 'Ya, berbasis di Surabaya, kami melayani pengadaan, pengiriman, serta instalasi peralatan bengkel untuk bengkel umum, dealer resmi ATPM, institusi pendidikan kejuruan, dan industri di seluruh Indonesia.',
+                'question' => 'Jasa fabrikasi dan pemrosesan logam apa saja yang tersedia?',
+                'answer'   => 'Kami menyediakan layanan jasa fabrikasi logam terpadu meliputi jasa potong material logam, jasa plong (punching), jasa tekuk (bending), serta jasa swaging / tiruskan pipa.',
+                'show'     => '1',
+            ],
+            [
+                'question' => 'Apakah PT Borneo Iban Jaya Perkasa memiliki legalitas resmi dan melayani seluruh Indonesia?',
+                'answer'   => 'Ya, kami berbadan hukum resmi dengan Akta Notaris No. 03 (09 September 2019), SK Kemenkumham AHU-0045445.AH.01.01 Tahun 2019, NPWP 92.781.045.7-643.000, dan NIB 9120206942602. Berlokasi di Jl. Ngingas Selatan No.31, Ngingas, Kec. Waru, Kabupaten Sidoarjo, Jawa Timur 61256, kami siap mengirim ke seluruh Indonesia.',
                 'show'     => '1',
             ],
             [
                 'question' => 'Bagaimana cara konsultasi atau meminta penawaran harga?',
-                'answer'   => 'Anda dapat menghubungi tim kami melalui WhatsApp Bp. Yulius (0821-3400-0565) atau Bp. David (0811-3295-456), atau mengunjungi office & showroom kami di Jl. Ambengan 1P-Q, Surabaya.',
-                'show'     => '1',
-            ],
-            [
-                'question' => 'Apakah Panca Jaya Equipment menyediakan garansi dan suku cadang resmi?',
-                'answer'   => 'Ya, seluruh produk yang didistribusikan oleh Panca Jaya Equipment dilengkapi jaminan kualitas, layanan perawatan berkala, perbaikan teknis, serta ketersediaan suku cadang dan aksesori pengganti resmi.',
+                'answer'   => 'Silakan hubungi tim kami melalui WhatsApp 0812-5989-6884, telepon (031) 8559-7449, email pt.borneoibanjayaperkasa@gmail.com, atau kunjungi Halaman Kontak kami.',
                 'show'     => '1',
             ],
         ];
@@ -156,7 +156,7 @@ class SeoSeeder extends Seeder
         Setting::set('contact_faq_json', $faqJson, 'textarea', 'seo');
 
         if ($this->command) {
-            $this->command->info('SEO, AEO & GEO Schema settings successfully seeded for Panca Jaya Equipment.');
+            $this->command->info('SEO, AEO & GEO FAQ settings successfully seeded for PT Borneo Iban Jaya Perkasa.');
         }
     }
 }
