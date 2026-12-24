@@ -1,278 +1,283 @@
 @php
-$companyName = \App\Models\Setting::get('company_name') ?? 'PT Borneo Iban Jaya Perkasa';
-$iconLib = [
-    'shield'   => '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
-    'check'    => '<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>',
-    'award'    => '<circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>',
-    'users'    => '<path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>',
-    'tag'      => '<path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>',
-    'chat'     => '<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>',
-    'star'     => '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
-    'clock'    => '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
-    'zap'      => '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
-    'building' => '<path d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m4 0h1m-5 4h1m4 0h1m-5 4h1m4 0h1"/>',
-    'leaf'     => '<path d="M17 8C8 10 5.9 16.17 3.82 19.5L5.71 18c.68-.43 1.51-.56 2.28-.37C9.58 18.03 10.6 21 14 21c3.86 0 7-3.14 7-7 0-1.61-.53-3.1-1.42-4.29L17 8z"/>',
-    'diamond'  => '<path d="M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41L13.7 2.71a2.41 2.41 0 0 0-3.41 0L2.7 10.3z"/>',
-];
-$cardDefaults = [
-    1 => ['num'=>'2007',   'title'=>'Rekam Jejak Sejak 2007',       'desc'=>'Berawal dari UD. Borneo Putra dan resmi menjadi PT pada 2019, terus bertumbuh sebagai mitra industri yang andal dan profesional.', 'icon_key'=>'shield'],
-    2 => ['num'=>'RESMI',  'title'=>'Legalitas Lengkap & Terpercaya','desc'=>'Berbadan hukum resmi dengan Akta Notaris, SK Kemenkumham AHU-0045445, NIB 9120206942602, dan NPWP terdaftar.', 'icon_key'=>'award'],
-    3 => ['num'=>'CUSTOM', 'title'=>'Produksi Kontrak & Custom',    'desc'=>'Menerima pesanan sesuai spesifikasi surat kontrak maupun produk custom dengan komitmen presisi dan ketepatan waktu.', 'icon_key'=>'diamond'],
-    4 => ['num'=>'4-IN-1', 'title'=>'Jasa Fabrikasi Logam Terpadu', 'desc'=>'Didukung layanan pemrosesan logam lengkap: jasa potong, jasa plong, jasa tekuk, dan jasa swaging / tiruskan pipa.', 'icon_key'=>'zap'],
-    5 => ['num'=>'VALUE',  'title'=>'Harga Kompetitif, Mutu Terjaga','desc'=>'Komitmen memberikan hasil terbaik dari segi harga dan kualitas demi kemitraan bisnis yang saling menguntungkan.', 'icon_key'=>'tag'],
-    6 => ['num'=>'SIAP',   'title'=>'Konsultasi Cepat & Responsif', 'desc'=>'Tim kami di Waru, Sidoarjo siap membantu konsultasi spesifikasi produk, custom order, hingga penawaran harga terbaik.', 'icon_key'=>'chat'],
-];
-$cards = [];
-foreach ($cardDefaults as $i => $def) {
-    $cards[$i] = [
-        'num'      => \App\Models\Setting::get("value_card_{$i}_num")      ?? $def['num'],
-        'title'    => \App\Models\Setting::get("value_card_{$i}_title")    ?? $def['title'],
-        'desc'     => \App\Models\Setting::get("value_card_{$i}_desc")     ?? $def['desc'],
-        'icon_key' => \App\Models\Setting::get("value_card_{$i}_icon_key") ?? $def['icon_key'],
-        'icon_img' => \App\Models\Setting::get("value_card_{$i}_icon_img") ?? '',
+    $keunggulanCards = [
+        [
+            'title' => 'Rekam Jejak Sejak 2007',
+            'desc'  => 'Berawal dari UD. Borneo Putra dan resmi berbadan hukum PT pada 2019 - terus bertumbuh sebagai mitra industri yang andal.',
+            'icon'  => 'arrow',
+            'is_highlight' => false,
+        ],
+        [
+            'title' => 'Legalitas Lengkap & Resmi',
+            'desc'  => 'Terdaftar resmi dengan Akta Notaris No. 03 (2019), SK Kemenkumham AHU-0045445, NIB 9120206942602, dan NPWP perusahaan.',
+            'icon'  => 'person',
+            'is_highlight' => false,
+        ],
+        [
+            'title' => 'Kontrak, Custom & Fabrikasi',
+            'desc'  => 'Melayani produksi kontrak (Seal Spacer, Long Screw), pesanan custom, serta jasa potong, plong, tekuk, dan swaging pipa.',
+            'icon'  => 'gear',
+            'is_highlight' => false,
+        ],
+        [
+            'title' => 'Harga Terbaik, Mutu Terjaga',
+            'desc'  => 'Komitmen memberikan hasil presisi dengan harga langsung produsen, melayani grosir & satuan ke seluruh Indonesia.',
+            'icon'  => 'check',
+            'is_highlight' => true,
+        ],
     ];
-}
 @endphp
 
-<section class="pje-adv-section" id="keunggulan">
+<section class="bijp-keunggulan-section" id="keunggulan">
     <style>
-        .pje-adv-section {
-            background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
-            padding: 5.5rem 0 4.5rem;
+        .bijp-keunggulan-section {
+            background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+            padding: 5.5rem 0 5rem;
             border-top: 1px solid #E2E8F0;
+            font-family: 'Montserrat', sans-serif;
             position: relative;
             overflow: hidden;
-            font-family: 'Montserrat', sans-serif;
         }
-        .pje-adv-inner {
-            max-width: 1280px;
+        .bijp-keunggulan-inner {
+            max-width: 1220px;
             margin: 0 auto;
             padding: 0 1.5rem;
-            position: relative;
         }
-        .pje-adv-watermark {
-            text-align: center;
-            font-size: clamp(3rem, 9vw, 6.5rem);
+        .bijp-k-header {
+            display: grid;
+            grid-template-columns: 180px 1fr 290px;
+            gap: 2rem;
+            align-items: start;
+            margin-bottom: 3rem;
+        }
+        .bijp-k-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.72rem;
             font-weight: 700;
-            letter-spacing: -0.04em;
-            line-height: 0.92;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #0F172A;
+            padding-top: 0.35rem;
+        }
+        .bijp-k-kicker-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            background: linear-gradient(135deg, #3B82F6, #1D4ED8);
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        .bijp-k-title {
+            font-size: clamp(1.6rem, 2.9vw, 2.35rem);
+            font-weight: 500;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: #0F172A;
             margin: 0;
-            color: #0F172A;
-            user-select: none;
-            -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 20%, rgba(0, 0, 0, 0.1) 95%);
-            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 20%, rgba(0, 0, 0, 0.1) 95%);
         }
-        .pje-adv-subhead {
-            text-align: center;
-            font-size: 1.15rem;
-            font-weight: 600;
-            color: #0F172A;
-            margin: 0.65rem 0 0.35rem;
-        }
-        .pje-adv-subdesc {
-            text-align: center;
-            max-width: 640px;
-            margin: 0 auto;
-            font-size: 0.94rem;
+        .bijp-k-sub {
+            font-size: 0.82rem;
+            line-height: 1.58;
             color: #64748B;
-            line-height: 1.6;
+            margin: 0;
+            padding-top: 0.25rem;
         }
-        .pje-adv-track {
-            display: flex;
+        .bijp-k-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 1.25rem;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            scroll-behavior: smooth;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: none;
-            padding: 2.5rem 0.25rem 1.25rem;
-            margin-top: 0.75rem;
-            position: relative;
-            z-index: 2;
+            align-items: start;
         }
-        .pje-adv-track::-webkit-scrollbar {
-            display: none;
-        }
-        .pje-adv-card {
-            flex: 0 0 calc(25% - 0.9375rem);
-            min-width: 260px;
-            scroll-snap-align: start;
-            position: relative;
-            background: #FFFFFF;
+        .bijp-k-card {
+            background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
             border: 1px solid #E2E8F0;
-            border-radius: 14px;
-            padding: 3.1rem 1.4rem 1.85rem;
+            border-radius: 6px;
+            padding: 1.85rem 1.45rem 1.75rem;
+            min-height: 365px;
             display: flex;
             flex-direction: column;
-            align-items: center;
-            text-align: center;
-            min-height: 275px;
-            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
-            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            justify-content: space-between;
+            box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
         }
-        .pje-adv-card:hover {
-            transform: translateY(-4px);
-            border-color: #0084ff;
-            box-shadow: 0 16px 36px rgba(0, 132, 255, 0.1);
+        .bijp-k-card:nth-child(1),
+        .bijp-k-card:nth-child(3) {
+            margin-top: 2.75rem;
         }
-        .pje-adv-glow {
-            position: absolute;
-            inset: 0;
-            border-radius: 14px;
-            background: radial-gradient(ellipse at 50% 0%, rgba(0, 132, 255, 0.08) 0%, transparent 65%);
-            pointer-events: none;
+        .bijp-k-card:hover {
+            transform: translateY(-5px);
+            border-color: #3B82F6;
+            box-shadow: 0 22px 46px rgba(37, 99, 235, 0.14);
         }
-        .pje-adv-icon-wrap {
-            position: absolute;
-            top: -22px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #0084ff, #005ec4);
-            border: 2px solid #FFFFFF;
-            box-shadow: 0 6px 18px rgba(0, 132, 255, 0.35);
+        .bijp-k-card.is-highlight {
+            background: linear-gradient(145deg, #DBEAFE 0%, #3B82F6 36%, #1D4ED8 70%, #0B2466 100%);
+            border-color: rgba(59, 130, 246, 0.65);
+            box-shadow: 0 20px 44px rgba(29, 78, 216, 0.28);
+        }
+        .bijp-k-card.is-highlight:hover {
+            box-shadow: 0 26px 52px rgba(29, 78, 216, 0.38);
+        }
+        .bijp-k-icon-box {
+            height: 155px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #FFFFFF;
-            z-index: 3;
+            margin-bottom: 1.5rem;
         }
-        .pje-adv-icon-wrap img {
-            width: 20px;
-            height: 20px;
-            object-fit: contain;
+        .bijp-k-icon-box svg {
+            width: 128px;
+            height: 128px;
+            display: block;
+            filter: drop-shadow(0 14px 24px rgba(15, 23, 42, 0.18));
+            transition: transform 0.3s ease;
         }
-        .pje-adv-desc {
-            position: relative;
-            z-index: 2;
-            font-size: 0.9rem;
-            line-height: 1.65;
-            color: #475569;
-            margin: 0 0 1.75rem;
+        .bijp-k-card:hover .bijp-k-icon-box svg {
+            transform: scale(1.06) translateY(-3px);
         }
-        .pje-adv-bottom {
-            position: relative;
-            z-index: 2;
-            margin-top: auto;
-        }
-        .pje-adv-title {
-            font-size: 0.92rem;
+        .bijp-k-card-title {
+            font-size: 1rem;
             font-weight: 700;
+            line-height: 1.32;
             color: #0F172A;
-            margin-bottom: 0.25rem;
+            margin: 0 0 0.55rem;
         }
-        .pje-adv-tag {
-            display: inline-block;
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: #0084ff;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
+        .bijp-k-card-desc {
+            font-size: 0.79rem;
+            line-height: 1.55;
+            color: #475569;
+            margin: 0;
         }
-        .pje-adv-progress-wrap {
-            width: 100%;
-            height: 2px;
-            background: #E2E8F0;
-            margin-top: 1.75rem;
-            position: relative;
-            overflow: hidden;
-            border-radius: 99px;
+        .bijp-k-card.is-highlight .bijp-k-card-title {
+            color: #FFFFFF;
         }
-        .pje-adv-progress-bar {
-            width: 28%;
-            height: 100%;
-            background: #0084ff;
-            border-radius: 99px;
-            transform: translateX(0%);
-            transition: transform 0.15s ease-out;
+        .bijp-k-card.is-highlight .bijp-k-card-desc {
+            color: rgba(255, 255, 255, 0.9);
         }
 
         @media (max-width: 1024px) {
-            .pje-adv-card {
-                flex: 0 0 calc(50% - 0.625rem);
+            .bijp-k-header {
+                grid-template-columns: 1fr;
+                gap: 0.85rem;
+                margin-bottom: 2.25rem;
+            }
+            .bijp-k-sub {
+                max-width: 100%;
+            }
+            .bijp-k-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .bijp-k-card:nth-child(1),
+            .bijp-k-card:nth-child(3) {
+                margin-top: 0;
+            }
+            .bijp-k-card {
+                min-height: 320px;
             }
         }
         @media (max-width: 640px) {
-            .pje-adv-section {
-                padding: 3.75rem 0 3.25rem;
+            .bijp-keunggulan-section {
+                padding: 3.75rem 0 3.5rem;
             }
-            .pje-adv-watermark {
-                font-size: 2.65rem;
-            }
-            .pje-adv-subhead {
-                font-size: 1rem;
-            }
-            .pje-adv-track {
+            .bijp-k-grid {
+                grid-template-columns: 1fr;
                 gap: 1rem;
-                padding-top: 2.25rem;
             }
-            .pje-adv-card {
-                flex: 0 0 82vw;
-                min-width: 82vw;
-                min-height: 245px;
-                padding: 2.9rem 1.25rem 1.65rem;
+            .bijp-k-card {
+                min-height: auto;
+                padding: 1.5rem 1.25rem;
+            }
+            .bijp-k-icon-box {
+                height: 115px;
+                margin-bottom: 1rem;
+            }
+            .bijp-k-icon-box svg {
+                width: 98px;
+                height: 98px;
             }
         }
     </style>
 
-    <div class="pje-adv-inner">
-        <h2 class="pje-adv-watermark" aria-label="Keunggulan">Keunggulan</h2>
-        <p class="pje-adv-subhead">{{ \App\Models\Setting::get('value_section_title') ?? 'Mengapa Pilih ' . $companyName . '?' }}</p>
-        <p class="pje-adv-subdesc">{{ \App\Models\Setting::get('value_section_desc') ?? 'Distributor resmi peralatan bengkel otomotif, teknik, dan industri dengan layanan konsultasi, instalasi, pelatihan, serta purna jual profesional sejak 2004.' }}</p>
+    <div class="bijp-keunggulan-inner">
+        <div class="bijp-k-header" data-aos="fade-up">
+            <div class="bijp-k-kicker">
+                <span class="bijp-k-kicker-dot" aria-hidden="true"></span>
+                <span>KEUNGGULAN</span>
+            </div>
+            <h2 class="bijp-k-title">
+                Keunggulan Manufaktur &amp;<br>
+                Komitmen Mutu Kami
+            </h2>
+            <p class="bijp-k-sub">
+                Didukung pengalaman sejak 2007, legalitas resmi, dan kapasitas produksi fleksibel untuk kontrak maupun custom.
+            </p>
+        </div>
 
-        <div class="pje-adv-track" id="pjeAdvTrack">
-            @foreach($cards as $i => $card)
-                @php $iconSvg = $iconLib[$card['icon_key']] ?? $iconLib['star']; @endphp
-                <article class="pje-adv-card" data-aos="fade-up" data-aos-delay="{{ ($i - 1) * 70 }}">
-                    <div class="pje-adv-glow"></div>
-                    <div class="pje-adv-icon-wrap" aria-hidden="true">
-                        @if(!empty($card['icon_img']))
-                            <img src="{{ asset('storage/' . $card['icon_img']) }}" alt="{{ $card['title'] }}">
+        <div class="bijp-k-grid" data-aos="fade-up" data-aos-delay="80">
+            @foreach($keunggulanCards as $card)
+                <article class="bijp-k-card {{ $card['is_highlight'] ? 'is-highlight' : '' }}">
+                    <div class="bijp-k-icon-box" aria-hidden="true">
+                        @if($card['icon'] === 'arrow')
+                            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="kArrowGrad" x1="15" y1="105" x2="105" y2="15" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#0F172A"/>
+                                        <stop offset="52%" stop-color="#1D4ED8"/>
+                                        <stop offset="100%" stop-color="#93C5FD"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M28 24H96V92H74V61.5L35.5 100L20 84.5L58.5 46H28V24Z" fill="url(#kArrowGrad)" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linejoin="round"/>
+                            </svg>
+                        @elseif($card['icon'] === 'person')
+                            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <radialGradient id="kHeadGrad" cx="38%" cy="32%" r="65%">
+                                        <stop offset="0%" stop-color="#DBEAFE"/>
+                                        <stop offset="45%" stop-color="#2563EB"/>
+                                        <stop offset="100%" stop-color="#0F172A"/>
+                                    </radialGradient>
+                                    <linearGradient id="kBodyGrad" x1="20" y1="65" x2="100" y2="110" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#60A5FA"/>
+                                        <stop offset="45%" stop-color="#1E3A8A"/>
+                                        <stop offset="100%" stop-color="#0F172A"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="60" cy="36" r="21" fill="url(#kHeadGrad)"/>
+                                <path d="M20 96C20 75 38 64 60 64C82 64 100 75 100 96C100 100 96 104 91 104H29C24 104 20 100 20 96Z" fill="url(#kBodyGrad)" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+                                <path d="M55 66L60 88L65 66" stroke="#DBEAFE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        @elseif($card['icon'] === 'gear')
+                            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="kGearGrad" x1="15" y1="15" x2="105" y2="105" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#93C5FD"/>
+                                        <stop offset="48%" stop-color="#1E40AF"/>
+                                        <stop offset="100%" stop-color="#0F172A"/>
+                                    </linearGradient>
+                                </defs>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M52 14H68L71 27C74.5 28 77.8 29.4 80.8 31.3L92 24.5L103.5 36L96.7 47.2C98.6 50.2 100 53.5 101 57L114 60V76L101 79C100 82.5 98.6 85.8 96.7 88.8L103.5 100L92 111.5L80.8 104.7C77.8 106.6 74.5 108 71 109L68 122H52L49 109C45.5 108 42.2 106.6 39.2 104.7L28 111.5L16.5 100L23.3 88.8C21.4 85.8 20 82.5 19 79L6 76V60L19 57C20 53.5 21.4 50.2 23.3 47.2L16.5 36L28 24.5L39.2 31.3C42.2 29.4 45.5 28 49 27L52 14ZM60 85C69.4 85 77 77.4 77 68C77 58.6 69.4 51 60 51C50.6 51 43 58.6 43 68C43 77.4 50.6 85 60 85Z" transform="translate(0 -8)" fill="url(#kGearGrad)" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linejoin="round"/>
+                            </svg>
                         @else
-                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                {!! $iconSvg !!}
+                            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="kCheckGrad" x1="20" y1="20" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#0F172A"/>
+                                        <stop offset="55%" stop-color="#1E3A8A"/>
+                                        <stop offset="100%" stop-color="#93C5FD"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M22 62L47 87L98 31" stroke="url(#kCheckGrad)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M22 62L47 87L98 31" stroke="rgba(255,255,255,0.5)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                             </svg>
                         @endif
                     </div>
-                    <p class="pje-adv-desc">{{ $card['desc'] }}</p>
-                    <div class="pje-adv-bottom">
-                        <div class="pje-adv-title">{{ $card['title'] }}</div>
-                        @if(!empty($card['num']))
-                            <span class="pje-adv-tag">{{ $card['num'] }}</span>
-                        @endif
+
+                    <div>
+                        <h3 class="bijp-k-card-title">{{ $card['title'] }}</h3>
+                        <p class="bijp-k-card-desc">{{ $card['desc'] }}</p>
                     </div>
                 </article>
             @endforeach
         </div>
-
-        <div class="pje-adv-progress-wrap" aria-hidden="true">
-            <div class="pje-adv-progress-bar" id="pjeAdvProgress"></div>
-        </div>
     </div>
-
-    <script>
-        (function() {
-            var track = document.getElementById('pjeAdvTrack');
-            var bar   = document.getElementById('pjeAdvProgress');
-            if (!track || !bar) return;
-            function updateAdvProgress() {
-                var wrap = bar.parentElement;
-                var maxScroll = track.scrollWidth - track.clientWidth;
-                if (maxScroll <= 2) {
-                    if (wrap) wrap.style.display = 'none';
-                    return;
-                }
-                if (wrap) wrap.style.display = '';
-                var ratio = Math.min(1, Math.max(0, track.scrollLeft / maxScroll));
-                bar.style.width = '28%';
-                bar.style.transform = 'translateX(' + (ratio * 257) + '%)';
-            }
-            track.addEventListener('scroll', updateAdvProgress, { passive: true });
-            window.addEventListener('resize', updateAdvProgress);
-            window.addEventListener('load', updateAdvProgress);
-            updateAdvProgress();
-        })();
-    </script>
 </section>
