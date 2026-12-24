@@ -6,21 +6,25 @@
         [
             'slug' => 'jasa-potong-logam',
             'title' => "Jasa Potong\nMaterial Logam",
+            'img' => 'images/services/jasa-potong.webp',
             'desc' => 'Pemotongan plat dan material logam secara presisi sesuai ukuran, gambar kerja, dan spesifikasi kontrak industri.',
         ],
         [
             'slug' => 'jasa-plong-logam',
             'title' => "Jasa Plong\n(Punching Logam)",
+            'img' => 'images/services/jasa-plong.webp',
             'desc' => 'Pelubangan plat dan komponen logam dengan tingkat akurasi konsisten untuk produksi massal maupun pesanan custom.',
         ],
         [
             'slug' => 'jasa-tekuk-logam',
             'title' => "Jasa Tekuk\n(Bending Presisi)",
+            'img' => 'images/services/jasa-tekuk.webp',
             'desc' => 'Pembentukan sudut dan lipatan plat logam yang rapi dan presisi untuk bracket, part pagar, dan komponen manufaktur.',
         ],
         [
             'slug' => 'jasa-swaging-pipa',
             'title' => "Jasa Swaging &\nTiruskan Pipa",
+            'img' => 'images/services/jasa-swaging.webp',
             'desc' => 'Pembentukan dan penirusan diameter ujung pipa secara presisi untuk kebutuhan sambungan pipa industri dan konstruksi.',
         ],
     ];
@@ -30,6 +34,7 @@
         return [
             'title' => $cat ? $cat->name : $item['title'],
             'desc' => ($cat && !empty($cat->description)) ? $cat->description : $item['desc'],
+            'img' => asset($item['img']),
             'url' => $cat ? route('services.category', $cat->slug) : route('services.index'),
         ];
     });
@@ -151,12 +156,24 @@
             transform: translate(1px, -1px);
         }
 
-        .bijp-layanan-divider-l {
+        .bijp-layanan-img-box {
             width: 100%;
-            height: 82px;
-            border-left: 1px solid rgba(255, 255, 255, 0.26);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.26);
+            aspect-ratio: 16 / 10;
+            border-radius: 3px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
             margin-bottom: 0.95rem;
+            background: #0B1226;
+        }
+        .bijp-layanan-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+        .bijp-layanan-card:hover .bijp-layanan-img-box img {
+            transform: scale(1.06);
         }
 
         .bijp-layanan-card-desc {
@@ -287,7 +304,9 @@
                                 </svg>
                             </span>
                         </div>
-                        <div class="bijp-layanan-divider-l" aria-hidden="true"></div>
+                        <div class="bijp-layanan-img-box">
+                            <img src="{{ $card['img'] }}" alt="{{ $card['title'] }} - PT Borneo Iban Jaya Perkasa" loading="lazy">
+                        </div>
                     </div>
                     <p class="bijp-layanan-card-desc">{{ $card['desc'] }}</p>
                 </a>

@@ -157,37 +157,41 @@ class PjeProductSeeder extends Seeder
             [
                 'name'        => 'Jasa Potong Material Logam',
                 'slug'        => 'jasa-potong-logam',
+                'image'       => 'services/jasa-potong.webp',
                 'description' => 'Jasa potong plat, besi, dan material logam secara presisi sesuai ukuran gambar kerja dan kontrak industri. Berbasis di Waru, Sidoarjo, melayani klien di seluruh Indonesia.',
                 'keywords'    => 'jasa potong logam, jasa potong plat besi, pemotongan logam sidoarjo, seluruh indonesia',
                 'items'       => [
-                    ['name' => 'Jasa Potong Plat & Material Logam', 'short' => 'Layanan pemotongan plat dan material logam presisi sesuai ukuran kontrak maupun custom. Melayani seluruh Indonesia.', 'aliases' => 'jasa potong, potong plat, potong besi presisi'],
+                    ['name' => 'Jasa Potong Plat & Material Logam', 'image' => 'services/jasa-potong.webp', 'short' => 'Layanan pemotongan plat dan material logam presisi sesuai ukuran kontrak maupun custom. Melayani seluruh Indonesia.', 'aliases' => 'jasa potong, potong plat, potong besi presisi'],
                 ],
             ],
             [
                 'name'        => 'Jasa Plong (Punching Logam)',
                 'slug'        => 'jasa-plong-logam',
+                'image'       => 'services/jasa-plong.webp',
                 'description' => 'Jasa plong atau pelubangan plat dan komponen logam secara akurat dan konsisten. Berlokasi di Waru, Sidoarjo, siap melayani kebutuhan manufaktur di seluruh Indonesia.',
                 'keywords'    => 'jasa plong logam, jasa punching plat, pelubangan besi sidoarjo, seluruh indonesia',
                 'items'       => [
-                    ['name' => 'Jasa Plong / Punching Komponen Logam', 'short' => 'Layanan pelubangan (punching) plat dan komponen logam presisi untuk skala industri maupun custom di seluruh Indonesia.', 'aliases' => 'jasa plong, punching logam, jasa lubangi plat'],
+                    ['name' => 'Jasa Plong / Punching Komponen Logam', 'image' => 'services/jasa-plong.webp', 'short' => 'Layanan pelubangan (punching) plat dan komponen logam presisi untuk skala industri maupun custom di seluruh Indonesia.', 'aliases' => 'jasa plong, punching logam, jasa lubangi plat'],
                 ],
             ],
             [
                 'name'        => 'Jasa Tekuk (Bending Presisi)',
                 'slug'        => 'jasa-tekuk-logam',
+                'image'       => 'services/jasa-tekuk.webp',
                 'description' => 'Jasa tekuk (bending) plat dan besi dengan sudut presisi untuk kebutuhan bracket, part pagar, komponen otomotif, dan industri. Melayani seluruh Indonesia.',
                 'keywords'    => 'jasa tekuk logam, jasa bending plat, tekuk besi sidoarjo, seluruh indonesia',
                 'items'       => [
-                    ['name' => 'Jasa Tekuk / Bending Plat & Besi', 'short' => 'Layanan tekuk (bending) plat dan material logam presisi untuk bracket, pagar, dan komponen industri seluruh Indonesia.', 'aliases' => 'jasa tekuk, jasa bending, tekuk plat presisi'],
+                    ['name' => 'Jasa Tekuk / Bending Plat & Besi', 'image' => 'services/jasa-tekuk.webp', 'short' => 'Layanan tekuk (bending) plat dan material logam presisi untuk bracket, pagar, dan komponen industri seluruh Indonesia.', 'aliases' => 'jasa tekuk, jasa bending, tekuk plat presisi'],
                 ],
             ],
             [
                 'name'        => 'Jasa Swaging & Tiruskan Pipa',
                 'slug'        => 'jasa-swaging-pipa',
+                'image'       => 'services/jasa-swaging.webp',
                 'description' => 'Jasa swaging atau tiruskan pipa untuk pengecilan dan pembentukan ujung pipa secara presisi. Berbasis di Waru, Sidoarjo, melayani mitra industri di seluruh Indonesia.',
                 'keywords'    => 'jasa swaging pipa, jasa tiruskan pipa, pengecilan ujung pipa sidoarjo, seluruh indonesia',
                 'items'       => [
-                    ['name' => 'Jasa Swaging / Tiruskan Ujung Pipa', 'short' => 'Layanan swaging / tiruskan diameter ujung pipa logam secara presisi untuk sambungan pipa industri seluruh Indonesia.', 'aliases' => 'jasa swaging pipa, jasa tiruskan pipa, tirus pipa'],
+                    ['name' => 'Jasa Swaging / Tiruskan Ujung Pipa', 'image' => 'services/jasa-swaging.webp', 'short' => 'Layanan swaging / tiruskan diameter ujung pipa logam secara presisi untuk sambungan pipa industri seluruh Indonesia.', 'aliases' => 'jasa swaging pipa, jasa tiruskan pipa, tirus pipa'],
                 ],
             ],
         ];
@@ -281,6 +285,7 @@ class PjeProductSeeder extends Seeder
                 'parent_id'     => $jasaParent->id,
                 'name'          => $catData['name'],
                 'slug'          => $catData['slug'],
+                'image'         => $catData['image'] ?? null,
                 'description'   => $catData['description'],
                 'meta_title'    => $catData['name'] . ' | PT Borneo Iban Jaya Perkasa',
                 'meta_desc'     => Str::limit($catData['description'], 155),
