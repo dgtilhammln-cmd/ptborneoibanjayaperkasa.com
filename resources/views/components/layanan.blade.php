@@ -78,8 +78,7 @@
             height: auto;
             display: block;
             object-fit: contain;
-            mix-blend-mode: lighten;
-            filter: contrast(1.06) brightness(0.98);
+            filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.55));
         }
         .bijp-layanan-grid {
             position: relative;
