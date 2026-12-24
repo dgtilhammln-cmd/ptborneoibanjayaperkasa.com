@@ -314,6 +314,7 @@ class PjeProductSeeder extends Seeder
                     'slug'                => $slug,
                     'short_desc'          => $item['short'],
                     'description'         => $desc,
+                    'image'               => $item['image'] ?? null,
                     'order'               => $order++,
                     'is_active'           => true,
                     'show_in_catalog'     => true,
