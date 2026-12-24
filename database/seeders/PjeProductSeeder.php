@@ -194,6 +194,15 @@ class PjeProductSeeder extends Seeder
 
         $order = 1;
 
+        $categoryUseCase = [
+            'Komponen Kontrak Industri'   => 'kebutuhan manufaktur berkelanjutan, perakitan mesin, konstruksi industri, dan pengadaan berbasis surat kontrak perusahaan',
+            'Otomotif & Sepeda Motor'     => 'bengkel otomotif, toko suku cadang motor/mobil, distributor part kendaraan, serta pengguna harian yang mengutamakan kekuatan material',
+            'Perkakas & Alat Pertukangan' => 'kebutuhan tukang bangunan, perkebunan, pertanian, proyek lapangan, serta toko alat teknik dan bangunan',
+            'Konstruksi, Pagar & Bracket' => 'kontraktor bangunan, bengkel las & pagar besi, teknisi AC, instalator elektronik, serta toko material konstruksi',
+            'Audio & Sound System'        => 'perakit box speaker, teknisi audio profesional, penyedia rental sound system, dan toko komponen elektronik',
+            'Custom Produk'               => 'perusahaan manufaktur, proyek konstruksi, maupun pelaku usaha yang membutuhkan komponen logam khusus sesuai gambar kerja atau sampel',
+        ];
+
         foreach ($produkCats as $catData) {
             $catPayload = array_intersect_key([
                 'parent_id'     => $produkParent->id,
@@ -205,12 +214,24 @@ class PjeProductSeeder extends Seeder
                 'meta_keywords' => Str::limit($catData['keywords'], 250, ''),
             ], array_flip($catCols));
             $cat = ServiceCategory::create($catPayload);
+            $useCase = $categoryUseCase[$catData['name']] ?? 'kebutuhan industri, perdagangan, dan konstruksi di seluruh Indonesia';
 
             foreach ($catData['items'] as $item) {
                 $name = $item['name'];
                 $slug = Str::slug($name);
-                $desc = "<p><strong>{$name}</strong> diproduksi langsung oleh <strong>PT Borneo Iban Jaya Perkasa</strong> (berdiri sejak 2007 di Waru, Sidoarjo) dengan komitmen kualitas terbaik dan harga kompetitif.</p>"
-                      . "<p>Kami melayani pemesanan <strong>{$name}</strong> baik secara <strong>grosir (partai besar / kontrak) maupun satuan</strong>, dengan jangkauan pengiriman ke <strong>seluruh Indonesia</strong> (Surabaya, Sidoarjo, Jawa Timur, Jakarta, Kalimantan, Sumatera, Sulawesi, hingga Indonesia Timur).</p>";
+                $desc = "<h3>Produsen &amp; Distributor {$name} Berkualitas — PT Borneo Iban Jaya Perkasa</h3>"
+                      . "<p><strong>{$name}</strong> merupakan salah satu produk unggulan kategori <strong>{$catData['name']}</strong> yang diproduksi langsung oleh <strong>PT Borneo Iban Jaya Perkasa</strong> di Waru, Sidoarjo. Berawal dari UD. Borneo Putra sejak tahun <strong>2007</strong> dan resmi berbadan hukum PT pada <strong>2019</strong>, kami menghadirkan komponen logam presisi dengan daya tahan tinggi dan harga langsung dari produsen.</p>"
+                      . "<h4>Mengapa Memilih {$name} dari PT Borneo Iban Jaya Perkasa?</h4>"
+                      . "<ul>"
+                      . "<li><strong>Material Pilihan &amp; Presisi Tinggi:</strong> Diproses dengan kontrol kualitas ketat sehingga dimensi {$name} konsisten, kokoh, dan siap pakai untuk jangka panjang.</li>"
+                      . "<li><strong>Bisa Grosir &amp; Satuan:</strong> Mendukung pembelian <strong>satuan</strong> untuk kebutuhan langsung maupun pemesanan <strong>grosir / partai besar</strong> dan kontrak pengadaan rutin bagi toko, distributor, dan pabrik.</li>"
+                      . "<li><strong>Harga Kompetitif Langsung Produsen:</strong> Efisiensi produksi internal memungkinkan kami memberikan penawaran harga terbaik tanpa mengurangi mutu material.</li>"
+                      . "<li><strong>Legalitas Resmi &amp; Terpercaya:</strong> Perusahaan terdaftar resmi dengan Akta Notaris No. 03 (2019), SK Kemenkumham <strong>AHU-0045445.AH.01.01 Tahun 2019</strong>, NPWP <strong>92.781.045.7-643.000</strong>, dan NIB <strong>9120206942602</strong>.</li>"
+                      . "</ul>"
+                      . "<h4>Aplikasi Penggunaan &amp; Tips Pemilihan</h4>"
+                      . "<p>{$name} sangat ideal digunakan untuk {$useCase}. Saat memilih {$name}, pastikan spesifikasi ketebalan, ukuran, dan finishing sesuai dengan beban kerja di lapangan—tim kami siap membantu merekomendasikan varian terbaik maupun menerima penyesuaian custom sesuai kebutuhan Anda.</p>"
+                      . "<h4>Area Layanan &amp; Pemesanan Seluruh Indonesia</h4>"
+                      . "<p>Berlokasi di <strong>Jim Ngingas Selatan RT 2 RW 1 Nomor 29, Waru, Sidoarjo, Jawa Timur</strong>, kami melayani pengiriman aman dan tepat waktu ke <strong>seluruh Indonesia</strong> (Surabaya, Sidoarjo, Jawa Timur, Jabodetabek, Jawa Tengah, Jawa Barat, Sumatera, Kalimantan, Sulawesi, Bali, hingga Indonesia Timur). Hubungi tim kami di <strong>(031) 8559-7449</strong>, WhatsApp <strong>0812-5989-6884</strong>, atau email <strong>pt.borneoibanjayaperkasa@gmail.com</strong> untuk konsultasi dan penawaran harga terbaik.</p>";
 
                 $svcPayload = array_intersect_key([
                     'service_category_id' => $cat->id,
@@ -269,8 +290,17 @@ class PjeProductSeeder extends Seeder
             foreach ($catData['items'] as $item) {
                 $name = $item['name'];
                 $slug = Str::slug($name);
-                $desc = "<p><strong>{$name}</strong> merupakan layanan fabrikasi dan pemrosesan logam profesional dari <strong>PT Borneo Iban Jaya Perkasa</strong> (Waru, Sidoarjo, berpengalaman sejak 2007).</p>"
-                      . "<p>Kami melayani pengerjaan <strong>{$name}</strong> untuk kebutuhan kontraktor industri, manufaktur, konstruksi, maupun pesanan custom dari klien di <strong>seluruh Indonesia</strong> dengan hasil presisi dan harga terbaik.</p>";
+                $desc = "<h3>Layanan {$name} Presisi &amp; Profesional — PT Borneo Iban Jaya Perkasa</h3>"
+                      . "<p><strong>{$name}</strong> adalah layanan fabrikasi dan pemrosesan logam profesional dari <strong>PT Borneo Iban Jaya Perkasa</strong> (Waru, Sidoarjo, berpengalaman sejak <strong>2007</strong>). Layanan ini dirancang untuk membantu kontraktor industri, bengkel konstruksi, produsen komponen otomotif, dan pelaku manufaktur menghasilkan komponen logam yang presisi dan siap rakit.</p>"
+                      . "<h4>Keunggulan Layanan {$name} Kami</h4>"
+                      . "<ul>"
+                      . "<li><strong>Akurasi Sesuai Gambar Kerja:</strong> Pengerjaan mengacu pada ukuran, toleransi, dan spesifikasi teknis pada surat kontrak maupun gambar kerja custom.</li>"
+                      . "<li><strong>Skala Fleksibel (Kontrak &amp; Custom):</strong> Melayani pengerjaan proyek berkelanjutan berbasis kontrak maupun order custom sesuai syarat dan ketentuan.</li>"
+                      . "<li><strong>Efisiensi Waktu &amp; Biaya:</strong> Hasil potongan, lubang, tekukan, atau penirusan yang rapi mengurangi proses pengerjaan ulang sehingga menekan biaya produksi Anda.</li>"
+                      . "<li><strong>Legalitas Lengkap:</strong> Didukung badan hukum resmi PT dengan SK Kemenkumham <strong>AHU-0045445.AH.01.01 Tahun 2019</strong> dan NIB <strong>9120206942602</strong>.</li>"
+                      . "</ul>"
+                      . "<h4>Cara Pemesanan &amp; Jangkauan Layanan Seluruh Indonesia</h4>"
+                      . "<p>Workshop kami berlokasi di <strong>Jim Ngingas Selatan RT 2 RW 1 Nomor 29, Waru, Sidoarjo, Jawa Timur</strong> dan melayani mitra bisnis di <strong>seluruh Indonesia</strong>. Kirimkan spesifikasi ukuran atau kebutuhan proyek Anda melalui WhatsApp <strong>0812-5989-6884</strong>, telepon <strong>(031) 8559-7449</strong>, atau email <strong>pt.borneoibanjayaperkasa@gmail.com</strong> untuk konsultasi teknis dan estimasi harga terbaik.</p>";
 
                 $svcPayload = array_intersect_key([
                     'service_category_id' => $cat->id,
