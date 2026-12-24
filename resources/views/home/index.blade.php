@@ -1764,6 +1764,9 @@
         </section>
     @endif {{-- END section_show_hero --}}
 
+    {{-- ════ COMPANY HISTORY (RIGHT BELOW HERO) ════ --}}
+    @include('components.company-history')
+
     {{-- ════ PREMIUM CLIENTS BAR (MINIMALIST & ELEGANT SLOW MARQUEE) ════ --}}
     @php
         $resolveClientSrc = function ($c) {
@@ -1800,7 +1803,7 @@
                 'name' => $c['name'],
             ]);
     @endphp
-    @if(($settings['section_show_client'] ?? '1') === '1' && $displayClients->count() > 0)
+    @if(false && ($settings['section_show_client'] ?? '1') === '1' && $displayClients->count() > 0)
         @php
             $clientSectionBg = \App\Models\Setting::get('page_home_client_bg') ?? '#FFFFFF';
         @endphp
