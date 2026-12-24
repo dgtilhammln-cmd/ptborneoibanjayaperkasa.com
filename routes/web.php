@@ -43,14 +43,17 @@ Route::middleware(['track.pageview'])->group(function () {
     Route::get('/', [HomeController::class, 'index'])->name('home');
     Route::get('/about', [AboutController::class, 'index'])->name('about');
 
-    // Products & Categories (Indonetwork-compatible canonical URLs)
+    // Products & Services Catalog (1 unified view, /product for Produk, /service for Jasa)
     Route::get('/products', [ServiceController::class, 'index'])->name('products');
-    Route::get('/product', [ServiceController::class, 'index'])->name('products.alt');
+    Route::get('/product', fn () => app(ServiceController::class)->index(null, 'produk'))->name('products.alt');
+    Route::get('/service', fn () => app(ServiceController::class)->index(null, 'jasa'))->name('services.index');
+    Route::get('/services', fn () => redirect()->route('services.index', [], 301))->name('services.legacy');
     Route::get('/api/products/search', [ServiceController::class, 'searchJson'])->name('api.products.search');
     Route::get('/k/{slug}', function ($slug) { return redirect()->route('products.category', $slug, 301); });
     Route::get('/product/{slug}', [ServiceController::class, 'show'])->name('products.show');
+    Route::get('/service/{slug}', [ServiceController::class, 'show'])->name('services.show');
 
-    // Category page at /products/{slug} (200 OK, preserves Indonetwork ranking URLs)
+    // Category pages at /products/{slug} and /services/{slug}
     Route::get('/products/{slug}', function ($slug) {
         if (\App\Models\ServiceCategory::where('slug', $slug)->exists()) {
             return app(ServiceController::class)->category($slug);
@@ -58,15 +61,18 @@ Route::middleware(['track.pageview'])->group(function () {
         return redirect()->route('products.show', $slug, 301);
     })->name('products.category');
 
-    // Legacy redirects
-    Route::get('/services', function () { return redirect()->route('products', [], 301); });
-    Route::get('/services/{slug}', function ($slug) { return redirect()->route('products.show', $slug, 301); });
+    Route::get('/services/{slug}', function ($slug) {
+        if (\App\Models\ServiceCategory::where('slug', $slug)->exists()) {
+            return app(ServiceController::class)->category($slug);
+        }
+        return redirect()->route('services.show', $slug, 301);
+    })->name('services.category');
 
     // Indonesian language route 301 redirects to eliminate 404s
     Route::get('/tentang-kami', function () { return redirect()->route('about', [], 301); });
     Route::get('/tentang', function () { return redirect()->route('about', [], 301); });
-    Route::get('/layanan', function () { return redirect()->route('products', [], 301); });
-    Route::get('/layanan/{slug}', function ($slug) { return redirect()->route('products.show', $slug, 301); });
+    Route::get('/layanan', function () { return redirect()->route('services.index', [], 301); });
+    Route::get('/layanan/{slug}', function ($slug) { return redirect()->route('services.show', $slug, 301); });
     Route::get('/galeri', function () { return redirect()->route('gallery', [], 301); });
     Route::get('/galeri/{slug}', function ($slug) { return redirect()->route('gallery.show', $slug, 301); });
     Route::get('/artikel', function () { return redirect()->route('articles', [], 301); });

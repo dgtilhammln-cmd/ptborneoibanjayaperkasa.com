@@ -4,7 +4,7 @@
             ? (int) $service->sold_count
             : (1050 + (($service->id * 137) % 1950));
     @endphp
-    <a href="{{ route('products.show', $service->slug) }}" class="sv-card">
+    <a href="{{ $service->detail_url }}" class="sv-card">
         <div class="sv-card-thumb">
             <img src="{{ $service->image_url }}"
                  alt="{{ $service->alt_text }}"
@@ -36,7 +36,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
                     <circle cx="12" cy="11" r="3"/>
                 </svg>
-                <span>Panca Jaya Equipment · Surabaya</span>
+                <span>PT Borneo Iban Jaya Perkasa · Sidoarjo</span>
             </div>
 
             <div class="sv-card-action">
@@ -47,10 +47,10 @@
 @empty
     @php
         $kw = trim($searchQuery ?? request('q', ''));
-        $waNum = preg_replace('/[^0-9]/', '', \App\Models\Setting::get('whatsapp_number', '6282134000565'));
+        $waNum = preg_replace('/[^0-9]/', '', \App\Models\Setting::get('whatsapp_number', '6281259896884'));
         $waMsg = $kw !== ''
-            ? "Halo Pancajaya Equipment, saya sedang mencari {$kw}, apakah tersedia?"
-            : "Halo Pancajaya Equipment, saya ingin konsultasi peralatan bengkel.";
+            ? "Halo PT Borneo Iban Jaya Perkasa, saya sedang mencari {$kw}, apakah tersedia?"
+            : "Halo PT Borneo Iban Jaya Perkasa, saya ingin konsultasi produk & jasa fabrikasi logam.";
     @endphp
     <div class="sv-empty">
         <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">

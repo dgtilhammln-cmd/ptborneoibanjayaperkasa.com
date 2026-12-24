@@ -583,15 +583,22 @@
     <h1 class="sv-sr-only">{{ $pageHeroTitle }}</h1>
 
     <section class="sv-catalog-wrap">
-        {{-- Left Vertical Category Sidebar --}}
-        <aside class="sv-sidebar" aria-label="Kategori Produk">
+        {{-- Left Vertical Category Sidebar (Produk & Jasa dalam 1 tampilan) --}}
+        <aside class="sv-sidebar" aria-label="Kategori Produk dan Jasa">
             <div class="sv-sidebar-title">
-                <span>Kategori Produk</span>
+                <span>Kategori Produk &amp; Jasa</span>
                 <span style="font-size:0.75rem;color:#94a3b8;font-weight:600;">{{ $categories->count() }}</span>
             </div>
+            @php
+                $prodCats = $productCategories ?? $categories->filter(fn($c) => !str_starts_with((string) $c->slug, 'jasa-'));
+                $svcCats  = $jasaCategories ?? $categories->filter(fn($c) => str_starts_with((string) $c->slug, 'jasa-'));
+                $prodTotalCount = \App\Models\Service::active()->catalog()->whereIn('service_category_id', $prodCats->pluck('id'))->count();
+                $jasaTotalCount = \App\Models\Service::active()->catalog()->whereIn('service_category_id', $svcCats->pluck('id'))->count();
+                $activeType = $catalogType ?? null;
+            @endphp
             <ul class="sv-sidebar-list">
                 <li>
-                    <a href="{{ route('products') }}" class="sv-sidebar-link {{ !$currentCat ? 'is-active' : '' }}">
+                    <a href="{{ route('products.alt') }}" class="sv-sidebar-link {{ (!$currentCat && $activeType === 'produk') ? 'is-active' : '' }}">
                         <span class="sv-sidebar-thumb">
                             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <rect x="3" y="3" width="7" height="7" rx="1.5"/>
@@ -600,27 +607,59 @@
                                 <rect x="14" y="14" width="7" height="7" rx="1.5"/>
                             </svg>
                         </span>
-                        <span class="sv-sidebar-name">Semua Produk</span>
-                        <span class="sv-sidebar-count">{{ $allCatalogCount }}</span>
+                        <span class="sv-sidebar-name">Semua Produk (/product)</span>
+                        <span class="sv-sidebar-count">{{ $prodTotalCount }}</span>
                     </a>
                 </li>
-                @foreach($categories as $cat)
-                    @php
-                        $catCount = $cat->services()->where('is_active', true)->where('show_in_catalog', true)->count();
-                        $isActive = ($currentCat && $currentCat->slug === $cat->slug);
-                        $thumbRel = $catThumbs[$cat->slug] ?? 'images/pje-about-lift.png';
-                    @endphp
-                    <li>
-                        <a href="{{ route('products.category', $cat->slug) }}"
-                           class="sv-sidebar-link {{ $isActive ? 'is-active' : '' }}">
-                            <span class="sv-sidebar-thumb">
-                                <img src="{{ asset($thumbRel) }}" alt="{{ $cat->name }}" loading="lazy">
-                            </span>
-                            <span class="sv-sidebar-name">{{ $cat->name }}</span>
-                            <span class="sv-sidebar-count">{{ $catCount }}</span>
-                        </a>
+                <li>
+                    <a href="{{ route('services.index') }}" class="sv-sidebar-link {{ (!$currentCat && $activeType === 'jasa') ? 'is-active' : '' }}">
+                        <span class="sv-sidebar-thumb">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                            </svg>
+                        </span>
+                        <span class="sv-sidebar-name">Semua Jasa (/service)</span>
+                        <span class="sv-sidebar-count">{{ $jasaTotalCount }}</span>
+                    </a>
+                </li>
+
+                @if($prodCats->count() > 0)
+                    <li style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#64748b;padding:0.75rem 0.5rem 0.25rem;">
+                        Kategori Produk
                     </li>
-                @endforeach
+                    @foreach($prodCats as $cat)
+                        @php
+                            $catCount = $cat->services()->where('is_active', true)->where('show_in_catalog', true)->count();
+                            $isActive = ($currentCat && $currentCat->slug === $cat->slug);
+                        @endphp
+                        <li>
+                            <a href="{{ route('products.category', $cat->slug) }}"
+                               class="sv-sidebar-link {{ $isActive ? 'is-active' : '' }}">
+                                <span class="sv-sidebar-name">{{ $cat->name }}</span>
+                                <span class="sv-sidebar-count">{{ $catCount }}</span>
+                            </a>
+                        </li>
+                    @endforeach
+                @endif
+
+                @if($svcCats->count() > 0)
+                    <li style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#64748b;padding:0.85rem 0.5rem 0.25rem;border-top:1px solid #f1f5f9;margin-top:0.35rem;">
+                        Kategori Jasa
+                    </li>
+                    @foreach($svcCats as $cat)
+                        @php
+                            $catCount = $cat->services()->where('is_active', true)->where('show_in_catalog', true)->count();
+                            $isActive = ($currentCat && $currentCat->slug === $cat->slug);
+                        @endphp
+                        <li>
+                            <a href="{{ route('services.category', $cat->slug) }}"
+                               class="sv-sidebar-link {{ $isActive ? 'is-active' : '' }}">
+                                <span class="sv-sidebar-name">{{ $cat->name }}</span>
+                                <span class="sv-sidebar-count">{{ $catCount }}</span>
+                            </a>
+                        </li>
+                    @endforeach
+                @endif
             </ul>
         </aside>
 

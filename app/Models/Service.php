@@ -49,6 +49,25 @@ class Service extends Model
         return $this->belongsTo(ServiceCategory::class, 'service_category_id');
     }
 
+    public function isJasa(): bool
+    {
+        $cat = $this->category;
+        if (!$cat) {
+            return false;
+        }
+        if (str_starts_with((string) $cat->slug, 'jasa-')) {
+            return true;
+        }
+        return $cat->parent && $cat->parent->slug === 'jasa';
+    }
+
+    public function getDetailUrlAttribute(): string
+    {
+        return $this->isJasa()
+            ? route('services.show', $this->slug)
+            : route('products.show', $this->slug);
+    }
+
     protected static function boot()
     {
         parent::boot();

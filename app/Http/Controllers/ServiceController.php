@@ -29,18 +29,40 @@ class ServiceController extends Controller
         ]))->withQueryString();
     }
 
-    public function index(?ProductSmartSearchService $smartSearch = null)
+    private function splitCatalogCategories()
+    {
+        $all = ServiceCategory::with('parent')->get();
+        $jasaParent = $all->firstWhere('slug', 'jasa');
+        $produkParent = $all->firstWhere('slug', 'produk');
+
+        $jasaCategories = $all->filter(function ($c) use ($jasaParent) {
+            if (in_array($c->slug, ['produk', 'jasa'], true)) return false;
+            return ($jasaParent && $c->parent_id === $jasaParent->id) || str_starts_with((string) $c->slug, 'jasa-');
+        })->values();
+
+        $productCategories = $all->filter(function ($c) use ($jasaCategories) {
+            if (in_array($c->slug, ['produk', 'jasa'], true)) return false;
+            return !$jasaCategories->contains('id', $c->id);
+        })->values();
+
+        $categories = $productCategories->merge($jasaCategories)->values();
+
+        return [$categories, $productCategories, $jasaCategories];
+    }
+
+    public function index(?ProductSmartSearchService $smartSearch = null, ?string $catalogType = null)
     {
         $smartSearch = $smartSearch ?? app(ProductSmartSearchService::class);
-        $categories = ServiceCategory::all();
+        [$categories, $productCategories, $jasaCategories] = $this->splitCatalogCategories();
         $scenarios  = ProductSmartSearchService::SCENARIOS;
 
         if (request()->has('category')) {
             $catSlug = request()->get('category');
             if ($catSlug !== 'all') {
-                $categoryExists = ServiceCategory::where('slug', $catSlug)->exists();
-                if ($categoryExists) {
-                    return redirect()->route('products.category', array_merge(['slug' => $catSlug], request()->query()), 301);
+                $catObj = ServiceCategory::where('slug', $catSlug)->first();
+                if ($catObj) {
+                    $routeName = str_starts_with((string) $catObj->slug, 'jasa-') ? 'services.category' : 'products.category';
+                    return redirect()->route($routeName, array_merge(['slug' => $catSlug], request()->query()), 301);
                 }
             }
         }
@@ -54,13 +76,26 @@ class ServiceController extends Controller
                 'catalog_only' => true,
                 'scenario'     => $activeScenario ? $activeScenario['slug'] : null,
             ]);
+            if ($catalogType === 'jasa') {
+                $jasaIds = $jasaCategories->pluck('id')->all();
+                $results = $results->filter(fn ($row) => in_array($row['service']->service_category_id, $jasaIds, true))->values();
+            } elseif ($catalogType === 'produk') {
+                $prodIds = $productCategories->pluck('id')->all();
+                $results = $results->filter(fn ($row) => in_array($row['service']->service_category_id, $prodIds, true))->values();
+            }
             $services = $this->paginateSearchResults($results, 12);
 
             if ($search !== '' && (request()->boolean('log') || !request()->ajax())) {
                 $smartSearch->logSearch($search, $results->count(), session('detected_city'));
             }
         } else {
-            $services = Service::active()->catalog()->ordered()->paginate(12)->withQueryString();
+            $query = Service::active()->catalog()->ordered();
+            if ($catalogType === 'jasa') {
+                $query->whereIn('service_category_id', $jasaCategories->pluck('id')->all());
+            } elseif ($catalogType === 'produk') {
+                $query->whereIn('service_category_id', $productCategories->pluck('id')->all());
+            }
+            $services = $query->paginate(12)->withQueryString();
         }
 
         // AJAX / Infinite Scroll / Live Search response
@@ -104,14 +139,15 @@ class ServiceController extends Controller
             })->toArray(),
         ]);
 
-        return view('services.index', compact('services', 'categories', 'settings', 'seo', 'schema', 'scenarios', 'activeScenario'));
+        return view('services.index', compact('services', 'categories', 'productCategories', 'jasaCategories', 'catalogType', 'settings', 'seo', 'schema', 'scenarios', 'activeScenario'));
     }
 
     public function category(string $slug, ?ProductSmartSearchService $smartSearch = null)
     {
         $smartSearch = $smartSearch ?? app(ProductSmartSearchService::class);
         $activeCategory = ServiceCategory::where('slug', $slug)->firstOrFail();
-        $categories     = ServiceCategory::all();
+        [$categories, $productCategories, $jasaCategories] = $this->splitCatalogCategories();
+        $catalogType = $jasaCategories->contains('id', $activeCategory->id) ? 'jasa' : 'produk';
         $scenarios      = ProductSmartSearchService::SCENARIOS;
 
         $search   = trim((string) request('q', ''));
@@ -181,7 +217,7 @@ class ServiceController extends Controller
             })->toArray(),
         ]);
 
-        return view('services.index', compact('services', 'categories', 'activeCategory', 'settings', 'seo', 'schema', 'scenarios', 'activeScenario'));
+        return view('services.index', compact('services', 'categories', 'productCategories', 'jasaCategories', 'catalogType', 'activeCategory', 'settings', 'seo', 'schema', 'scenarios', 'activeScenario'));
     }
 
     public function show(string $slug)
