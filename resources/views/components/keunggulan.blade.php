@@ -1,5 +1,5 @@
 @php
-$companyName = \App\Models\Setting::get('company_name') ?? 'Panca Jaya Equipment';
+$companyName = \App\Models\Setting::get('company_name') ?? 'PT Borneo Iban Jaya Perkasa';
 $iconLib = [
     'shield'   => '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
     'check'    => '<path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>',
@@ -15,12 +15,12 @@ $iconLib = [
     'diamond'  => '<path d="M2.7 10.3a2.41 2.41 0 0 0 0 3.41l7.59 7.59a2.41 2.41 0 0 0 3.41 0l7.59-7.59a2.41 2.41 0 0 0 0-3.41L13.7 2.71a2.41 2.41 0 0 0-3.41 0L2.7 10.3z"/>',
 ];
 $cardDefaults = [
-    1 => ['num'=>'2004', 'title'=>'Berpengalaman 20+ Tahun',       'desc'=>'Berdiri sejak 2004 di Surabaya sebagai distributor peralatan bengkel otomotif, teknik, dan suku cadang terpercaya.', 'icon_key'=>'shield'],
-    2 => ['num'=>'ISO',  'title'=>'Principal Global Terpercaya',   'desc'=>'Produk resmi dari HESHBON, Lawrence, CEMB, HANATECH, EAE, GREENS, KOHANDS, MARUNI, dan TOOLS SPERO.', 'icon_key'=>'award'],
-    3 => ['num'=>'PRO',  'title'=>'Tenaga Teknis Andal',           'desc'=>'Tim teknis berpengalaman siap menangani pemasangan, instalasi, training mekanik, perawatan, dan perbaikan.', 'icon_key'=>'users'],
-    4 => ['num'=>'500+', 'title'=>'Bengkel, Dealer & Institusi',   'desc'=>'Dipercaya bengkel umum, dealer resmi ATPM (Toyota, Mitsubishi, Suzuki, Daihatsu, Honda), hingga SMK & universitas.', 'icon_key'=>'building'],
-    5 => ['num'=>'5in1', 'title'=>'5 Layanan Terpadu',             'desc'=>'Konsultasi pemilihan alat, pengadaan, instalasi & pelatihan, perawatan berkala, hingga penyediaan suku cadang.', 'icon_key'=>'tag'],
-    6 => ['num'=>'24/7', 'title'=>'Konsultasi Gratis',             'desc'=>'Pendampingan ramah dan cepat untuk memilih peralatan bengkel yang tepat guna, aman, dan menguntungkan.', 'icon_key'=>'chat'],
+    1 => ['num'=>'2007',   'title'=>'Rekam Jejak Sejak 2007',       'desc'=>'Berawal dari UD. Borneo Putra dan resmi menjadi PT pada 2019, terus bertumbuh sebagai mitra industri yang andal dan profesional.', 'icon_key'=>'shield'],
+    2 => ['num'=>'RESMI',  'title'=>'Legalitas Lengkap & Terpercaya','desc'=>'Berbadan hukum resmi dengan Akta Notaris, SK Kemenkumham AHU-0045445, NIB 9120206942602, dan NPWP terdaftar.', 'icon_key'=>'award'],
+    3 => ['num'=>'CUSTOM', 'title'=>'Produksi Kontrak & Custom',    'desc'=>'Menerima pesanan sesuai spesifikasi surat kontrak maupun produk custom dengan komitmen presisi dan ketepatan waktu.', 'icon_key'=>'diamond'],
+    4 => ['num'=>'4-IN-1', 'title'=>'Jasa Fabrikasi Logam Terpadu', 'desc'=>'Didukung layanan pemrosesan logam lengkap: jasa potong, jasa plong, jasa tekuk, dan jasa swaging / tiruskan pipa.', 'icon_key'=>'zap'],
+    5 => ['num'=>'VALUE',  'title'=>'Harga Kompetitif, Mutu Terjaga','desc'=>'Komitmen memberikan hasil terbaik dari segi harga dan kualitas demi kemitraan bisnis yang saling menguntungkan.', 'icon_key'=>'tag'],
+    6 => ['num'=>'SIAP',   'title'=>'Konsultasi Cepat & Responsif', 'desc'=>'Tim kami di Waru, Sidoarjo siap membantu konsultasi spesifikasi produk, custom order, hingga penawaran harga terbaik.', 'icon_key'=>'chat'],
 ];
 $cards = [];
 foreach ($cardDefaults as $i => $def) {

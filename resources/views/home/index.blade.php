@@ -1726,7 +1726,7 @@
             <div class="pje-cars-hero-wrap">
                 <div class="pje-cars-hero-card">
                     <img src="{{ asset('images/hero-workshop-pje.jpg') }}?v={{ file_exists(public_path('images/hero-workshop-pje.jpg')) ? filemtime(public_path('images/hero-workshop-pje.jpg')) : '1' }}"
-                         alt="Bengkel Modern Panca Jaya Equipment dengan Chery Omoda 5, Two Post Lift dan Spooring 3D"
+                         alt="PT Borneo Iban Jaya Perkasa - Manufaktur Komponen Logam, Kontraktor Industri & Jasa Fabrikasi"
                          class="pje-cars-hero-bg"
                          width="1280" height="720"
                          loading="eager" fetchpriority="high">
@@ -1735,13 +1735,13 @@
                     {{-- Bottom Row: Bold-Medium 2-Line Headline + Dual Pill CTAs --}}
                     <div class="pje-cars-hero-bottom">
                         <h1 class="pje-cars-headline">
-                            <span class="pje-cars-headline-line">Lengkapi Bengkel Anda,</span>
-                            <span class="pje-cars-headline-line"><span class="pje-blue-txt">Mulai</span> Dari Sini.</span>
+                            <span class="pje-cars-headline-line">Presisi Manufaktur Logam,</span>
+                            <span class="pje-cars-headline-line"><span class="pje-blue-txt">Kualitas</span> Tanpa Kompromi.</span>
                         </h1>
 
                         <div class="pje-cars-ctas">
                             <a href="{{ route('products') }}" class="pje-cars-btn-glass">
-                                <span>Lihat Katalog</span>
+                                <span>Jelajahi Katalog</span>
                                 <span class="pje-cars-btn-glass-circle">
                                     <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
@@ -1750,7 +1750,7 @@
                             </a>
 
                             <a href="{{ route('contact') }}" class="pje-cars-btn-white">
-                                <span>Konsultasi Gratis</span>
+                                <span>Konsultasi &amp; Penawaran</span>
                                 <span class="pje-cars-btn-white-circle">
                                     <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6"/>
@@ -1823,10 +1823,10 @@
 
     {{-- ════ ABOUT SECTION (ASYMMETRIC SHOWCASE MATCHING REFERENCE) ════ --}}
     @php
-        $yearsExp = max(20, (int) date('Y') - 2004) . '+';
+        $yearsExp = max(19, (int) date('Y') - 2007) . '+';
         $aboutBadgeText = $settings['about_badge_text'] ?? 'Who We Are';
-        $aboutDesc = $settings['about_desc'] ?? ('Panca Jaya Equipment (PJE) merupakan distributor peralatan bengkel otomotif, peralatan teknik, dan suku cadang terpercaya di Indonesia sejak tahun 2004.');
-        $aboutMission = $settings['misi'] ?? 'Menyediakan produk peralatan bengkel berkualitas, solusi tepat guna, instalasi profesional, serta layanan purna jual yang dapat diandalkan.';
+        $aboutDesc = $settings['about_desc'] ?? ('PT Borneo Iban Jaya Perkasa adalah perusahaan manufaktur komponen logam, kontraktor industri, perdagangan, dan jasa fabrikasi terpercaya asal Sidoarjo sejak tahun 2007.');
+        $aboutMission = $settings['misi'] ?? 'Menghadirkan produk dan jasa fabrikasi logam berkualitas tinggi melalui kolaborasi jangka panjang, SDM kompeten, serta kepedulian terhadap lingkungan.';
         $aboutLiftImg = file_exists(public_path('images/pje-about-lift.png'))
             ? asset('images/pje-about-lift.png') . '?v=' . filemtime(public_path('images/pje-about-lift.png'))
             : asset('images/pje-about-lift.jpg');
@@ -1859,7 +1859,7 @@
                 <div class="pje-who-top" data-aos="fade-up">
                     <h2 class="pje-who-title">{{ $aboutBadgeText }}</h2>
                     <p class="pje-who-intro">
-                        <strong>{{ $companyName ?? 'Panca Jaya Equipment' }}</strong> adalah distributor resmi peralatan bengkel otomotif, peralatan teknik, dan suku cadang terpercaya di Indonesia sejak tahun 2004.
+                        <strong>{{ $companyName ?? 'PT Borneo Iban Jaya Perkasa' }}</strong> berawal dari UD. Borneo Putra pada tahun 2007 dan resmi berbadan hukum PT pada 2019 — menghadirkan manufaktur komponen logam presisi, perdagangan, dan jasa fabrikasi berstandar profesional.
                     </p>
                 </div>
 
@@ -1871,7 +1871,7 @@
                             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
                         </span>
                         <h3 class="pje-who-card-title">Misi Kami</h3>
-                        <p class="pje-who-card-text">Menyediakan peralatan bengkel berkualitas tinggi dengan solusi tepat guna dan layanan purna jual profesional.</p>
+                        <p class="pje-who-card-text">Menyediakan produk dan jasa berkualitas tinggi melalui kolaborasi supplier &amp; distributor, SDM kompeten, serta keseimbangan profit dan lingkungan.</p>
                     </div>
 
                     {{-- Center/Bottom Overlapping Card: Kemitraan & Layanan --}}
@@ -1879,22 +1879,22 @@
                         <span class="pje-who-arrow" aria-hidden="true">
                             <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
                         </span>
-                        <h3 class="pje-who-card-title">Kemitraan &amp; Layanan</h3>
+                        <h3 class="pje-who-card-title">Kontrak &amp; Fabrikasi</h3>
                         <p class="pje-who-card-text">
-                            Konsultasi, pengadaan, instalasi &amp; training mekanik, hingga perawatan dan suku cadang resmi seluruh Indonesia.
+                            Produksi komponen berbasis kontrak, pesanan custom presisi, serta jasa potong, plong, tekuk, dan swaging pipa.
                         </p>
                     </div>
 
-                    {{-- Right Visual: PJE Two Post Lift + Large Blue 20+ Circle --}}
+                    {{-- Right Visual: PJE Two Post Lift + Large Blue 19+ Circle --}}
                     <div class="pje-who-visual" data-aos="fade-left" data-aos-delay="150">
                         <div class="pje-who-dots" aria-hidden="true"></div>
                         <div class="pje-who-img-frame">
-                            <img src="{{ $aboutLiftImg }}" alt="Two Post Lift - Panca Jaya Equipment" loading="lazy">
+                            <img src="{{ $aboutLiftImg }}" alt="Manufaktur Logam - PT Borneo Iban Jaya Perkasa" loading="lazy">
                         </div>
                         <div class="pje-who-circle">
                             <div class="pje-who-circle-num">{{ $yearsExp }}</div>
                             <div class="pje-who-circle-text">
-                                Tahun Pengalaman melayani bengkel umum, dealer ATPM &amp; industri di Indonesia
+                                Tahun Pengalaman sejak 2007 melayani kontrak industri, perdagangan &amp; fabrikasi logam
                             </div>
                             <div class="pje-who-inset pje-who-inset-tr" aria-hidden="true">
                                 <img src="{{ $aboutInset1 }}" alt="Wheel Alignment PJE" loading="lazy" onerror="this.parentElement.style.display='none'">
@@ -3825,9 +3825,9 @@
                     <div class="pje-prod-left-copy">
                         <h2 class="pje-prod-watermark" aria-label="Produk">Produk</h2>
                         <p class="pje-prod-subhead">{{ str_replace(["\r\n", "\n", "
-"], ' ', $settings['product_section_title'] ?? 'Katalog Peralatan Bengkel Otomotif') }}</p>
+"], ' ', $settings['product_section_title'] ?? 'Produk & Komponen Logam Berkualitas') }}</p>
                         <p class="pje-prod-subdesc">
-                            {{ !empty($settings['product_section_desc']) && !str_contains(strtolower($settings['product_section_desc']), 'coating') && !str_contains(strtolower($settings['product_section_desc']), 'piring') ? $settings['product_section_desc'] : 'Menyediakan two post lift, four post lift, scissor lift, tyre changer, wheel balancer, spooring 3D, nitrogen generator, engine scanner, car wash, dan workshop tools.' }}
+                            {{ !empty($settings['product_section_desc']) && !str_contains(strtolower($settings['product_section_desc']), 'coating') && !str_contains(strtolower($settings['product_section_desc']), 'piring') ? $settings['product_section_desc'] : 'Dari kebutuhan kontrak industri (Seal Spacer, Long Screw), otomotif & motor, perkakas tukang, hingga part pagar, bracket, dan sound system — diproduksi presisi dengan standar mutu terjaga.' }}
                         </p>
                     </div>
                 </div>
@@ -4512,7 +4512,7 @@
 
     {{-- ════ COVERAGE (LIGHT ELEGANT STYLE MATCHING FAQ) ════ --}}
     @php
-        $foundingYear = \App\Models\Setting::get('founding_year') ?? '2004';
+        $foundingYear = \App\Models\Setting::get('founding_year') ?? '2007';
     @endphp
     @if(($settings['section_show_kota'] ?? '1') === '1')
         <section class="pje-cov-section" id="jangkauan">
@@ -4788,10 +4788,10 @@
                 <div class="pje-cov-header" data-aos="fade-up">
                     <h2 class="pje-cov-watermark" aria-label="Jangkauan Nasional">Jangkauan</h2>
                     <p class="pje-cov-subtitle">
-                        {!! nl2br(e($settings['kota_section_title'] ?? 'Melayani Pengadaan di Seluruh Indonesia')) !!}
+                        {!! nl2br(e($settings['kota_section_title'] ?? 'Melayani Kemitraan Industri & Perdagangan Nasional')) !!}
                     </p>
                     <p class="pje-cov-desc">
-                        {{ $settings['kota_section_desc'] ?? $companyName . ' berbasis di Surabaya dan siap mengirimkan peralatan bengkel, melakukan instalasi, pelatihan teknis, serta layanan purna jual untuk bengkel umum, dealer resmi ATPM, dan industri di seluruh Indonesia.' }}
+                        {{ $settings['kota_section_desc'] ?? $companyName . ' berbasis di Waru, Sidoarjo dan siap memenuhi kebutuhan kontrak industri, distribusi produk perdagangan, serta jasa fabrikasi logam ke seluruh Indonesia.' }}
                     </p>
                 </div>
 
@@ -4799,17 +4799,17 @@
                 <div class="pje-cov-map-frame" id="pjeCovMapFrame" data-aos="fade-up" style="margin-top: 1.5rem;">
                     <canvas id="mseIndonesiaMap" style="width: 100%; height: auto; display: block; max-width: 100%; background: transparent; cursor: crosshair;"></canvas>
 
-                    <button type="button" id="pjeHqHotspot" class="pje-hq-hotspot" aria-label="Lihat Kantor Panca Jaya Equipment Surabaya"></button>
+                    <button type="button" id="pjeHqHotspot" class="pje-hq-hotspot" aria-label="Lihat Kantor PT Borneo Iban Jaya Perkasa Sidoarjo"></button>
 
-                    <div id="pjeHqCard" class="pje-hq-card" role="dialog" aria-label="Kantor Panca Jaya Equipment">
+                    <div id="pjeHqCard" class="pje-hq-card" role="dialog" aria-label="Kantor PT Borneo Iban Jaya Perkasa">
                         <button type="button" id="pjeHqCloseBtn" class="pje-hq-close" aria-label="Tutup">
                             <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                                 <path d="M18 6L6 18M6 6l12 12"/>
                             </svg>
                         </button>
-                        <img src="{{ asset('images/pje-office-hq.jpg') }}" alt="Kantor Panca Jaya Equipment Surabaya" class="pje-hq-card-img" loading="lazy">
+                        <img src="{{ asset('images/pje-office-hq.jpg') }}" alt="Kantor PT Borneo Iban Jaya Perkasa Sidoarjo" class="pje-hq-card-img" loading="lazy">
                         <div class="pje-hq-card-body">
-                            <h4 class="pje-hq-card-title">Kantor Panca Jaya Equipment</h4>
+                            <h4 class="pje-hq-card-title">PT Borneo Iban Jaya Perkasa</h4>
                             <div class="pje-hq-rating" aria-label="Rating Google 4.6 dari 5">
                                 <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
                                     <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
@@ -4835,7 +4835,7 @@
                                 <span class="pje-hq-rating-label">Google</span>
                             </div>
                             <p class="pje-hq-card-addr">
-                                {{ $settings['address'] ?? 'Jl. Ambengan 1P-Q, Kompleks Pertokoan Ambengan Indah, Kel. Ketabang, Kec. Genteng, Surabaya 60272, Jawa Timur' }}
+                                {{ $settings['address'] ?? 'Jim Ngingas Selatan RT 2 RW 1 Nomor 29, Waru, Sidoarjo, Jawa Timur' }}
                             </p>
                             <a href="https://maps.google.com/maps?ll=-7.255963,112.749588&z=17&t=m&hl=id&gl=US&mapclient=embed&q=7%C2%B015%2721.5%22S%20112%C2%B044%2758.5%22E%20-7.255963%2C%20112.749588@-7.255962599999999,112.7495876"
                                target="_blank" rel="noopener noreferrer" class="pje-hq-maps-btn">
@@ -5800,9 +5800,9 @@
                 <div class="pje-art-left" data-aos="fade-right">
                     <div class="pje-art-left-copy">
                         <h2 class="pje-art-watermark" aria-label="Artikel">Artikel</h2>
-                        <p class="pje-art-subhead">Artikel &amp; Insight Bengkel</p>
+                        <p class="pje-art-subhead">Artikel &amp; Insight Manufaktur</p>
                         <p class="pje-art-subdesc">
-                            Panduan teknis pemilihan peralatan bengkel otomotif, tips perawatan unit, serta strategi efisiensi operasional bengkel modern di Indonesia.
+                            Wawasan seputar fabrikasi logam, standar pemilihan komponen industri, perawatan perkakas, dan solusi produksi custom untuk bisnis Anda.
                         </p>
                     </div>
                 </div>
@@ -5893,33 +5893,33 @@
         if (!is_array($homeFaqs) || count($homeFaqs) === 0) {
             $homeFaqs = [
                 [
-                    'question' => 'Produk apa saja yang disediakan oleh Panca Jaya Equipment?',
-                    'answer'   => 'Panca Jaya Equipment menyediakan peralatan bengkel otomotif lengkap meliputi car lift (two post, four post, scissor lift), tyre changer, wheel balancer, wheel alignment (spooring), nitrogen generator, engine scanner, alat uji emisi, ATF changer, peralatan car wash, workshop tools, hingga suku cadang.',
+                    'question' => 'Produk apa saja yang diproduksi dan dijual oleh PT Borneo Iban Jaya Perkasa?',
+                    'answer'   => 'Kami memproduksi dan menjual komponen kontrak industri (Seal Spacer, Long Screw, Panggangan), komponen otomotif & motor (Pangkon Plat Nomor Mobil, Pedal Rem Belakang, Footstep Penumpang, Kunci Busi 2-Tak Honda), perkakas & alat tajam (Parang, Kapak, Tojok/Tombak, Lot Tukang Bandul), part pagar/pintu besi, engsel bubut as, klem gala, bracket TV & AC, serta part sound system (Grill Speaker, Terminal Salon).',
                     'show'     => '1'
                 ],
                 [
-                    'question' => 'Apakah Panca Jaya Equipment menyediakan layanan instalasi dan pelatihan?',
-                    'answer'   => 'Ya, kami memiliki tenaga teknis andal yang melayani pemasangan/instalasi peralatan bengkel, pelatihan operasional (training) untuk mekanik, perawatan berkala, perbaikan, serta penyediaan suku cadang.',
+                    'question' => 'Apakah PT Borneo Iban Jaya Perkasa menerima pesanan produk custom dan kontrak industri?',
+                    'answer'   => 'Ya. Dalam bidang kontraktor industri, kami memproduksi barang sesuai spesifikasi pada surat kontrak. Kami juga menerima berbagai pesanan produk custom sesuai syarat dan ketentuan dengan komitmen harga terbaik dan mutu terjaga.',
                     'show'     => '1'
                 ],
                 [
-                    'question' => 'Brand apa saja yang didistribusikan oleh Panca Jaya Equipment?',
-                    'answer'   => 'Kami merupakan distributor produk dari brand internasional terpercaya antara lain HESHBON (Korea), Lawrence (USA), CEMB (Italia), HANATECH (Korea), EAE, GREENS, KOHANDS, MARUNI, dan TOOLS SPERO (Taiwan).',
+                    'question' => 'Jasa fabrikasi dan pemrosesan logam apa saja yang tersedia?',
+                    'answer'   => 'Kami menyediakan layanan jasa fabrikasi dan pemrosesan logam terpadu meliputi jasa potong, jasa plong, jasa tekuk, serta jasa swaging / tiruskan pipa.',
                     'show'     => '1'
                 ],
                 [
-                    'question' => 'Apakah melayani pengiriman dan instalasi ke seluruh Indonesia?',
-                    'answer'   => 'Ya. Berbasis di Surabaya, Jawa Timur, kami melayani pengadaan, pengiriman, serta instalasi peralatan bengkel untuk bengkel umum, dealer resmi ATPM, institusi pendidikan kejuruan, dan industri di seluruh Indonesia.',
+                    'question' => 'Apakah PT Borneo Iban Jaya Perkasa memiliki legalitas perusahaan yang resmi?',
+                    'answer'   => 'Ya, kami berbadan hukum resmi dengan Akta Pendirian Notaris Ida Arwike Frans, SH., KN. No. 03 (09 September 2019), SK Kemenkumham AHU-0045445.AH.01.01 Tahun 2019, NPWP 92.781.045.7-643.000, dan NIB 9120206942602.',
+                    'show'     => '1'
+                ],
+                [
+                    'question' => 'Di mana lokasi kantor dan workshop PT Borneo Iban Jaya Perkasa?',
+                    'answer'   => 'Kami berlokasi di Jim Ngingas Selatan RT 2 RW 1 Nomor 29, Waru, Sidoarjo, Jawa Timur, dan siap melayani kemitraan bisnis serta pengiriman ke berbagai wilayah di Indonesia.',
                     'show'     => '1'
                 ],
                 [
                     'question' => 'Bagaimana cara konsultasi atau meminta penawaran harga?',
-                    'answer'   => 'Untuk konsultasi gratis dan penawaran harga, silakan klik tombol WhatsApp untuk terhubung dengan tim kami (Bp. Yulius 0821-3400-0565 / Bp. David 0811-3295-456) atau kunjungi <a href="/contact" style="color:#0084ff;font-weight:700;text-decoration:underline;">Halaman Kontak</a> kami.',
-                    'show'     => '1'
-                ],
-                [
-                    'question' => 'Apakah Panca Jaya Equipment menyediakan garansi dan suku cadang resmi?',
-                    'answer'   => 'Ya, seluruh produk yang didistribusikan oleh Panca Jaya Equipment dilengkapi jaminan kualitas, layanan perawatan berkala, perbaikan teknis, serta ketersediaan suku cadang dan aksesori pengganti resmi.',
+                    'answer'   => 'Silakan hubungi tim kami melalui telepon (031) 8559-7449, WhatsApp 0812-5989-6884, email pt.borneoibanjayaperkasa@gmail.com, atau kunjungi <a href="/contact" style="color:#0084ff;font-weight:700;text-decoration:underline;">Halaman Kontak</a> kami.',
                     'show'     => '1'
                 ]
             ];
@@ -5933,7 +5933,7 @@
         <div class="pje-faq-inner">
             <h2 class="pje-faq-watermark" aria-label="Pertanyaan Umum">FAQ</h2>
             <p class="pje-faq-subdesc">
-                Pertanyaan yang paling sering diajukan seputar produk peralatan bengkel, instalasi, pelatihan, dan layanan purna jual Panca Jaya Equipment.
+                Pertanyaan yang paling sering diajukan seputar produk, jasa fabrikasi logam, pemesanan custom, legalitas, dan kemitraan PT Borneo Iban Jaya Perkasa.
             </p>
 
             <div class="pje-faq-grid" data-aos="fade-up">

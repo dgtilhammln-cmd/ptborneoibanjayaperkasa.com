@@ -5,34 +5,34 @@
 
     $segmentsList = [
         [
-            'title' => 'Bengkel Umum',
-            'tag'   => 'Servis & Tyre Shop',
-            'desc'  => 'Penyediaan car lift, tyre changer, wheel balancer, spooring 3D, nitrogen generator, dan peralatan servis harian.',
+            'title' => 'Kontraktor Industri',
+            'tag'   => 'Produksi Berbasis Kontrak',
+            'desc'  => 'Memproduksi komponen presisi sesuai spesifikasi surat kontrak seperti Seal Spacer, Long Screw, Panggangan, dan part industri lainnya.',
+            'icon'  => '<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>',
+        ],
+        [
+            'title' => 'Otomotif & Motor',
+            'tag'   => 'Part & Aksesori Kendaraan',
+            'desc'  => 'Menyediakan pangkon plat nomor mobil, pedal rem belakang, footstep pijakan penumpang, kunci busi 2-tak Honda, dan part motor.',
             'icon'  => '<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
         ],
         [
-            'title' => 'Bengkel Resmi & ATPM',
-            'tag'   => 'Dealer Nasional',
-            'desc'  => 'Partner peralatan service station berstandar internasional untuk dealer resmi Toyota, Mitsubishi, Suzuki, Daihatsu, dan Honda.',
+            'title' => 'Perdagangan & Ritel',
+            'tag'   => 'Pasokan Berkelanjutan',
+            'desc'  => 'Suplai produk siap jual seperti bracket TV dinding, bracket AC, parang, kapak berbagai ukuran, tojok/tombak, dan peralatan tukang.',
             'icon'  => '<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m4 0h1m-5 4h1m4 0h1m-5 4h1m4 0h1"/></svg>',
         ],
         [
-            'title' => 'Lembaga Pelatihan',
-            'tag'   => 'Workshop Training',
-            'desc'  => 'Alat peraga keterampilan mekanik, sistem diagnostik kendaraan, dan perlengkapan pelatihan kerja otomotif.',
+            'title' => 'Konstruksi & Pagar',
+            'tag'   => 'Hardware & Pintu Besi',
+            'desc'  => 'Memproduksi engsel bubut as, part pagar atau pintu besi, klem gala berbagai ukuran, serta lot tukang bandul yang kokoh.',
             'icon'  => '<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>',
         ],
         [
-            'title' => 'SMK & Universitas',
-            'tag'   => 'Pendidikan Kejuruan',
-            'desc'  => 'Engine trainer, perkakas teknik, dan alat praktik bengkel modern untuk institusi pendidikan otomotif & mesin.',
-            'icon'  => '<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
-        ],
-        [
-            'title' => 'Fabrikasi & Industri',
-            'tag'   => 'Industrial Equipment',
-            'desc'  => 'Mesin bubut, milling, air compressor, peralatan hidrolik, pneumatic tools, serta suku cadang untuk industri.',
-            'icon'  => '<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>',
+            'title' => 'Audio & Jasa Fabrikasi',
+            'tag'   => 'Sound System & Custom Logam',
+            'desc'  => 'Menyediakan grill speaker, terminal salon, part sound system, serta layanan jasa potong, plong, tekuk, dan swaging pipa.',
+            'icon'  => '<svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
         ],
     ];
 @endphp
