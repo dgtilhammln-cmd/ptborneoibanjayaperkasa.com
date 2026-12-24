@@ -2178,8 +2178,7 @@
         </section>
     @endif
 
-    {{-- ════ COMPANY HISTORY ════ --}}
-    @include('components.company-history')
+    {{-- ════ ABOUT US SECTION END ════ --}}
 
     <style>
         /* ══ ABOUT SECTION INDUSTRIAL GEOMETRIC ══ */
