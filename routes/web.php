@@ -44,8 +44,9 @@ Route::middleware(['track.pageview'])->group(function () {
     Route::get('/about', [AboutController::class, 'index'])->name('about');
 
     // Products & Services Catalog (1 unified view, /product for Produk, /service for Jasa)
-    Route::get('/products', [ServiceController::class, 'index'])->name('products');
-    Route::get('/product', fn () => app(ServiceController::class)->index(null, 'produk'))->name('products.alt');
+    Route::get('/products', fn () => redirect()->route('products', [], 301))->name('products.legacy');
+    Route::get('/product', fn () => app(ServiceController::class)->index(null, 'produk'))->name('products');
+    Route::get('/products.alt', fn () => redirect()->route('products', [], 301))->name('products.alt');
     Route::get('/service', fn () => app(ServiceController::class)->index(null, 'jasa'))->name('services.index');
     Route::get('/services', fn () => redirect()->route('services.index', [], 301))->name('services.legacy');
     Route::get('/api/products/search', [ServiceController::class, 'searchJson'])->name('api.products.search');

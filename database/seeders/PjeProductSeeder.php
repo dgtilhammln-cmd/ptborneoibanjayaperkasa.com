@@ -6,14 +6,21 @@ use Illuminate\Database\Seeder;
 use App\Models\ServiceCategory;
 use App\Models\Service;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class PjeProductSeeder extends Seeder
 {
     public function run(): void
     {
+        if (DB::getDriverName() === 'mysql') {
+            DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        }
         Service::query()->delete();
         ServiceCategory::query()->delete();
+        if (DB::getDriverName() === 'mysql') {
+            DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        }
         Cache::forget('sitemap_xml_content');
         Cache::forget('services_page_data');
         Cache::forget('home_page_data');
