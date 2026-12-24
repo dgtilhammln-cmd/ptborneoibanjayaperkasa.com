@@ -1821,349 +1821,227 @@
         </section>
     @endif
 
-    {{-- ════ ABOUT SECTION (ASYMMETRIC SHOWCASE MATCHING REFERENCE) ════ --}}
+    {{-- ════ ABOUT US SECTION (50/50 SPLIT + 6 INTEGRATED CLICKABLE PRODUCT BOXES) ════ --}}
     @php
-        $yearsExp = max(19, (int) date('Y') - 2007) . '+';
-        $aboutBadgeText = $settings['about_badge_text'] ?? 'Who We Are';
-        $aboutDesc = $settings['about_desc'] ?? ('PT Borneo Iban Jaya Perkasa adalah perusahaan manufaktur komponen logam, kontraktor industri, perdagangan, dan jasa fabrikasi terpercaya asal Sidoarjo sejak tahun 2007.');
-        $aboutMission = $settings['misi'] ?? 'Menghadirkan produk dan jasa fabrikasi logam berkualitas tinggi melalui kolaborasi jangka panjang, SDM kompeten, serta kepedulian terhadap lingkungan.';
-        $aboutLiftImg = file_exists(public_path('images/pje-about-lift.png'))
-            ? asset('images/pje-about-lift.png') . '?v=' . filemtime(public_path('images/pje-about-lift.png'))
-            : asset('images/pje-about-lift.jpg');
-        $aboutInset1 = asset('images/pje-inset-1.jpg');
-        $aboutInset2 = asset('images/pje-inset-2.jpg');
+        $aboutProducts = \App\Models\Service::active()->catalog()->whereNotNull('image')->ordered()->limit(6)->get();
+        if ($aboutProducts->count() < 6) {
+            $aboutProducts = \App\Models\Service::active()->catalog()->ordered()->limit(6)->get();
+        }
     @endphp
 
     @if(($settings['section_show_about'] ?? '1') === '1')
-        <section id="tentang" class="pje-who-section">
-            <svg class="pje-who-wave" viewBox="0 0 1440 340" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
-                    <linearGradient id="pjeWave1" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#CBD5E1" stop-opacity="0.78"/>
-                        <stop offset="50%" stop-color="#E2E8F0" stop-opacity="0.48"/>
-                        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-                    </linearGradient>
-                    <linearGradient id="pjeWave2" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stop-color="#94A3B8" stop-opacity="0.35"/>
-                        <stop offset="65%" stop-color="#CBD5E1" stop-opacity="0.2"/>
-                        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-                    </linearGradient>
-                </defs>
-                <path fill="url(#pjeWave2)" d="M0,110 C220,10 460,235 800,130 C1060,50 1260,150 1440,210 L1440,340 L0,340 Z"></path>
-                <path fill="url(#pjeWave1)" d="M0,168 C280,65 540,260 900,165 C1140,102 1300,185 1440,235 L1440,340 L0,340 Z"></path>
-                <path fill="#FFFFFF" fill-opacity="0.88" d="M0,245 C320,170 620,295 980,225 C1200,182 1340,235 1440,265 L1440,340 L0,340 Z"></path>
-            </svg>
-
-            <div class="pje-who-inner">
-                {{-- Top Header Row: Left Title + Right Intro --}}
-                <div class="pje-who-top" data-aos="fade-up">
-                    <h2 class="pje-who-title">{{ $aboutBadgeText }}</h2>
-                    <p class="pje-who-intro">
-                        <strong>{{ $companyName ?? 'PT Borneo Iban Jaya Perkasa' }}</strong> berawal dari UD. Borneo Putra pada tahun 2007 dan resmi berbadan hukum PT pada 2019 — menghadirkan manufaktur komponen logam presisi, perdagangan, dan jasa fabrikasi berstandar profesional.
-                    </p>
-                </div>
-
-                {{-- Main Asymmetric Showcase --}}
-                <div class="pje-who-grid">
-                    {{-- Left/Top Card: Misi Kami --}}
-                    <div class="pje-who-card pje-who-card-mission" data-aos="fade-up" data-aos-delay="50">
-                        <span class="pje-who-arrow" aria-hidden="true">
-                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-                        </span>
-                        <h3 class="pje-who-card-title">Misi Kami</h3>
-                        <p class="pje-who-card-text">Menyediakan produk dan jasa berkualitas tinggi melalui kolaborasi supplier &amp; distributor, SDM kompeten, serta keseimbangan profit dan lingkungan.</p>
-                    </div>
-
-                    {{-- Center/Bottom Overlapping Card: Kemitraan & Layanan --}}
-                    <div class="pje-who-card pje-who-card-partner" data-aos="fade-up" data-aos-delay="120">
-                        <span class="pje-who-arrow" aria-hidden="true">
-                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-                        </span>
-                        <h3 class="pje-who-card-title">Kontrak &amp; Fabrikasi</h3>
-                        <p class="pje-who-card-text">
-                            Produksi komponen berbasis kontrak, pesanan custom presisi, serta jasa potong, plong, tekuk, dan swaging pipa.
-                        </p>
-                    </div>
-
-                    {{-- Right Visual: PJE Two Post Lift + Large Blue 19+ Circle --}}
-                    <div class="pje-who-visual" data-aos="fade-left" data-aos-delay="150">
-                        <div class="pje-who-dots" aria-hidden="true"></div>
-                        <div class="pje-who-img-frame">
-                            <img src="{{ $aboutLiftImg }}" alt="Manufaktur Logam - PT Borneo Iban Jaya Perkasa" loading="lazy">
-                        </div>
-                        <div class="pje-who-circle">
-                            <div class="pje-who-circle-num">{{ $yearsExp }}</div>
-                            <div class="pje-who-circle-text">
-                                Tahun Pengalaman sejak 2007 melayani kontrak industri, perdagangan &amp; fabrikasi logam
-                            </div>
-                            <div class="pje-who-inset pje-who-inset-tr" aria-hidden="true">
-                                <img src="{{ $aboutInset1 }}" alt="Wheel Alignment PJE" loading="lazy" onerror="this.parentElement.style.display='none'">
-                            </div>
-                            <div class="pje-who-inset pje-who-inset-bl" aria-hidden="true">
-                                <img src="{{ $aboutInset2 }}" alt="Tyre Changer PJE" loading="lazy" onerror="this.parentElement.style.display='none'">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <style>
-            .pje-who-section {
-                background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
-                padding: 2.25rem 0 4.5rem;
-                position: relative;
-                overflow: hidden;
-                font-family: 'Montserrat', sans-serif;
-            }
-            @media (max-width: 768px) {
-                .pje-who-section {
-                    padding: 1.35rem 0 3.25rem;
+        <section id="tentang" class="bijp-about-section">
+            <style>
+                .bijp-about-section {
+                    position: relative;
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                    min-height: 540px;
+                    font-family: 'Montserrat', sans-serif;
+                    overflow: hidden;
+                    background: #0B1120;
                 }
-            }
-            .pje-who-wave {
-                position: absolute;
-                bottom: 0;
-                left: 0;
-                width: 100%;
-                height: 310px;
-                pointer-events: none;
-                z-index: 0;
-            }
-            .pje-who-inner {
-                max-width: 1200px;
-                margin: 0 auto;
-                padding: 0 1.5rem;
-                position: relative;
-                z-index: 2;
-            }
-            .pje-who-top {
-                display: grid;
-                grid-template-columns: 1fr 1.15fr;
-                gap: 2.5rem;
-                align-items: start;
-                margin-bottom: 3rem;
-            }
-            .pje-who-title {
-                font-size: clamp(2.4rem, 4.8vw, 3.85rem);
-                font-weight: 700;
-                letter-spacing: -0.04em;
-                line-height: 1;
-                color: #0F172A;
-                margin: 0;
-                -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 45%, rgba(0, 0, 0, 0.65) 100%);
-                mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 45%, rgba(0, 0, 0, 0.65) 100%);
-            }
-            .pje-who-intro {
-                font-size: 0.96rem;
-                line-height: 1.7;
-                color: #475569;
-                margin: 0;
-                max-width: 520px;
-            }
-            .pje-who-intro strong {
-                color: #0F172A;
-                font-weight: 700;
-            }
-            .pje-who-grid {
-                position: relative;
-                min-height: 460px;
-                display: grid;
-                grid-template-columns: 380px 1fr;
-                grid-template-rows: auto auto;
-                gap: 1.35rem 2.5rem;
-                align-items: start;
-            }
-            .pje-who-card {
-                position: relative;
-                background: #FFFFFF;
-                border: 1px solid #E2E8F0;
-                border-radius: 16px;
-                padding: 1.85rem 1.75rem;
-                box-shadow: 0 12px 32px rgba(15, 23, 42, 0.05);
-                z-index: 3;
-                transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-            }
-            .pje-who-card::before {
-                content: '';
-                position: absolute;
-                inset: 0;
-                border-radius: 16px;
-                background: radial-gradient(ellipse at 50% 0%, rgba(0, 132, 255, 0.06) 0%, transparent 65%);
-                pointer-events: none;
-            }
-            .pje-who-card:hover {
-                transform: translateY(-4px);
-                border-color: #0084ff;
-                box-shadow: 0 16px 36px rgba(0, 132, 255, 0.1);
-            }
-            .pje-who-arrow {
-                position: absolute;
-                top: 1.25rem;
-                right: 1.25rem;
-                color: #94A3B8;
-            }
-            .pje-who-card-title {
-                font-size: 1rem;
-                font-weight: 700;
-                color: #0F172A;
-                margin: 0 0 0.85rem;
-            }
-            .pje-who-card-text {
-                font-size: 0.875rem;
-                line-height: 1.65;
-                color: #475569;
-                margin: 0;
-            }
-            .pje-who-card-mission {
-                grid-column: 1 / 2;
-                grid-row: 1 / 2;
-            }
-            .pje-who-card-partner {
-                grid-column: 1 / 2;
-                grid-row: 2 / 3;
-                margin: 0;
-                z-index: 4;
-            }
-            .pje-who-visual {
-                grid-column: 2 / 3;
-                grid-row: 1 / 3;
-                position: relative;
-                display: flex;
-                align-items: flex-end;
-                justify-content: center;
-                min-height: 460px;
-            }
-            .pje-who-dots {
-                position: absolute;
-                top: 0;
-                left: 20px;
-                width: 280px;
-                height: 160px;
-                background-image: radial-gradient(#CBD5E1 1.4px, transparent 1.4px);
-                background-size: 12px 12px;
-                z-index: 0;
-                pointer-events: none;
-            }
-            .pje-who-img-frame {
-                position: relative;
-                z-index: 2;
-                width: 118%;
-                max-width: 920px;
-                background: transparent;
-                border: none;
-                box-shadow: none;
-                overflow: visible;
-                margin-right: -3.5rem;
-                margin-bottom: -1.5rem;
-            }
-            .pje-who-img-frame img {
-                width: 100%;
-                height: auto;
-                object-fit: contain;
-                display: block;
-                filter: drop-shadow(0 22px 34px rgba(15, 23, 42, 0.16));
-            }
-            .pje-who-circle {
-                position: absolute;
-                top: -22px;
-                right: 6px;
-                width: 162px;
-                height: 162px;
-                border-radius: 50%;
-                background: linear-gradient(145deg, #0084ff 0%, #005ec4 100%);
-                color: #FFFFFF;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                text-align: center;
-                padding: 1.5rem;
-                box-shadow: 0 18px 42px rgba(0, 132, 255, 0.38);
-                z-index: 4;
-            }
-            .pje-who-circle-num {
-                font-size: 2.35rem;
-                font-weight: 700;
-                line-height: 1;
-                letter-spacing: -0.04em;
-                margin-bottom: 0.45rem;
-            }
-            .pje-who-circle-text {
-                font-size: 0.65rem;
-                line-height: 1.45;
-                color: rgba(255, 255, 255, 0.92);
-                font-weight: 500;
-            }
-            .pje-who-inset {
-                position: absolute;
-                width: 56px;
-                height: 56px;
-                border-radius: 50%;
-                border: 3px solid #FFFFFF;
-                background: #FFFFFF;
-                box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
-                overflow: hidden;
-                z-index: 5;
-            }
-            .pje-who-inset img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                display: block;
-            }
-            .pje-who-inset-tr {
-                top: 14px;
-                right: -18px;
-            }
-            .pje-who-inset-bl {
-                bottom: -10px;
-                left: -14px;
-            }
-
-            @media (max-width: 960px) {
-                .pje-who-top {
-                    grid-template-columns: 1fr;
-                    gap: 1rem;
-                    margin-bottom: 2rem;
+                .bijp-about-left {
+                    position: relative;
+                    padding: 3.5rem 2.75rem 12.5rem;
+                    background:
+                        linear-gradient(135deg, rgba(10, 14, 24, 0.78) 0%, rgba(16, 40, 102, 0.62) 60%, rgba(10, 14, 24, 0.85) 100%),
+                        url('{{ asset('images/layanan-3d-metal.png') }}') center right / cover no-repeat,
+                        #0B1120;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: flex-start;
                 }
-                .pje-who-grid {
-                    grid-template-columns: 1fr;
-                    grid-template-rows: auto;
+                .bijp-about-headline {
+                    font-size: clamp(1.75rem, 3vw, 2.55rem);
+                    font-weight: 500;
+                    line-height: 1.2;
+                    letter-spacing: -0.02em;
+                    color: #FFFFFF;
+                    margin: 0;
+                    max-width: 440px;
+                }
+                .bijp-about-right {
+                    position: relative;
+                    padding: 3.5rem 3rem 12.5rem;
+                    background: linear-gradient(160deg, #1E44A8 0%, #153488 55%, #0C205C 100%);
+                    color: #FFFFFF;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: flex-start;
+                }
+                .bijp-about-intro {
+                    font-size: clamp(1.02rem, 1.35vw, 1.22rem);
+                    font-weight: 400;
+                    line-height: 1.5;
+                    color: #FFFFFF;
+                    margin: 0 0 1.85rem;
+                    max-width: 560px;
+                }
+                .bijp-about-list {
+                    list-style: none;
+                    margin: 0;
+                    padding: 0;
+                    border-top: 1px solid rgba(255, 255, 255, 0.24);
+                    max-width: 560px;
+                }
+                .bijp-about-list li {
+                    display: flex;
+                    align-items: flex-start;
                     gap: 1.15rem;
+                    padding: 0.95rem 0;
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+                    font-size: 0.84rem;
+                    line-height: 1.52;
+                    color: rgba(255, 255, 255, 0.9);
                 }
-                .pje-who-card-mission,
-                .pje-who-card-partner,
-                .pje-who-visual {
-                    grid-column: 1 / -1;
-                    grid-row: auto;
-                    margin: 0;
+                .bijp-about-li-arrow {
+                    color: rgba(191, 219, 254, 0.85);
+                    flex-shrink: 0;
+                    margin-top: 2px;
                 }
-                .pje-who-visual {
-                    min-height: auto;
-                    margin-top: 1.5rem;
-                    justify-content: center;
+                .bijp-about-strip-wrap {
+                    position: absolute;
+                    left: 0;
+                    right: 0;
+                    bottom: 1.65rem;
+                    z-index: 4;
+                    max-width: 1280px;
+                    margin: 0 auto;
+                    padding: 0 1.5rem;
                 }
-                .pje-who-img-frame {
+                .bijp-about-strip {
+                    display: grid;
+                    grid-template-columns: repeat(6, minmax(0, 1fr));
+                    gap: 0.95rem;
+                }
+                .bijp-about-prod-box {
+                    position: relative;
+                    aspect-ratio: 1 / 1;
+                    background: #FFFFFF;
+                    border: 1px solid rgba(255, 255, 255, 0.22);
+                    border-radius: 3px;
+                    overflow: hidden;
+                    display: block;
+                    text-decoration: none;
+                    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+                    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+                }
+                .bijp-about-prod-box:hover {
+                    transform: translateY(-4px);
+                    border-color: #60A5FA;
+                    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5);
+                }
+                .bijp-about-prod-box img {
                     width: 100%;
-                    max-width: 100%;
-                    margin: 0;
+                    height: 100%;
+                    object-fit: cover;
+                    display: block;
+                    transition: transform 0.35s ease;
                 }
-                .pje-who-circle {
-                    width: 165px;
-                    height: 165px;
-                    top: -22px;
-                    right: 10px;
-                    padding: 1rem;
+                .bijp-about-prod-box:hover img {
+                    transform: scale(1.06);
                 }
-                .pje-who-circle-num {
-                    font-size: 2.25rem;
+                .bijp-about-prod-cap {
+                    position: absolute;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    padding: 1.35rem 0.65rem 0.55rem;
+                    background: linear-gradient(to top, rgba(10, 18, 42, 0.9) 0%, rgba(10, 18, 42, 0.45) 60%, transparent 100%);
+                    color: #FFFFFF;
+                    font-size: 0.72rem;
+                    font-weight: 600;
+                    line-height: 1.25;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
                 }
-                .pje-who-circle-text {
-                    font-size: 0.65rem;
+
+                @media (max-width: 1024px) {
+                    .bijp-about-section {
+                        grid-template-columns: 1fr;
+                    }
+                    .bijp-about-left {
+                        padding: 3rem 1.5rem 2.5rem;
+                    }
+                    .bijp-about-right {
+                        padding: 2.5rem 1.5rem 2.5rem;
+                    }
+                    .bijp-about-strip-wrap {
+                        position: static;
+                        padding: 0 1.5rem 2.5rem;
+                        background: #0C205C;
+                    }
+                    .bijp-about-strip {
+                        grid-template-columns: repeat(3, minmax(0, 1fr));
+                    }
                 }
-            }
-        </style>
+                @media (max-width: 640px) {
+                    .bijp-about-left {
+                        padding: 2.5rem 1.25rem 2rem;
+                    }
+                    .bijp-about-right {
+                        padding: 2rem 1.25rem 2rem;
+                    }
+                    .bijp-about-strip-wrap {
+                        padding: 0 1.25rem 2.25rem;
+                    }
+                    .bijp-about-strip {
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
+                        gap: 0.75rem;
+                    }
+                }
+            </style>
+
+            <div class="bijp-about-left" data-aos="fade-right">
+                <h2 class="bijp-about-headline">
+                    About Us —<br>
+                    Manufaktur Logam Presisi<br>
+                    Sejak 2007 di Sidoarjo.
+                </h2>
+            </div>
+
+            <div class="bijp-about-right" data-aos="fade-left">
+                <p class="bijp-about-intro">
+                    Berawal dari UD. Borneo Putra pada 2007 dan resmi menjadi PT Borneo Iban Jaya Perkasa pada 2019 — kami menghadirkan komponen logam presisi dengan komitmen mutu dan harga terbaik.
+                </p>
+
+                <ul class="bijp-about-list">
+                    <li>
+                        <span class="bijp-about-li-arrow" aria-hidden="true">
+                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                        </span>
+                        <span>Produksi komponen kontrak industri (Seal Spacer, Long Screw, Panggangan) sesuai spesifikasi surat kontrak.</span>
+                    </li>
+                    <li>
+                        <span class="bijp-about-li-arrow" aria-hidden="true">
+                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                        </span>
+                        <span>Memenuhi standar legalitas resmi pemerintah (SK Kemenkumham AHU-0045445, NIB 9120206942602, NPWP).</span>
+                    </li>
+                    <li>
+                        <span class="bijp-about-li-arrow" aria-hidden="true">
+                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                        </span>
+                        <span>Melayani pembelian grosir &amp; satuan serta jasa potong, plong, tekuk, dan swaging pipa ke seluruh Indonesia.</span>
+                    </li>
+                </ul>
+            </div>
+
+            @if($aboutProducts->count() > 0)
+                <div class="bijp-about-strip-wrap" data-aos="fade-up">
+                    <div class="bijp-about-strip">
+                        @foreach($aboutProducts as $ap)
+                            <a href="{{ $ap->detail_url }}" class="bijp-about-prod-box" title="{{ $ap->name }}">
+                                <img src="{{ $ap->image_url }}" alt="{{ $ap->alt_text }}" loading="lazy">
+                                <span class="bijp-about-prod-cap">{{ $ap->name }}</span>
+                            </a>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+        </section>
     @endif
 
     {{-- ════ COMPANY HISTORY ════ --}}

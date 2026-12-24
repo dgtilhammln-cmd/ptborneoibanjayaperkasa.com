@@ -131,7 +131,9 @@ class Service extends Model
             }
         }
         if ($this->image) {
-            return asset('storage/' . $this->image);
+            return str_starts_with((string) $this->image, 'http')
+                ? $this->image
+                : asset('storage/' . ltrim((string) $this->image, '/'));
         }
         return asset('images/brand-default.svg');
     }
@@ -143,10 +145,14 @@ class Service extends Model
     public function getOgImageUrlAttribute(): string
     {
         if ($this->og_image) {
-            return asset('storage/' . $this->og_image);
+            return str_starts_with((string) $this->og_image, 'http')
+                ? $this->og_image
+                : asset('storage/' . ltrim((string) $this->og_image, '/'));
         }
         if ($this->image) {
-            return asset('storage/' . $this->image);
+            return str_starts_with((string) $this->image, 'http')
+                ? $this->image
+                : asset('storage/' . ltrim((string) $this->image, '/'));
         }
         return $this->image_url;
     }
@@ -154,11 +160,15 @@ class Service extends Model
     {
         $urls = [];
         if ($this->image) {
-            $urls[] = asset('storage/' . $this->image);
+            $urls[] = str_starts_with((string) $this->image, 'http')
+                ? $this->image
+                : asset('storage/' . ltrim((string) $this->image, '/'));
         }
         if (is_array($this->gallery)) {
             foreach ($this->gallery as $img) {
-                $url = asset('storage/' . $img);
+                $url = str_starts_with((string) $img, 'http')
+                    ? $img
+                    : asset('storage/' . ltrim((string) $img, '/'));
                 if (!in_array($url, $urls, true)) {
                     $urls[] = $url;
                 }
