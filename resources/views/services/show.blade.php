@@ -1108,23 +1108,7 @@
                 </div>
 
                 <div class="sh-tab-panel" id="sh-panel-faq" role="tabpanel" aria-labelledby="sh-tab-faq">
-                    <h2 class="sh-panel-h2">Pertanyaan Umum (FAQ)</h2>
-                    <div class="sh-faq-list">
-                        @foreach($faqs as $f)
-                            <details class="sh-faq-item">
-                                <summary class="sh-faq-q">
-                                    <span>{{ $f['q'] ?? ($f['question'] ?? '') }}</span>
-                                    <span class="sh-faq-chevron" aria-hidden="true">
-                                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"
-                                            viewBox="0 0 24 24">
-                                            <polyline points="6 9 12 15 18 9" />
-                                        </svg>
-                                    </span>
-                                </summary>
-                                <div class="sh-faq-a">{{ $f['a'] ?? ($f['answer'] ?? '') }}</div>
-                            </details>
-                        @endforeach
-                    </div>
+                    @include('components.faq-section', ['faqs' => $faqs, 'embedded' => true])
                 </div>
             </div>
 

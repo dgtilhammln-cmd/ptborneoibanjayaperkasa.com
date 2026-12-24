@@ -999,30 +999,7 @@
 
             {{-- FAQ --}}
             @if($article->faqs && count($article->faqs) > 0)
-                <section class="ars-faq" aria-labelledby="ars-faq-heading" data-aos="fade-up">
-                    <h2 id="ars-faq-heading" class="ars-faq-heading">
-                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" style="color:var(--ars-blue);">
-                            <circle cx="12" cy="12" r="10"/>
-                            <path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01"/>
-                        </svg>
-                        Pertanyaan Umum (FAQ)
-                    </h2>
-                    <div class="ars-faq-list">
-                        @foreach($article->faqs as $faq)
-                            @if(!empty($faq['q']))
-                                <details class="ars-faq-item">
-                                    <summary>
-                                        <span>{{ $faq['q'] }}</span>
-                                        <svg class="ars-faq-chevron" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                                            <polyline points="6 9 12 15 18 9"/>
-                                        </svg>
-                                    </summary>
-                                    <div class="ars-faq-answer">{{ $faq['a'] ?? '' }}</div>
-                                </details>
-                            @endif
-                        @endforeach
-                    </div>
-                </section>
+                @include('components.faq-section', ['faqs' => $article->faqs, 'embedded' => true])
             @endif
 
             {{-- Tags --}}

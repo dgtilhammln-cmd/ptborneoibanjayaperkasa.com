@@ -571,29 +571,7 @@
 
             {{-- FAQ --}}
             @if(!empty($faq) && count($faq))
-                <section class="ct-faq-section" aria-labelledby="ct-faq-title" data-aos="fade-up">
-                    <div class="ct-faq-header">
-                        <span class="ct-pill">
-                            <span class="ct-pill-dot"></span>
-                            FAQ
-                        </span>
-                        <h2 id="ct-faq-title" class="ct-faq-title">Pertanyaan yang Sering Ditanya</h2>
-                    </div>
-
-                    <div class="ct-faq-list">
-                        @foreach($faq as $f)
-                            <details class="ct-faq-item">
-                                <summary>
-                                    <span>{{ $f['q'] }}</span>
-                                    <svg class="ct-faq-chevron" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                                        <polyline points="6 9 12 15 18 9" />
-                                    </svg>
-                                </summary>
-                                <div class="ct-faq-answer">{!! nl2br(strip_tags($f['a'], '<a><strong><em><br>')) !!}</div>
-                            </details>
-                        @endforeach
-                    </div>
-                </section>
+                @include('components.faq-section', ['faqs' => $faq, 'embedded' => true])
             @endif
 
         </div>
