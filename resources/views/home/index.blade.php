@@ -574,8 +574,8 @@
             }
 
             /* ═══════════════════════════════════════
-                           MOBILE HERO - Full Bleed Image Layout
-                           ═══════════════════════════════════════ */
+                                   MOBILE HERO - Full Bleed Image Layout
+                                   ═══════════════════════════════════════ */
             @media (max-width: 768px) {
 
                 /* Section becomes the banner - full-height, image as background */
@@ -2167,9 +2167,9 @@
             <div class="bijp-about-left" data-aos="fade-right">
                 <div class="bijp-about-left-inner">
                     <h2 class="bijp-about-headline">
-                        About Us -<br>
-                        Manufaktur Logam Presisi<br>
-                        Sejak 2007 di Sidoarjo.
+                        Profile<br>
+                        PT Borneo iban<br>
+                        Jaya Perkasa.
                     </h2>
                 </div>
             </div>
@@ -3074,8 +3074,8 @@
         }
 
         /* ══════════════════════════════════════════════════
-                       STYLE 2: LANDSCAPE POLYGON CARD (SESUAI GAMBAR)
-                       ══════════════════════════════════════════════════ */
+                           STYLE 2: LANDSCAPE POLYGON CARD (SESUAI GAMBAR)
+                           ══════════════════════════════════════════════════ */
         .cv-catalog-grid.is-style2 {
             display: grid;
             grid-template-columns: repeat({{ $cols }}, minmax(0, 1fr));
@@ -4854,7 +4854,8 @@
                                     </span>
                                     <h3 class="pje-art-title">{{ $article->title }}</h3>
                                     <p class="pje-art-desc">
-                                        {{ Str::words(strip_tags($article->excerpt ?? $article->content), 16, '...') }}</p>
+                                        {{ Str::words(strip_tags($article->excerpt ?? $article->content), 16, '...') }}
+                                    </p>
                                 </div>
 
                                 <div>
