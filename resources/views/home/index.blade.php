@@ -4224,6 +4224,746 @@
         }
     </style>
 
+    {{-- ════ TESTIMONIALS (BELOW COVERAGE AREA) ════ --}}
+    @include('components.testimonials')
+
+    {{-- ════ PREMIUM CTA & ARTICLES CSS ════ --}}
+    <style>
+        /* ── CTA PREMIUM (Dark Theme) ────────────────────────── */
+        .cv-cta-premium {
+            background: #0F172A;
+            position: relative;
+            overflow: hidden;
+            padding: 4rem 0 8rem 0;
+            color: #ffffff;
+        }
+
+        .cv-cta-bg-glow {
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(15, 23, 42, 0.08) 0%, transparent 60%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .cv-cta-inner-v2 {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 0 1.5rem;
+        }
+
+        .cv-cta-title-v2 {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 500;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            color: #ffffff !important;
+        }
+
+        .cv-cta-desc-v2 {
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+            margin-bottom: 3rem;
+        }
+
+        .cv-cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .cv-cta-btn-primary {
+            background: var(--brand);
+            color: #ffffff;
+            padding: 1.125rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.3s;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
+            text-decoration: none !important;
+        }
+
+        .cv-cta-btn-primary:hover {
+            background: #1E293B;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(15, 23, 42, 0.3);
+        }
+
+        .cv-cta-btn-outline {
+            background: transparent;
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 1.125rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.3s;
+            text-decoration: none !important;
+        }
+
+        .cv-cta-btn-outline:hover {
+            border-color: #ffffff;
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-3px);
+        }
+
+        .cv-cta-info {
+            margin-top: 4rem;
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 3rem;
+        }
+
+        .cv-cta-info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.875rem;
+        }
+
+        .cv-cta-info-icon {
+            color: var(--brand);
+        }
+
+        /* ── ARTIKEL PREMIUM ────────────────────── */
+        .cv-articles-premium {
+            background: #ffffff;
+            padding: 6rem 0;
+        }
+
+        .cv-articles-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .cv-articles-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-bottom: 3.5rem;
+            flex-wrap: wrap;
+        }
+
+        .cv-articles-grid-v2 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .cv-article-card-v2 {
+            background: #ffffff;
+            border: 1.5px solid #E2E8F0;
+            border-radius: 0 !important;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            text-decoration: none !important;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        .cv-article-card-v2 * {
+            text-decoration: none !important;
+        }
+
+        .cv-article-card-v2:hover {
+            border-color: #0084ff !important;
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(0, 132, 255, 0.15);
+        }
+
+        .cv-article-img-wrap {
+            width: 100%;
+            aspect-ratio: 16/10;
+            overflow: hidden;
+            position: relative;
+            border-bottom: 1.5px solid #E2E8F0;
+        }
+
+        .cv-article-img-v2 {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .cv-article-card-v2:hover .cv-article-img-v2 {
+            transform: scale(1.08);
+        }
+
+        .cv-article-cat-badge {
+            position: absolute;
+            top: 1.25rem;
+            left: 1.25rem;
+            background: #0F172A;
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 0 !important;
+            border-left: 3px solid #0084ff;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .cv-article-content-v2 {
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .cv-article-title-v2 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #0F172A !important;
+            line-height: 1.4;
+            margin-bottom: 0.75rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .cv-article-excerpt-v2 {
+            font-size: 0.9375rem;
+            color: #64748B !important;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex-grow: 1;
+        }
+
+        .cv-article-meta-v2 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #E2E8F0;
+            padding-top: 1.25rem;
+            font-size: 0.8125rem;
+            font-weight: 600;
+        }
+
+        .cv-article-date-v2 {
+            color: #94A3B8;
+        }
+
+        .cv-article-read-v2 {
+            color: #0084ff;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.04em;
+            padding: 0;
+            border: none;
+            background: transparent;
+            transition: color 0.2s ease;
+        }
+
+        .cv-article-read-v2 svg {
+            transition: transform 0.25s ease;
+        }
+
+        .cv-article-card-v2:hover .cv-article-read-v2 {
+            color: #0084ff;
+        }
+
+        .cv-article-card-v2:hover .cv-article-read-v2 svg {
+            transform: translateX(4px);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .cv-articles-grid-v2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .cv-cta-premium,
+            .cv-articles-premium {
+                padding: 4rem 0;
+            }
+
+            .cv-cta-info {
+                gap: 1.5rem;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cv-articles-grid-v2 {
+                grid-template-columns: none !important;
+                grid-auto-flow: column;
+                grid-auto-columns: 78vw;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                padding-bottom: 1.5rem;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                gap: 1rem;
+            }
+
+            .cv-articles-grid-v2::-webkit-scrollbar {
+                display: none;
+            }
+
+            .cv-articles-grid-v2>* {
+                scroll-snap-align: start;
+            }
+        }
+    </style>
+
+    {{-- ════ ARTICLES (100% IDENTICAL STYLE TO PRODUK SECTION) ════ --}}
+    @if($articles->count())
+        <section class="pje-art-section" id="artikel">
+            <style>
+                .pje-art-section {
+                    background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%) !important;
+                    padding: 5rem 0 4.5rem;
+                    position: relative;
+                    overflow: hidden;
+                    border-top: 1px solid #E2E8F0;
+                    font-family: 'Montserrat', sans-serif;
+                }
+
+                .pje-art-split {
+                    max-width: 1360px;
+                    margin: 0 auto;
+                    padding: 0 0 0 1.5rem;
+                    display: grid;
+                    grid-template-columns: 390px minmax(0, 1fr);
+                    gap: 2.25rem;
+                    align-items: center;
+                }
+
+                .pje-art-left {
+                    position: relative;
+                    display: flex;
+                    align-items: center;
+                    justify-content: flex-start;
+                }
+
+                .pje-art-left-copy {
+                    position: relative;
+                    z-index: 2;
+                    text-align: left;
+                    padding: 0.5rem 1rem 0.5rem 0;
+                    max-width: 380px;
+                }
+
+                .pje-art-headline {
+                    font-size: clamp(1.65rem, 3.1vw, 2.45rem);
+                    font-weight: 400;
+                    letter-spacing: -0.02em;
+                    line-height: 1.22;
+                    margin: 0 0 0.85rem;
+                    color: #0F172A !important;
+                }
+
+                .pje-art-subdesc {
+                    font-size: 0.85rem;
+                    line-height: 1.65;
+                    color: #475569;
+                    margin: 0;
+                }
+
+                .pje-art-right {
+                    min-width: 0;
+                    display: flex;
+                    flex-direction: column;
+                }
+
+                .pje-art-top-bar {
+                    display: flex;
+                    justify-content: flex-end;
+                    padding-right: 2rem;
+                    margin-bottom: 1rem;
+                }
+
+                .pje-art-all-link {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.45rem;
+                    font-size: 0.85rem;
+                    font-weight: 600;
+                    color: #0084ff;
+                    text-decoration: none;
+                    transition: opacity 0.2s ease, transform 0.2s ease;
+                }
+
+                .pje-art-all-link:hover {
+                    opacity: 0.85;
+                    transform: translateX(3px);
+                    color: #0084ff;
+                }
+
+                .pje-art-track {
+                    display: flex;
+                    gap: 1.25rem;
+                    overflow-x: auto;
+                    scroll-snap-type: x mandatory;
+                    scroll-behavior: smooth;
+                    -webkit-overflow-scrolling: touch;
+                    scrollbar-width: none;
+                    padding: 0.25rem 2rem 1.25rem 0.25rem;
+                }
+
+                .pje-art-track::-webkit-scrollbar {
+                    display: none;
+                }
+
+                .pje-art-card {
+                    flex: 0 0 285px;
+                    min-width: 285px;
+                    min-height: 370px;
+                    scroll-snap-align: start;
+                    position: relative;
+                    background: linear-gradient(175deg, #FFFFFF 0%, #F8FAFC 58%, #EFF6FF 100%);
+                    border: 1px solid #CBD5E1;
+                    border-radius: 3px;
+                    padding: 1.25rem 1.25rem 1.3rem;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: space-between;
+                    text-decoration: none !important;
+                    overflow: hidden;
+                    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
+                    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+                }
+
+                .pje-art-card:hover {
+                    transform: translateY(-4px);
+                    border-color: #2563EB;
+                    box-shadow: 0 18px 38px rgba(37, 99, 235, 0.14);
+                }
+
+                .pje-art-card-top {
+                    position: relative;
+                    z-index: 3;
+                }
+
+                .pje-art-card-arrow {
+                    position: absolute;
+                    top: 0;
+                    right: 0;
+                    width: 24px;
+                    height: 24px;
+                    border-radius: 50%;
+                    background: rgba(37, 99, 235, 0.12);
+                    color: #2563EB;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+                }
+
+                .pje-art-card:hover .pje-art-card-arrow {
+                    background: #2563EB;
+                    color: #FFFFFF;
+                    transform: translate(1px, -1px);
+                }
+
+                .pje-art-title {
+                    font-size: 0.96rem;
+                    font-weight: 500;
+                    color: #0F172A;
+                    line-height: 1.38;
+                    margin: 0 2rem 0.55rem 0;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 2;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden;
+                }
+
+                .pje-art-desc {
+                    font-size: 0.78rem;
+                    line-height: 1.55;
+                    color: #475569;
+                    margin: 0;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 3;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden;
+                }
+
+                .pje-art-visual {
+                    position: relative;
+                    width: 100%;
+                    aspect-ratio: 16 / 10;
+                    margin-top: 1rem;
+                    border-radius: 3px;
+                    border: 1px solid #E2E8F0;
+                    overflow: hidden;
+                    background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: #2563EB;
+                }
+
+                .pje-art-visual img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    display: block;
+                    transition: transform 0.35s ease;
+                }
+
+                .pje-art-card:hover .pje-art-visual img {
+                    transform: scale(1.04);
+                }
+
+                .pje-art-meta {
+                    margin-top: 0.75rem;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 0.5rem;
+                    font-size: 0.72rem;
+                    font-weight: 600;
+                    color: #64748B;
+                }
+
+                .pje-art-progress-wrap {
+                    margin-right: 2rem;
+                    height: 2px;
+                    background: #E2E8F0;
+                    margin-top: 0.5rem;
+                    position: relative;
+                    overflow: hidden;
+                    border-radius: 99px;
+                }
+
+                .pje-art-progress-bar {
+                    width: 28%;
+                    height: 100%;
+                    background: #0084ff;
+                    border-radius: 99px;
+                    transform: translateX(0%);
+                    transition: transform 0.15s ease-out;
+                }
+
+                @media (max-width: 1024px) {
+                    .pje-art-split {
+                        grid-template-columns: 1fr;
+                        padding: 0 1.25rem;
+                        gap: 1.75rem;
+                    }
+
+                    .pje-art-left {
+                        justify-content: flex-start;
+                    }
+
+                    .pje-art-top-bar {
+                        padding-right: 0;
+                    }
+
+                    .pje-art-track {
+                        padding-right: 0.25rem;
+                    }
+
+                    .pje-art-progress-wrap {
+                        margin-right: 0;
+                    }
+                }
+
+                @media (max-width: 640px) {
+                    .pje-art-section {
+                        padding: 3.5rem 0 3.25rem;
+                    }
+
+                    .pje-art-left-copy {
+                        padding: 0;
+                    }
+
+                    .pje-art-headline {
+                        font-size: 1.55rem;
+                    }
+
+                    .pje-art-card {
+                        flex: 0 0 78vw;
+                        min-width: 78vw;
+                        min-height: 340px;
+                    }
+                }
+            </style>
+
+            <div class="pje-art-split">
+                {{-- Left Column --}}
+                <div class="pje-art-left" data-aos="fade-right">
+                    <div class="pje-art-left-copy">
+                        <h2 class="pje-art-headline">
+                            Artikel &amp; Insight
+                        </h2>
+                        <p class="pje-art-subdesc">
+                            Wawasan seputar fabrikasi logam, standar pemilihan komponen industri, perawatan perkakas, dan solusi
+                            produksi custom untuk bisnis Anda.
+                        </p>
+                    </div>
+                </div>
+
+                {{-- Right Column --}}
+                <div class="pje-art-right" data-aos="fade-left">
+                    <div class="pje-art-top-bar">
+                        <a href="{{ route('articles') }}" class="pje-art-all-link">
+                            Semua Artikel
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"
+                                viewBox="0 0 24 24">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+
+                    <div class="pje-art-track" id="pjeArtTrack">
+                        @foreach($articles as $article)
+                            <a href="{{ route('articles.show', $article->slug) }}" class="pje-art-card">
+                                <div class="pje-art-card-top">
+                                    <span class="pje-art-card-arrow" aria-hidden="true">
+                                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                                            viewBox="0 0 24 24">
+                                            <path d="M7 17L17 7M17 7H7M17 7V17" />
+                                        </svg>
+                                    </span>
+                                    <h3 class="pje-art-title">{{ $article->title }}</h3>
+                                    <p class="pje-art-desc">
+                                        {{ Str::words(strip_tags($article->excerpt ?? $article->content), 16, '...') }}</p>
+                                </div>
+
+                                <div>
+                                    <div class="pje-art-visual">
+                                        @if($article->image)
+                                            <img src="{{ asset('storage/' . $article->image) }}" alt="{{ $article->alt_text }}"
+                                                width="400" height="225" loading="lazy">
+                                        @else
+                                            <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6"
+                                                viewBox="0 0 24 24">
+                                                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+                                                <polyline points="14 2 14 8 20 8" />
+                                                <line x1="16" y1="13" x2="8" y2="13" />
+                                                <line x1="16" y1="17" x2="8" y2="17" />
+                                            </svg>
+                                        @endif
+                                    </div>
+                                    <div class="pje-art-meta">
+                                        <span>{{ $article->formatted_date }}</span>
+                                        <span>{{ $article->read_time }} min baca</span>
+                                    </div>
+                                </div>
+                            </a>
+                        @endforeach
+                    </div>
+
+                    <div class="pje-art-progress-wrap" aria-hidden="true">
+                        <div class="pje-art-progress-bar" id="pjeArtProgress"></div>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                (function () {
+                    var track = document.getElementById('pjeArtTrack');
+                    var bar = document.getElementById('pjeArtProgress');
+                    if (!track || !bar) return;
+                    function updateArtProgress() {
+                        var wrap = bar.parentElement;
+                        var maxScroll = track.scrollWidth - track.clientWidth;
+                        if (maxScroll <= 2) {
+                            if (wrap) wrap.style.display = 'none';
+                            return;
+                        }
+                        if (wrap) wrap.style.display = '';
+                        var ratio = Math.min(1, Math.max(0, track.scrollLeft / maxScroll));
+                        bar.style.width = '28%';
+                        bar.style.transform = 'translateX(' + (ratio * 257) + '%)';
+                    }
+                    track.addEventListener('scroll', updateArtProgress, { passive: true });
+                    window.addEventListener('resize', updateArtProgress);
+                    window.addEventListener('load', updateArtProgress);
+                    updateArtProgress();
+                })();
+            </script>
+        </section>
+    @endif
+
+    {{-- ═════════════════════════════════════════════════════════════════════════════
+    AEO (ANSWER ENGINE OPTIMIZATION) & FAQ SECTION - PT. MSE
+    ═════════════════════════════════════════════════════════════════════════════ --}}
+    @php
+        $faqRaw = \App\Models\Setting::get('seo_faq_json');
+        $homeFaqs = [];
+        if (!empty($faqRaw)) {
+            $homeFaqs = is_string($faqRaw) ? json_decode($faqRaw, true) : $faqRaw;
+        }
+        if (!is_array($homeFaqs) || count($homeFaqs) === 0) {
+            $homeFaqs = [
+                [
+                    'question' => 'Produk apa saja yang diproduksi dan dijual oleh PT Borneo Iban Jaya Perkasa?',
+                    'answer' => 'Kami memproduksi dan menjual komponen kontrak industri (Seal Spacer, Long Screw, Panggangan), komponen otomotif & motor (Pangkon Plat Nomor Mobil, Pedal Rem Belakang, Footstep Penumpang, Kunci Busi 2-Tak Honda), perkakas & alat tajam (Parang, Kapak, Tojok/Tombak, Lot Tukang Bandul), part pagar/pintu besi, engsel bubut as, klem gala, bracket TV & AC, serta part sound system (Grill Speaker, Terminal Salon).',
+                    'show' => '1'
+                ],
+                [
+                    'question' => 'Apakah PT Borneo Iban Jaya Perkasa menerima pesanan produk custom dan kontrak industri?',
+                    'answer' => 'Ya. Dalam bidang kontraktor industri, kami memproduksi barang sesuai spesifikasi pada surat kontrak. Kami juga menerima berbagai pesanan produk custom sesuai syarat dan ketentuan dengan komitmen harga terbaik dan mutu terjaga.',
+                    'show' => '1'
+                ],
+                [
+                    'question' => 'Jasa fabrikasi dan pemrosesan logam apa saja yang tersedia?',
+                    'answer' => 'Kami menyediakan layanan jasa fabrikasi dan pemrosesan logam terpadu meliputi jasa potong, jasa plong, jasa tekuk, serta jasa swaging / tiruskan pipa.',
+                    'show' => '1'
+                ],
+                [
+                    'question' => 'Apakah PT Borneo Iban Jaya Perkasa memiliki legalitas perusahaan yang resmi?',
+                    'answer' => 'Ya, kami berbadan hukum resmi dengan Akta Pendirian Notaris Ida Arwike Frans, SH., KN. No. 03 (09 September 2019), SK Kemenkumham AHU-0045445.AH.01.01 Tahun 2019, NPWP 92.781.045.7-643.000, dan NIB 9120206942602.',
+                    'show' => '1'
+                ],
+                [
+                    'question' => 'Di mana lokasi kantor dan workshop PT Borneo Iban Jaya Perkasa?',
+                    'answer' => 'Kami berlokasi di Jim Ngingas Selatan RT 2 RW 1 Nomor 29, Waru, Sidoarjo, Jawa Timur, dan siap melayani kemitraan bisnis serta pengiriman ke berbagai wilayah di Indonesia.',
+                    'show' => '1'
+                ],
+                [
+                    'question' => 'Bagaimana cara konsultasi atau meminta penawaran harga?',
+                    'answer' => 'Silakan hubungi tim kami melalui telepon (031) 8559-7449, WhatsApp 0812-5989-6884, email pt.borneoibanjayaperkasa@gmail.com, atau kunjungi <a href="/contact" style="color:#0084ff;font-weight:700;text-decoration:underline;">Halaman Kontak</a> kami.',
+                    'show' => '1'
+                ]
+            ];
+        }
+    @endphp
+
+    {{-- ═════════════════════════════════════════════════════════════════════ --}}
+    {{-- SECTION: FAQ (LIGHT OVERLAPPING CARD GRID MATCHING SEGMENT STYLE) --}}
+    {{-- ═════════════════════════════════════════════════════════════════════ --}}
+    @include('components.faq-section', ['faqs' => $homeFaqs])
+
     {{-- ════ COVERAGE (LIGHT ELEGANT STYLE MATCHING FAQ) ════ --}}
     @php
         $foundingYear = \App\Models\Setting::get('founding_year') ?? '2007';
@@ -4990,746 +5730,6 @@
             })();
         </script>
     @endif
-
-    {{-- ════ TESTIMONIALS (BELOW COVERAGE AREA) ════ --}}
-    @include('components.testimonials')
-
-    {{-- ════ PREMIUM CTA & ARTICLES CSS ════ --}}
-    <style>
-        /* ── CTA PREMIUM (Dark Theme) ────────────────────────── */
-        .cv-cta-premium {
-            background: #0F172A;
-            position: relative;
-            overflow: hidden;
-            padding: 4rem 0 8rem 0;
-            color: #ffffff;
-        }
-
-        .cv-cta-bg-glow {
-            position: absolute;
-            width: 800px;
-            height: 800px;
-            background: radial-gradient(circle, rgba(15, 23, 42, 0.08) 0%, transparent 60%);
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            pointer-events: none;
-        }
-
-        .cv-cta-inner-v2 {
-            position: relative;
-            z-index: 2;
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: center;
-            padding: 0 1.5rem;
-        }
-
-        .cv-cta-title-v2 {
-            font-size: clamp(2rem, 4vw, 3.5rem);
-            font-weight: 500;
-            letter-spacing: -0.03em;
-            line-height: 1.15;
-            margin-bottom: 1.5rem;
-            color: #ffffff !important;
-        }
-
-        .cv-cta-desc-v2 {
-            font-size: 1.125rem;
-            color: rgba(255, 255, 255, 0.7);
-            line-height: 1.6;
-            margin-bottom: 3rem;
-        }
-
-        .cv-cta-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .cv-cta-btn-primary {
-            background: var(--brand);
-            color: #ffffff;
-            padding: 1.125rem 2.5rem;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 1rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.75rem;
-            transition: all 0.3s;
-            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
-            text-decoration: none !important;
-        }
-
-        .cv-cta-btn-primary:hover {
-            background: #1E293B;
-            transform: translateY(-3px);
-            box-shadow: 0 15px 30px rgba(15, 23, 42, 0.3);
-        }
-
-        .cv-cta-btn-outline {
-            background: transparent;
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            padding: 1.125rem 2.5rem;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 1rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.75rem;
-            transition: all 0.3s;
-            text-decoration: none !important;
-        }
-
-        .cv-cta-btn-outline:hover {
-            border-color: #ffffff;
-            background: rgba(255, 255, 255, 0.05);
-            transform: translateY(-3px);
-        }
-
-        .cv-cta-info {
-            margin-top: 4rem;
-            display: flex;
-            justify-content: center;
-            gap: 3rem;
-            flex-wrap: wrap;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            padding-top: 3rem;
-        }
-
-        .cv-cta-info-item {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 0.875rem;
-        }
-
-        .cv-cta-info-icon {
-            color: var(--brand);
-        }
-
-        /* ── ARTIKEL PREMIUM ────────────────────── */
-        .cv-articles-premium {
-            background: #ffffff;
-            padding: 6rem 0;
-        }
-
-        .cv-articles-inner {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 1.5rem;
-        }
-
-        .cv-articles-header {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 2rem;
-            margin-bottom: 3.5rem;
-            flex-wrap: wrap;
-        }
-
-        .cv-articles-grid-v2 {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-        }
-
-        .cv-article-card-v2 {
-            background: #ffffff;
-            border: 1.5px solid #E2E8F0;
-            border-radius: 0 !important;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-            text-decoration: none !important;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
-        }
-
-        .cv-article-card-v2 * {
-            text-decoration: none !important;
-        }
-
-        .cv-article-card-v2:hover {
-            border-color: #0084ff !important;
-            transform: translateY(-6px);
-            box-shadow: 0 12px 24px rgba(0, 132, 255, 0.15);
-        }
-
-        .cv-article-img-wrap {
-            width: 100%;
-            aspect-ratio: 16/10;
-            overflow: hidden;
-            position: relative;
-            border-bottom: 1.5px solid #E2E8F0;
-        }
-
-        .cv-article-img-v2 {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .cv-article-card-v2:hover .cv-article-img-v2 {
-            transform: scale(1.08);
-        }
-
-        .cv-article-cat-badge {
-            position: absolute;
-            top: 1.25rem;
-            left: 1.25rem;
-            background: #0F172A;
-            color: #fff;
-            font-size: 0.7rem;
-            font-weight: 800;
-            padding: 4px 10px;
-            border-radius: 0 !important;
-            border-left: 3px solid #0084ff;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-        }
-
-        .cv-article-content-v2 {
-            padding: 1.75rem;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
-
-        .cv-article-title-v2 {
-            font-size: 1.25rem;
-            font-weight: 800;
-            color: #0F172A !important;
-            line-height: 1.4;
-            margin-bottom: 0.75rem;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .cv-article-excerpt-v2 {
-            font-size: 0.9375rem;
-            color: #64748B !important;
-            line-height: 1.6;
-            margin-bottom: 1.5rem;
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            flex-grow: 1;
-        }
-
-        .cv-article-meta-v2 {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-top: 1px solid #E2E8F0;
-            padding-top: 1.25rem;
-            font-size: 0.8125rem;
-            font-weight: 600;
-        }
-
-        .cv-article-date-v2 {
-            color: #94A3B8;
-        }
-
-        .cv-article-read-v2 {
-            color: #0084ff;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            font-size: 0.8rem;
-            letter-spacing: 0.04em;
-            padding: 0;
-            border: none;
-            background: transparent;
-            transition: color 0.2s ease;
-        }
-
-        .cv-article-read-v2 svg {
-            transition: transform 0.25s ease;
-        }
-
-        .cv-article-card-v2:hover .cv-article-read-v2 {
-            color: #0084ff;
-        }
-
-        .cv-article-card-v2:hover .cv-article-read-v2 svg {
-            transform: translateX(4px);
-        }
-
-        /* Responsive */
-        @media (max-width: 1024px) {
-            .cv-articles-grid-v2 {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 768px) {
-
-            .cv-cta-premium,
-            .cv-articles-premium {
-                padding: 4rem 0;
-            }
-
-            .cv-cta-info {
-                gap: 1.5rem;
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .cv-articles-grid-v2 {
-                grid-template-columns: none !important;
-                grid-auto-flow: column;
-                grid-auto-columns: 78vw;
-                overflow-x: auto;
-                scroll-snap-type: x mandatory;
-                padding-bottom: 1.5rem;
-                -webkit-overflow-scrolling: touch;
-                scrollbar-width: none;
-                gap: 1rem;
-            }
-
-            .cv-articles-grid-v2::-webkit-scrollbar {
-                display: none;
-            }
-
-            .cv-articles-grid-v2>* {
-                scroll-snap-align: start;
-            }
-        }
-    </style>
-
-    {{-- ════ ARTICLES (100% IDENTICAL STYLE TO PRODUK SECTION) ════ --}}
-    @if($articles->count())
-        <section class="pje-art-section" id="artikel">
-            <style>
-                .pje-art-section {
-                    background: linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%) !important;
-                    padding: 5rem 0 4.5rem;
-                    position: relative;
-                    overflow: hidden;
-                    border-top: 1px solid #E2E8F0;
-                    font-family: 'Montserrat', sans-serif;
-                }
-
-                .pje-art-split {
-                    max-width: 1360px;
-                    margin: 0 auto;
-                    padding: 0 0 0 1.5rem;
-                    display: grid;
-                    grid-template-columns: 390px minmax(0, 1fr);
-                    gap: 2.25rem;
-                    align-items: center;
-                }
-
-                .pje-art-left {
-                    position: relative;
-                    display: flex;
-                    align-items: center;
-                    justify-content: flex-start;
-                }
-
-                .pje-art-left-copy {
-                    position: relative;
-                    z-index: 2;
-                    text-align: left;
-                    padding: 0.5rem 1rem 0.5rem 0;
-                    max-width: 380px;
-                }
-
-                .pje-art-headline {
-                    font-size: clamp(1.65rem, 3.1vw, 2.45rem);
-                    font-weight: 400;
-                    letter-spacing: -0.02em;
-                    line-height: 1.22;
-                    margin: 0 0 0.85rem;
-                    color: #0F172A !important;
-                }
-
-                .pje-art-subdesc {
-                    font-size: 0.85rem;
-                    line-height: 1.65;
-                    color: #475569;
-                    margin: 0;
-                }
-
-                .pje-art-right {
-                    min-width: 0;
-                    display: flex;
-                    flex-direction: column;
-                }
-
-                .pje-art-top-bar {
-                    display: flex;
-                    justify-content: flex-end;
-                    padding-right: 2rem;
-                    margin-bottom: 1rem;
-                }
-
-                .pje-art-all-link {
-                    display: inline-flex;
-                    align-items: center;
-                    gap: 0.45rem;
-                    font-size: 0.85rem;
-                    font-weight: 600;
-                    color: #0084ff;
-                    text-decoration: none;
-                    transition: opacity 0.2s ease, transform 0.2s ease;
-                }
-
-                .pje-art-all-link:hover {
-                    opacity: 0.85;
-                    transform: translateX(3px);
-                    color: #0084ff;
-                }
-
-                .pje-art-track {
-                    display: flex;
-                    gap: 1.25rem;
-                    overflow-x: auto;
-                    scroll-snap-type: x mandatory;
-                    scroll-behavior: smooth;
-                    -webkit-overflow-scrolling: touch;
-                    scrollbar-width: none;
-                    padding: 0.25rem 2rem 1.25rem 0.25rem;
-                }
-
-                .pje-art-track::-webkit-scrollbar {
-                    display: none;
-                }
-
-                .pje-art-card {
-                    flex: 0 0 285px;
-                    min-width: 285px;
-                    min-height: 370px;
-                    scroll-snap-align: start;
-                    position: relative;
-                    background: linear-gradient(175deg, #FFFFFF 0%, #F8FAFC 58%, #EFF6FF 100%);
-                    border: 1px solid #CBD5E1;
-                    border-radius: 3px;
-                    padding: 1.25rem 1.25rem 1.3rem;
-                    display: flex;
-                    flex-direction: column;
-                    justify-content: space-between;
-                    text-decoration: none !important;
-                    overflow: hidden;
-                    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.05);
-                    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-                }
-
-                .pje-art-card:hover {
-                    transform: translateY(-4px);
-                    border-color: #2563EB;
-                    box-shadow: 0 18px 38px rgba(37, 99, 235, 0.14);
-                }
-
-                .pje-art-card-top {
-                    position: relative;
-                    z-index: 3;
-                }
-
-                .pje-art-card-arrow {
-                    position: absolute;
-                    top: 0;
-                    right: 0;
-                    width: 24px;
-                    height: 24px;
-                    border-radius: 50%;
-                    background: rgba(37, 99, 235, 0.12);
-                    color: #2563EB;
-                    display: inline-flex;
-                    align-items: center;
-                    justify-content: center;
-                    transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
-                }
-
-                .pje-art-card:hover .pje-art-card-arrow {
-                    background: #2563EB;
-                    color: #FFFFFF;
-                    transform: translate(1px, -1px);
-                }
-
-                .pje-art-title {
-                    font-size: 0.96rem;
-                    font-weight: 500;
-                    color: #0F172A;
-                    line-height: 1.38;
-                    margin: 0 2rem 0.55rem 0;
-                    display: -webkit-box;
-                    -webkit-line-clamp: 2;
-                    -webkit-box-orient: vertical;
-                    overflow: hidden;
-                }
-
-                .pje-art-desc {
-                    font-size: 0.78rem;
-                    line-height: 1.55;
-                    color: #475569;
-                    margin: 0;
-                    display: -webkit-box;
-                    -webkit-line-clamp: 3;
-                    -webkit-box-orient: vertical;
-                    overflow: hidden;
-                }
-
-                .pje-art-visual {
-                    position: relative;
-                    width: 100%;
-                    aspect-ratio: 16 / 10;
-                    margin-top: 1rem;
-                    border-radius: 3px;
-                    border: 1px solid #E2E8F0;
-                    overflow: hidden;
-                    background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    color: #2563EB;
-                }
-
-                .pje-art-visual img {
-                    width: 100%;
-                    height: 100%;
-                    object-fit: cover;
-                    display: block;
-                    transition: transform 0.35s ease;
-                }
-
-                .pje-art-card:hover .pje-art-visual img {
-                    transform: scale(1.04);
-                }
-
-                .pje-art-meta {
-                    margin-top: 0.75rem;
-                    display: flex;
-                    align-items: center;
-                    justify-content: space-between;
-                    gap: 0.5rem;
-                    font-size: 0.72rem;
-                    font-weight: 600;
-                    color: #64748B;
-                }
-
-                .pje-art-progress-wrap {
-                    margin-right: 2rem;
-                    height: 2px;
-                    background: #E2E8F0;
-                    margin-top: 0.5rem;
-                    position: relative;
-                    overflow: hidden;
-                    border-radius: 99px;
-                }
-
-                .pje-art-progress-bar {
-                    width: 28%;
-                    height: 100%;
-                    background: #0084ff;
-                    border-radius: 99px;
-                    transform: translateX(0%);
-                    transition: transform 0.15s ease-out;
-                }
-
-                @media (max-width: 1024px) {
-                    .pje-art-split {
-                        grid-template-columns: 1fr;
-                        padding: 0 1.25rem;
-                        gap: 1.75rem;
-                    }
-
-                    .pje-art-left {
-                        justify-content: flex-start;
-                    }
-
-                    .pje-art-top-bar {
-                        padding-right: 0;
-                    }
-
-                    .pje-art-track {
-                        padding-right: 0.25rem;
-                    }
-
-                    .pje-art-progress-wrap {
-                        margin-right: 0;
-                    }
-                }
-
-                @media (max-width: 640px) {
-                    .pje-art-section {
-                        padding: 3.5rem 0 3.25rem;
-                    }
-
-                    .pje-art-left-copy {
-                        padding: 0;
-                    }
-
-                    .pje-art-headline {
-                        font-size: 1.55rem;
-                    }
-
-                    .pje-art-card {
-                        flex: 0 0 78vw;
-                        min-width: 78vw;
-                        min-height: 340px;
-                    }
-                }
-            </style>
-
-            <div class="pje-art-split">
-                {{-- Left Column --}}
-                <div class="pje-art-left" data-aos="fade-right">
-                    <div class="pje-art-left-copy">
-                        <h2 class="pje-art-headline">
-                            Artikel &amp; Insight
-                        </h2>
-                        <p class="pje-art-subdesc">
-                            Wawasan seputar fabrikasi logam, standar pemilihan komponen industri, perawatan perkakas, dan solusi
-                            produksi custom untuk bisnis Anda.
-                        </p>
-                    </div>
-                </div>
-
-                {{-- Right Column --}}
-                <div class="pje-art-right" data-aos="fade-left">
-                    <div class="pje-art-top-bar">
-                        <a href="{{ route('articles') }}" class="pje-art-all-link">
-                            Semua Artikel
-                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"
-                                viewBox="0 0 24 24">
-                                <path d="M5 12h14M12 5l7 7-7 7" />
-                            </svg>
-                        </a>
-                    </div>
-
-                    <div class="pje-art-track" id="pjeArtTrack">
-                        @foreach($articles as $article)
-                            <a href="{{ route('articles.show', $article->slug) }}" class="pje-art-card">
-                                <div class="pje-art-card-top">
-                                    <span class="pje-art-card-arrow" aria-hidden="true">
-                                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
-                                            viewBox="0 0 24 24">
-                                            <path d="M7 17L17 7M17 7H7M17 7V17" />
-                                        </svg>
-                                    </span>
-                                    <h3 class="pje-art-title">{{ $article->title }}</h3>
-                                    <p class="pje-art-desc">
-                                        {{ Str::words(strip_tags($article->excerpt ?? $article->content), 16, '...') }}</p>
-                                </div>
-
-                                <div>
-                                    <div class="pje-art-visual">
-                                        @if($article->image)
-                                            <img src="{{ asset('storage/' . $article->image) }}" alt="{{ $article->alt_text }}"
-                                                width="400" height="225" loading="lazy">
-                                        @else
-                                            <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6"
-                                                viewBox="0 0 24 24">
-                                                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
-                                                <polyline points="14 2 14 8 20 8" />
-                                                <line x1="16" y1="13" x2="8" y2="13" />
-                                                <line x1="16" y1="17" x2="8" y2="17" />
-                                            </svg>
-                                        @endif
-                                    </div>
-                                    <div class="pje-art-meta">
-                                        <span>{{ $article->formatted_date }}</span>
-                                        <span>{{ $article->read_time }} min baca</span>
-                                    </div>
-                                </div>
-                            </a>
-                        @endforeach
-                    </div>
-
-                    <div class="pje-art-progress-wrap" aria-hidden="true">
-                        <div class="pje-art-progress-bar" id="pjeArtProgress"></div>
-                    </div>
-                </div>
-            </div>
-
-            <script>
-                (function () {
-                    var track = document.getElementById('pjeArtTrack');
-                    var bar = document.getElementById('pjeArtProgress');
-                    if (!track || !bar) return;
-                    function updateArtProgress() {
-                        var wrap = bar.parentElement;
-                        var maxScroll = track.scrollWidth - track.clientWidth;
-                        if (maxScroll <= 2) {
-                            if (wrap) wrap.style.display = 'none';
-                            return;
-                        }
-                        if (wrap) wrap.style.display = '';
-                        var ratio = Math.min(1, Math.max(0, track.scrollLeft / maxScroll));
-                        bar.style.width = '28%';
-                        bar.style.transform = 'translateX(' + (ratio * 257) + '%)';
-                    }
-                    track.addEventListener('scroll', updateArtProgress, { passive: true });
-                    window.addEventListener('resize', updateArtProgress);
-                    window.addEventListener('load', updateArtProgress);
-                    updateArtProgress();
-                })();
-            </script>
-        </section>
-    @endif
-
-    {{-- ═════════════════════════════════════════════════════════════════════════════
-    AEO (ANSWER ENGINE OPTIMIZATION) & FAQ SECTION - PT. MSE
-    ═════════════════════════════════════════════════════════════════════════════ --}}
-    @php
-        $faqRaw = \App\Models\Setting::get('seo_faq_json');
-        $homeFaqs = [];
-        if (!empty($faqRaw)) {
-            $homeFaqs = is_string($faqRaw) ? json_decode($faqRaw, true) : $faqRaw;
-        }
-        if (!is_array($homeFaqs) || count($homeFaqs) === 0) {
-            $homeFaqs = [
-                [
-                    'question' => 'Produk apa saja yang diproduksi dan dijual oleh PT Borneo Iban Jaya Perkasa?',
-                    'answer' => 'Kami memproduksi dan menjual komponen kontrak industri (Seal Spacer, Long Screw, Panggangan), komponen otomotif & motor (Pangkon Plat Nomor Mobil, Pedal Rem Belakang, Footstep Penumpang, Kunci Busi 2-Tak Honda), perkakas & alat tajam (Parang, Kapak, Tojok/Tombak, Lot Tukang Bandul), part pagar/pintu besi, engsel bubut as, klem gala, bracket TV & AC, serta part sound system (Grill Speaker, Terminal Salon).',
-                    'show' => '1'
-                ],
-                [
-                    'question' => 'Apakah PT Borneo Iban Jaya Perkasa menerima pesanan produk custom dan kontrak industri?',
-                    'answer' => 'Ya. Dalam bidang kontraktor industri, kami memproduksi barang sesuai spesifikasi pada surat kontrak. Kami juga menerima berbagai pesanan produk custom sesuai syarat dan ketentuan dengan komitmen harga terbaik dan mutu terjaga.',
-                    'show' => '1'
-                ],
-                [
-                    'question' => 'Jasa fabrikasi dan pemrosesan logam apa saja yang tersedia?',
-                    'answer' => 'Kami menyediakan layanan jasa fabrikasi dan pemrosesan logam terpadu meliputi jasa potong, jasa plong, jasa tekuk, serta jasa swaging / tiruskan pipa.',
-                    'show' => '1'
-                ],
-                [
-                    'question' => 'Apakah PT Borneo Iban Jaya Perkasa memiliki legalitas perusahaan yang resmi?',
-                    'answer' => 'Ya, kami berbadan hukum resmi dengan Akta Pendirian Notaris Ida Arwike Frans, SH., KN. No. 03 (09 September 2019), SK Kemenkumham AHU-0045445.AH.01.01 Tahun 2019, NPWP 92.781.045.7-643.000, dan NIB 9120206942602.',
-                    'show' => '1'
-                ],
-                [
-                    'question' => 'Di mana lokasi kantor dan workshop PT Borneo Iban Jaya Perkasa?',
-                    'answer' => 'Kami berlokasi di Jim Ngingas Selatan RT 2 RW 1 Nomor 29, Waru, Sidoarjo, Jawa Timur, dan siap melayani kemitraan bisnis serta pengiriman ke berbagai wilayah di Indonesia.',
-                    'show' => '1'
-                ],
-                [
-                    'question' => 'Bagaimana cara konsultasi atau meminta penawaran harga?',
-                    'answer' => 'Silakan hubungi tim kami melalui telepon (031) 8559-7449, WhatsApp 0812-5989-6884, email pt.borneoibanjayaperkasa@gmail.com, atau kunjungi <a href="/contact" style="color:#0084ff;font-weight:700;text-decoration:underline;">Halaman Kontak</a> kami.',
-                    'show' => '1'
-                ]
-            ];
-        }
-    @endphp
-
-    {{-- ═════════════════════════════════════════════════════════════════════ --}}
-    {{-- SECTION: FAQ (LIGHT OVERLAPPING CARD GRID MATCHING SEGMENT STYLE) --}}
-    {{-- ═════════════════════════════════════════════════════════════════════ --}}
-    @include('components.faq-section', ['faqs' => $homeFaqs])
 
     @include('components.lightbox-assets')
 
