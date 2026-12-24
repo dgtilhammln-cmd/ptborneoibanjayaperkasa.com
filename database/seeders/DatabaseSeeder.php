@@ -213,8 +213,11 @@ class DatabaseSeeder extends Seeder
             }
         }
 
-        // ── Gallery Projects (Cleared so gallery auto-hides until real images are uploaded) ───────────
+        // ── Gallery Projects & Equipments (Cleared) ──────────────────
         GalleryProject::query()->delete();
+        if (\Illuminate\Support\Facades\Schema::hasTable('equipments')) {
+            \Illuminate\Support\Facades\DB::table('equipments')->delete();
+        }
 
         // ── Clients ──────────────────────────────────────────────────
         $this->call(ClientSeeder::class);

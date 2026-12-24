@@ -96,8 +96,7 @@
         ['label' => 'Beranda', 'url' => route('home'), 'show' => '1'],
         ['label' => 'Tentang', 'url' => route('about'), 'show' => '1'],
         ['label' => 'Produk', 'url' => route('products'), 'show' => '1'],
-        ['label' => 'Galeri', 'url' => route('gallery'), 'show' => '1'],
-        ['label' => 'Equipment', 'url' => route('equipment'), 'show' => '1'],
+        ['label' => 'Jasa', 'url' => route('services.index'), 'show' => '1'],
         ['label' => 'Artikel', 'url' => route('articles'), 'show' => '1'],
         ['label' => 'Kontak', 'url' => route('contact'), 'show' => '1'],
     ];
@@ -144,41 +143,49 @@
         $headerMenus = $updatedNavList;
     }
 
-    // Ensure Equipment is present in header menus
-    $hasEquipmentMenu = false;
-    foreach ($headerMenus as $m) {
-        if (str_contains(strtolower($m['url'] ?? ''), 'equipment') || strtolower($m['label'] ?? '') === 'equipment') {
-            $hasEquipmentMenu = true;
-            break;
-        }
-    }
-    if (!$hasEquipmentMenu) {
-        $insertedEq = false;
-        $updatedNavList = [];
-        foreach ($headerMenus as $m) {
-            $updatedNavList[] = $m;
-            if (str_contains(strtolower($m['url'] ?? ''), 'gallery') || strtolower($m['label'] ?? '') === 'galeri') {
-                $updatedNavList[] = ['label' => 'Equipment', 'url' => route('equipment'), 'show' => '1'];
-                $insertedEq = true;
-            }
-        }
-        if (!$insertedEq) {
-            $updatedNavList[] = ['label' => 'Equipment', 'url' => route('equipment'), 'show' => '1'];
-        }
-        $headerMenus = $updatedNavList;
-    }
-
-    // Filter out legacy Tools / Konsultan / 3D Showroom menu items
+    // Filter out Equipment, Galeri, and legacy Tools / Konsultan / 3D Showroom menu items
     $headerMenus = array_values(array_filter($headerMenus, function ($mItem) {
         $mLbl = strtolower(trim((string) ($mItem['label'] ?? '')));
         $mUrl = strtolower(trim((string) ($mItem['url'] ?? '')));
         return !(
             $mLbl === 'tools'
+            || $mLbl === 'equipment'
+            || $mLbl === 'galeri'
+            || $mLbl === 'gallery'
+            || str_contains($mUrl, 'equipment')
+            || str_contains($mUrl, 'gallery')
+            || str_contains($mUrl, 'galeri')
             || str_contains($mLbl, 'konsultan')
             || str_contains($mUrl, 'konsultan-bengkel')
             || str_contains($mUrl, '3d-showroom')
         );
     }));
+
+    // Ensure Jasa menu is present right after Produk
+    $hasJasaMenu = false;
+    foreach ($headerMenus as $m) {
+        $lbl = strtolower(trim((string) ($m['label'] ?? '')));
+        $url = strtolower(trim((string) ($m['url'] ?? '')));
+        if ($lbl === 'jasa' || $url === '/service' || str_ends_with($url, '/service')) {
+            $hasJasaMenu = true;
+            break;
+        }
+    }
+    if (!$hasJasaMenu) {
+        $insertedJasa = false;
+        $updatedNavList = [];
+        foreach ($headerMenus as $m) {
+            $updatedNavList[] = $m;
+            if (strtolower(trim((string) ($m['label'] ?? ''))) === 'produk' || str_contains(strtolower($m['url'] ?? ''), 'product')) {
+                $updatedNavList[] = ['label' => 'Jasa', 'url' => route('services.index'), 'show' => '1'];
+                $insertedJasa = true;
+            }
+        }
+        if (!$insertedJasa) {
+            $updatedNavList[] = ['label' => 'Jasa', 'url' => route('services.index'), 'show' => '1'];
+        }
+        $headerMenus = $updatedNavList;
+    }
 
     $currentUrl = url()->current();
 
