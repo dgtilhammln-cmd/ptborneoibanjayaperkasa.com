@@ -810,17 +810,17 @@
         $shareTitle = urlencode($article->title);
     @endphp
 
-    <article class="ars-page">
-        <div class="ars-wrap">
+    @include('components.page-hero', [
+        'pageTitle' => Str::limit($article->title, 65),
+        'crumbs'    => [
+            ['label' => 'Beranda', 'url' => route('home')],
+            ['label' => 'Artikel', 'url' => route('articles')],
+            ['label' => Str::limit($article->title, 48)],
+        ],
+    ])
 
-            {{-- Breadcrumb --}}
-            <nav class="ars-breadcrumb" aria-label="Breadcrumb">
-                <a href="{{ route('home') }}">Beranda</a>
-                <span class="ars-breadcrumb-sep">/</span>
-                <a href="{{ route('articles') }}">Artikel</a>
-                <span class="ars-breadcrumb-sep">/</span>
-                <span class="ars-breadcrumb-current">{{ Str::limit($article->title, 48) }}</span>
-            </nav>
+    <article class="ars-page" style="padding-top: 2rem;">
+        <div class="ars-wrap">
 
             {{-- Header --}}
             <header class="ars-header" data-aos="fade-up">

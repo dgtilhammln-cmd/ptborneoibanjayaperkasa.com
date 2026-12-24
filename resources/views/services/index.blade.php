@@ -22,7 +22,7 @@
             width: 100%;
             box-sizing: border-box;
             margin: 0 auto;
-            padding: 0.75rem 1.5rem 4.5rem;
+            padding: 2rem 1.5rem 4.5rem;
             display: grid;
             grid-template-columns: 260px minmax(0, 1fr);
             gap: 2rem;
@@ -568,19 +568,10 @@
         $allCatalogCount = \App\Models\Service::active()->catalog()->count();
     @endphp
 
-    <nav class="sv-breadcrumb-bar" aria-label="Breadcrumb">
-        @foreach($crumbs as $idx => $crumb)
-            @if($idx > 0)
-                <span class="sv-bc-sep">/</span>
-            @endif
-            @if(!empty($crumb['url']))
-                <a href="{{ $crumb['url'] }}">{{ $crumb['label'] }}</a>
-            @else
-                <span class="sv-bc-curr">{{ $crumb['label'] }}</span>
-            @endif
-        @endforeach
-    </nav>
-    <h1 class="sv-sr-only">{{ $pageHeroTitle }}</h1>
+    @include('components.page-hero', [
+        'pageTitle' => $currentCat ? $currentCat->name : (($catalogType ?? null) === 'jasa' ? 'JASA FABRIKASI' : 'KATALOG PRODUK'),
+        'crumbs'    => $crumbs,
+    ])
 
     <section class="sv-catalog-wrap">
         {{-- Left Vertical Category Sidebar (Produk & Jasa dalam 1 tampilan) --}}

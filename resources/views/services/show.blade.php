@@ -11,7 +11,7 @@
 
         .sh-page {
             background: #f8fafc;
-            padding: 105px 0 4.5rem !important;
+            padding: 2rem 0 4.5rem !important;
             overflow-x: clip;
             max-width: 100%;
         }
@@ -811,20 +811,26 @@
         ];
     @endphp
 
+    @php
+        $shCrumbs = [
+            ['label' => 'Beranda', 'url' => route('home')],
+            ['label' => $service->isJasa() ? 'Jasa' : 'Produk', 'url' => $service->isJasa() ? route('services.index') : route('products')],
+        ];
+        if ($service->category) {
+            $shCrumbs[] = [
+                'label' => $service->category->name,
+                'url'   => $service->isJasa() ? route('services.category', $service->category->slug) : route('products.category', $service->category->slug),
+            ];
+        }
+        $shCrumbs[] = ['label' => Str::limit($service->name, 55)];
+    @endphp
+    @include('components.page-hero', [
+        'pageTitle' => $service->name,
+        'crumbs'    => $shCrumbs,
+    ])
+
     <div class="sh-page">
         <div class="sh-wrap">
-            {{-- Breadcrumb --}}
-            <nav class="sh-breadcrumb" aria-label="Breadcrumb">
-                <a href="{{ route('home') }}">Beranda</a>
-                <span>&rsaquo;</span>
-                <a href="{{ route('products') }}">Produk</a>
-                @if($service->category)
-                    <span>&rsaquo;</span>
-                    <a href="{{ route('products.category', $service->category->slug) }}">{{ $service->category->name }}</a>
-                @endif
-                <span>&rsaquo;</span>
-                <span class="sh-breadcrumb-current">{{ Str::limit($service->name, 55) }}</span>
-            </nav>
 
             {{-- Main Unified White Card (1:1 Gallery Left + Clean Info Right) --}}
             <div class="sh-main-card">
