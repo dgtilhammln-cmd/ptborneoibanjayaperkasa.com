@@ -1047,9 +1047,7 @@ HTML MARKUP - INDUSTRIAL FOOTER
     <div class="bijp-footer-glow-wrap">
         <div class="bijp-footer-inner">
             <h2 class="bijp-footer-manifesto">
-                {{ $companyName }} - Mitra Manufaktur Logam Sejak 2007.<br>
-                Melayani kontraktor industri, perdagangan grosir &amp; satuan,<br>
-                serta jasa fabrikasi presisi ke seluruh Indonesia.
+                {{ $companyName }} - Sejak 2007.
             </h2>
 
             <div class="bijp-footer-3col">
