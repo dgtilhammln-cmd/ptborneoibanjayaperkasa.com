@@ -96,7 +96,7 @@ class SeoSeeder extends Seeder
             'company_legal_name'  => 'PT Borneo Iban Jaya Perkasa',
             'seo_knows_about'     => $knowsAbout,
             'seo_rating_value'    => '5.0',
-            'seo_rating_count'    => '150',
+            'seo_rating_count'    => '1.150',
             'seo_opening_days'    => 'Monday,Tuesday,Wednesday,Thursday,Friday',
             'seo_opening_time'    => '08:00',
             'seo_closing_time'    => '17:00',
