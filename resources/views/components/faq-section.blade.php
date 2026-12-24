@@ -190,19 +190,11 @@
             </div>
 
             <div class="bijp-faq-center-wrap">
-                <h2 class="bijp-faq-headline">
+                <h2 class="bijp-faq-headline" style="margin-bottom:0;">
                     Informasi &amp; Jawaban<br>
                     Seputar Produk dan<br>
                     Jasa Fabrikasi Kami
                 </h2>
-
-                <div class="bijp-faq-gear-wrap" aria-hidden="true">
-                    <img src="{{ asset('images/layanan-3d-metal.png') }}" alt="" loading="lazy" onerror="this.parentElement.style.display='none'">
-                </div>
-
-                <p class="bijp-faq-subcopy">
-                    Konsultasikan kebutuhan kontrak industri, pembelian grosir/satuan, serta jasa fabrikasi logam dengan tim kami.
-                </p>
             </div>
 
             <div class="bijp-faq-bottom-meta">
