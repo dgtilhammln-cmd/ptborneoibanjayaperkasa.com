@@ -1843,14 +1843,19 @@
                 }
                 .bijp-about-left {
                     position: relative;
-                    padding: 3.5rem 2.75rem 15.5rem;
+                    padding: 3.5rem 2.75rem 15.5rem 1.5rem;
                     background:
                         linear-gradient(135deg, rgba(10, 14, 24, 0.78) 0%, rgba(16, 40, 102, 0.62) 60%, rgba(10, 14, 24, 0.85) 100%),
                         url('{{ asset('images/layanan-3d-metal.png') }}') center right / cover no-repeat,
                         #0B1120;
                     display: flex;
                     flex-direction: column;
+                    align-items: flex-end;
                     justify-content: flex-start;
+                }
+                .bijp-about-left-inner {
+                    width: 100%;
+                    max-width: 590px;
                 }
                 .bijp-about-headline {
                     font-size: clamp(1.75rem, 3vw, 2.55rem);
@@ -1863,12 +1868,17 @@
                 }
                 .bijp-about-right {
                     position: relative;
-                    padding: 3.5rem 3rem 15.5rem;
+                    padding: 3.5rem 1.5rem 15.5rem 3rem;
                     background: linear-gradient(160deg, #1E44A8 0%, #153488 55%, #0C205C 100%);
                     color: #FFFFFF;
                     display: flex;
                     flex-direction: column;
+                    align-items: flex-start;
                     justify-content: flex-start;
+                }
+                .bijp-about-right-inner {
+                    width: 100%;
+                    max-width: 590px;
                 }
                 .bijp-about-intro {
                     font-size: clamp(1.02rem, 1.35vw, 1.22rem);
@@ -2010,9 +2020,14 @@
                     }
                     .bijp-about-left {
                         padding: 3rem 1.5rem 2.5rem;
+                        align-items: flex-start;
                     }
                     .bijp-about-right {
                         padding: 2.5rem 1.5rem 2.5rem;
+                    }
+                    .bijp-about-left-inner,
+                    .bijp-about-right-inner {
+                        max-width: 100%;
                     }
                     .bijp-about-strip-wrap {
                         position: static;
@@ -2051,38 +2066,42 @@
             </style>
 
             <div class="bijp-about-left" data-aos="fade-right">
-                <h2 class="bijp-about-headline">
-                    About Us -<br>
-                    Manufaktur Logam Presisi<br>
-                    Sejak 2007 di Sidoarjo.
-                </h2>
+                <div class="bijp-about-left-inner">
+                    <h2 class="bijp-about-headline">
+                        About Us -<br>
+                        Manufaktur Logam Presisi<br>
+                        Sejak 2007 di Sidoarjo.
+                    </h2>
+                </div>
             </div>
 
             <div class="bijp-about-right" data-aos="fade-left">
-                <p class="bijp-about-intro">
-                    Berawal dari UD. Borneo Putra pada 2007 dan resmi menjadi PT Borneo Iban Jaya Perkasa pada 2019 - kami menghadirkan komponen logam presisi dengan komitmen mutu dan harga terbaik.
-                </p>
+                <div class="bijp-about-right-inner">
+                    <p class="bijp-about-intro">
+                        Berawal dari UD. Borneo Putra pada 2007 dan resmi menjadi PT Borneo Iban Jaya Perkasa pada 2019 - kami menghadirkan komponen logam presisi dengan komitmen mutu dan harga terbaik.
+                    </p>
 
-                <ul class="bijp-about-list">
-                    <li>
-                        <span class="bijp-about-li-arrow" aria-hidden="true">
-                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-                        </span>
-                        <span>Produksi komponen kontrak industri (Seal Spacer, Long Screw, Panggangan) sesuai spesifikasi surat kontrak.</span>
-                    </li>
-                    <li>
-                        <span class="bijp-about-li-arrow" aria-hidden="true">
-                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-                        </span>
-                        <span>Memenuhi standar legalitas resmi pemerintah (SK Kemenkumham AHU-0045445, NIB 9120206942602, NPWP).</span>
-                    </li>
-                    <li>
-                        <span class="bijp-about-li-arrow" aria-hidden="true">
-                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-                        </span>
-                        <span>Grosir, satuan &amp; jasa potong, plong, tekuk, serta swaging pipa ke seluruh Indonesia.</span>
-                    </li>
-                </ul>
+                    <ul class="bijp-about-list">
+                        <li>
+                            <span class="bijp-about-li-arrow" aria-hidden="true">
+                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                            </span>
+                            <span>Produksi komponen kontrak industri (Seal Spacer, Long Screw, Panggangan) sesuai spesifikasi surat kontrak.</span>
+                        </li>
+                        <li>
+                            <span class="bijp-about-li-arrow" aria-hidden="true">
+                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                            </span>
+                            <span>Memenuhi standar legalitas resmi pemerintah (SK Kemenkumham AHU-0045445, NIB 9120206942602, NPWP).</span>
+                        </li>
+                        <li>
+                            <span class="bijp-about-li-arrow" aria-hidden="true">
+                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+                            </span>
+                            <span>Grosir, satuan &amp; jasa potong, plong, tekuk, serta swaging pipa ke seluruh Indonesia.</span>
+                        </li>
+                    </ul>
+                </div>
             </div>
 
             @if($aboutProducts->count() > 0)
