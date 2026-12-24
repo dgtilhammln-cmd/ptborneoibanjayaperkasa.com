@@ -1775,7 +1775,7 @@
         <section class="pje-cars-hero-outer" id="home">
             <div class="pje-cars-hero-wrap">
                 <div class="pje-cars-hero-card">
-                    <img src="{{ asset('images/hero-workshop-pje.jpg') }}?v={{ file_exists(public_path('images/hero-workshop-pje.jpg')) ? filemtime(public_path('images/hero-workshop-pje.jpg')) : '1' }}"
+                    <img src="{{ asset('images/hero/hero-banner-ptbijp.webp') }}?v={{ file_exists(public_path('images/hero/hero-banner-ptbijp.webp')) ? filemtime(public_path('images/hero/hero-banner-ptbijp.webp')) : '1' }}"
                         alt="PT Borneo Iban Jaya Perkasa - Manufaktur Komponen Logam, Kontraktor Industri & Jasa Fabrikasi"
                         class="pje-cars-hero-bg" width="1280" height="720" loading="eager" fetchpriority="high">
                     <div class="pje-cars-hero-scrim"></div>
