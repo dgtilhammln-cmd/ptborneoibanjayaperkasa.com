@@ -100,22 +100,10 @@ class Service extends Model
         }
 
         $exactMap = [
-            'two-post-lift-clear-base-frame-heshbon-hl26k-lift-perbaikan-mobil-1351456' => 'images/cat-two-post-lift.png',
-            'four-post-lift-heshbon-hl46h-lift-perbaikan-mobil-6227922'                => 'images/cat-four-post-lift.png',
-            'scissors-liftmirage-lift-ms35-lift-perbaikanspooring-mobil-6231668'        => 'images/pje-about-lift.png',
-            'spooring-wheel-alignment-8-sensor-wire-heshbon-ha700-6227836'              => 'images/prod-spooring.png',
-            'heshbon-wheel-balancer-hw130b-7409636'                                     => 'images/prod-wheel-balancer.png',
-            'tire-changer-2-assistant-heshbon-ht230-alat-ganti-ban-mobil-6227736'       => 'images/prod-tyre-changer.png',
-            'nitrogen-generator-fs6000-pompa-nitrogen-3618761'                          => 'images/prod-nitrogen.png',
-            'air-compressor-super-power-3629263'                                        => 'images/prod-compressor.png',
-            'refrigerant-recycler-heshbon-hr375-recycle-ac-tools-set-7411618'           => 'images/prod-ac-recycler.png',
-            'chassis-road-simulator-lift-kit-kaki-kaki-mobil-7608640'                   => 'images/cat-peralatan-bengkel.png',
-            'spot-welding-auto-repair-machine-kernel-kl155016a-3618337'                 => 'images/cat-body-repair.png',
-            'lift-cuci-mobil-single-post-lift-jack-rotary-model-hbeam-3629266'          => 'images/cat-car-wash.png',
-            'hidrolis-press-kernel-6230168'                                             => 'images/cat-hidrolik.png',
-            '-atf-exchanger-dt800xa-alat-kuras-oli-7411953'                             => 'images/cat-oil-grease.png',
-            'tire-bead-seater-tire-bazoka-kernel-6230202'                               => 'images/cat-perbaikan-ban.png',
-            'uji-emisi-gas-buang-kendaraan-bermotor-4-gas-analyzer-heshbon-hg520-1353440' => 'images/cat-tune-up.png',
+            'jasa-potong-plat-material-logam'       => 'images/services/jasa-potong.webp',
+            'jasa-plong-punching-komponen-logam'    => 'images/services/jasa-plong.webp',
+            'jasa-tekuk-bending-plat-besi'          => 'images/services/jasa-tekuk.webp',
+            'jasa-swaging-tiruskan-ujung-pipa'      => 'images/services/jasa-swaging.webp',
         ];
 
         return $exactMap[$this->slug] ?? null;

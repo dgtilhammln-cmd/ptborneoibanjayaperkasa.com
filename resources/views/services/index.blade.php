@@ -539,12 +539,13 @@
             $pageHeroTitle = (ctype_upper(str_replace([' ', '&', '-', '_', '/'], '', $rawHeroLabel))) ? ucwords(strtolower($rawHeroLabel)) : $rawHeroLabel;
         }
 
+        $isJasaView = ($catalogType ?? null) === 'jasa';
         $crumbs = [['label' => 'Beranda', 'url' => route('home')]];
         if ($currentCat) {
-            $crumbs[] = ['label' => 'Produk', 'url' => route('products')];
+            $crumbs[] = ['label' => $isJasaView ? 'Jasa' : 'Produk', 'url' => $isJasaView ? route('services.index') : route('products')];
             $crumbs[] = ['label' => $currentCat->name];
         } else {
-            $crumbs[] = ['label' => 'Produk'];
+            $crumbs[] = ['label' => $isJasaView ? 'Jasa' : 'Produk'];
         }
 
         $catThumbs = [
