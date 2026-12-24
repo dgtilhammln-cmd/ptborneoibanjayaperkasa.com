@@ -44,29 +44,10 @@
         }
         .bijp-k-header {
             display: grid;
-            grid-template-columns: 180px 1fr 290px;
+            grid-template-columns: 1fr 310px;
             gap: 2rem;
             align-items: start;
             margin-bottom: 3rem;
-        }
-        .bijp-k-kicker {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: #0F172A;
-            padding-top: 0.35rem;
-        }
-        .bijp-k-kicker-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 2px;
-            background: linear-gradient(135deg, #3B82F6, #1D4ED8);
-            display: inline-block;
-            flex-shrink: 0;
         }
         .bijp-k-title {
             font-size: clamp(1.6rem, 2.9vw, 2.35rem);
@@ -200,10 +181,6 @@
 
     <div class="bijp-keunggulan-inner">
         <div class="bijp-k-header" data-aos="fade-up">
-            <div class="bijp-k-kicker">
-                <span class="bijp-k-kicker-dot" aria-hidden="true"></span>
-                <span>KEUNGGULAN</span>
-            </div>
             <h2 class="bijp-k-title">
                 Keunggulan Manufaktur &amp;<br>
                 Komitmen Mutu Kami
