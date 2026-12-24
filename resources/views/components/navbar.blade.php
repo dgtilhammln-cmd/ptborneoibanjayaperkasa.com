@@ -94,7 +94,6 @@
     $rawHeaderMenus = \App\Models\Setting::get('header_menus');
     $defaultNavs = [
         ['label' => 'Beranda', 'url' => route('home'), 'show' => '1'],
-        ['label' => 'Tentang', 'url' => route('about'), 'show' => '1'],
         ['label' => 'Produk', 'url' => route('products'), 'show' => '1'],
         ['label' => 'Jasa', 'url' => route('services.index'), 'show' => '1'],
         ['label' => 'Artikel', 'url' => route('articles'), 'show' => '1'],
@@ -119,36 +118,16 @@
     }
     unset($navItem);
 
-    // Ensure Tentang (About) is present in header menus
-    $hasAboutMenu = false;
-    foreach ($headerMenus as $m) {
-        if (str_contains(strtolower($m['url'] ?? ''), 'about') || str_contains(strtolower($m['label'] ?? ''), 'tentang')) {
-            $hasAboutMenu = true;
-            break;
-        }
-    }
-    if (!$hasAboutMenu) {
-        $insertedAbout = false;
-        $updatedNavList = [];
-        foreach ($headerMenus as $m) {
-            $updatedNavList[] = $m;
-            if (str_contains(strtolower($m['url'] ?? ''), 'home') || strtolower($m['label'] ?? '') === 'beranda') {
-                $updatedNavList[] = ['label' => 'Tentang', 'url' => route('about'), 'show' => '1'];
-                $insertedAbout = true;
-            }
-        }
-        if (!$insertedAbout) {
-            array_unshift($updatedNavList, ['label' => 'Tentang', 'url' => route('about'), 'show' => '1']);
-        }
-        $headerMenus = $updatedNavList;
-    }
-
-    // Filter out Equipment, Galeri, and legacy Tools / Konsultan / 3D Showroom menu items
+    // Filter out Tentang/About, Equipment, Galeri, and legacy Tools / Konsultan / 3D Showroom menu items
     $headerMenus = array_values(array_filter($headerMenus, function ($mItem) {
         $mLbl = strtolower(trim((string) ($mItem['label'] ?? '')));
         $mUrl = strtolower(trim((string) ($mItem['url'] ?? '')));
         return !(
-            $mLbl === 'tools'
+            $mLbl === 'tentang'
+            || $mLbl === 'about'
+            || str_contains($mLbl, 'tentang')
+            || str_ends_with($mUrl, '/about')
+            || $mLbl === 'tools'
             || $mLbl === 'equipment'
             || $mLbl === 'galeri'
             || $mLbl === 'gallery'
