@@ -24,33 +24,33 @@
 
     // Global Phone & Location Fallbacks
     $primaryWaModel   = \App\Models\WaSetting::primary() ?? \App\Models\WaSetting::where('is_active', true)->first();
-    $rawWaPhone       = $primaryWaModel?->nomor_wa ?? \App\Models\Setting::get('company_whatsapp', \App\Models\Setting::get('phone', '082241162788'));
+    $rawWaPhone       = $primaryWaModel?->nomor_wa ?? \App\Models\Setting::get('company_whatsapp', \App\Models\Setting::get('phone', '081259896884'));
     $cleanWa          = preg_replace('/[^0-9]/', '', $rawWaPhone);
     if (str_starts_with($cleanWa, '0')) {
         $cleanWa = '62' . substr($cleanWa, 1);
     }
     $defaultPhoneIntl = '+' . ltrim($cleanWa, '+');
 
-    $globalStreet     = \App\Models\Setting::get('address_street', \App\Models\Setting::get('address_full', 'Jl. Ambengan 1P-Q, Kompleks Pertokoan Ambengan Indah'));
-    $globalCity       = \App\Models\Setting::get('address_city', 'Surabaya');
+    $globalStreet     = \App\Models\Setting::get('address_street', \App\Models\Setting::get('address_full', 'Jl. Ngingas Selatan No.31, Ngingas, Kec. Waru'));
+    $globalCity       = \App\Models\Setting::get('address_city', 'Sidoarjo');
     $globalProv       = \App\Models\Setting::get('address_province', 'Jawa Timur');
-    $globalPostal     = \App\Models\Setting::get('address_postal', '60272');
+    $globalPostal     = \App\Models\Setting::get('address_postal', '61256');
 
     // Dynamic settings from DB
-    $companyName      = $cleanText(\App\Models\Setting::get('company_name', 'Panca Jaya Equipment'));
-    if (empty($companyName)) $companyName = 'Panca Jaya Equipment';
+    $companyName      = $cleanText(\App\Models\Setting::get('company_name', 'PT Borneo Iban Jaya Perkasa'));
+    if (empty($companyName)) $companyName = 'PT Borneo Iban Jaya Perkasa';
 
-    $companyLegalName = $cleanText(\App\Models\Setting::get('company_legal_name', 'Panca Jaya Equipment (PJE Group)'));
-    if (empty($companyLegalName)) $companyLegalName = 'Panca Jaya Equipment (PJE Group)';
+    $companyLegalName = $cleanText(\App\Models\Setting::get('company_legal_name', 'PT Borneo Iban Jaya Perkasa'));
+    if (empty($companyLegalName)) $companyLegalName = 'PT Borneo Iban Jaya Perkasa';
 
-    $companyTagline   = $cleanText(\App\Models\Setting::get('company_tagline', 'Solusi Lengkap Peralatan Bengkel Modern untuk Bisnis Otomotif Anda'));
-    if (empty($companyTagline)) $companyTagline = 'Solusi Lengkap Peralatan Bengkel Modern untuk Bisnis Otomotif Anda';
+    $companyTagline   = $cleanText(\App\Models\Setting::get('company_tagline', 'Produsen & Distributor Komponen Logam, Perkakas & Jasa Fabrikasi Presisi Sejak 2007'));
+    if (empty($companyTagline)) $companyTagline = 'Produsen & Distributor Komponen Logam, Perkakas & Jasa Fabrikasi Presisi Sejak 2007';
 
-    // Address & City/Province (Surabaya, Jawa Timur default)
+    // Address & City/Province (Sidoarjo, Jawa Timur default)
     $seoCity          = \App\Models\Setting::get('address_city_name');
     $rawCity          = !empty(trim($seoCity)) ? $seoCity : $globalCity;
-    $addressCity      = $cleanText((is_numeric($rawCity) || preg_match('/^[0-9]+$/', trim($rawCity))) ? 'Surabaya' : $rawCity);
-    if (empty($addressCity)) $addressCity = 'Surabaya';
+    $addressCity      = $cleanText((is_numeric($rawCity) || preg_match('/^[0-9]+$/', trim($rawCity))) ? 'Sidoarjo' : $rawCity);
+    if (empty($addressCity)) $addressCity = 'Sidoarjo';
 
     $seoProv          = \App\Models\Setting::get('address_province_name');
     $rawProvince      = !empty(trim($seoProv)) ? $seoProv : $globalProv;
@@ -59,43 +59,44 @@
 
     $seoStreet        = \App\Models\Setting::get('address_street', \App\Models\Setting::get('address_street_full'));
     $addressStreet    = $cleanText(!empty(trim((string) $seoStreet)) ? $seoStreet : $globalStreet);
-    $addressStreet    = str_replace('60299', '60292', $addressStreet);
-    if (empty($addressStreet)) $addressStreet = 'Jl. Ambengan 1P-Q, Kompleks Pertokoan Ambengan Indah';
+    if (empty($addressStreet)) $addressStreet = 'Jl. Ngingas Selatan No.31, Ngingas, Kec. Waru';
 
     $seoPostal        = \App\Models\Setting::get('address_postal_code');
     $addressPostal    = $cleanText(!empty(trim((string) $seoPostal)) ? $seoPostal : $globalPostal);
-    $addressPostal    = $addressPostal === '60299' ? '60272' : $addressPostal;
-    if (empty($addressPostal)) $addressPostal = '60272';
+    if (empty($addressPostal)) $addressPostal = '61256';
 
     // Phone International Format (Synced with active primary WA / telephone)
     $phoneIntl        = !empty($primaryWaModel?->nomor_wa) ? $defaultPhoneIntl : $cleanText(\App\Models\Setting::get('phone_international', $defaultPhoneIntl));
-    if (empty($phoneIntl)) $phoneIntl = '+6282134000565';
+    if (empty($phoneIntl)) $phoneIntl = '+6281259896884';
 
-    $companyEmail     = str_ireplace('pancajayaequipment.hvmdigital.id', 'pancajayaequipment.com', $cleanText(\App\Models\Setting::get('email', 'info@pancajayaequipment.com')));
+    $companyEmail     = $cleanText(\App\Models\Setting::get('email', 'pt.borneoibanjayaperkasa@gmail.com'));
+    if (empty($companyEmail) || str_contains(strtolower($companyEmail), 'pancajaya') || str_contains(strtolower($companyEmail), 'mardika')) {
+        $companyEmail = 'pt.borneoibanjayaperkasa@gmail.com';
+    }
 
-    // Geo Coordinates Fix (Surabaya PJE default: -7.2559626, 112.7495876)
+    // Geo Coordinates (Waru, Sidoarjo default: -7.3563, 112.7478)
     $rawLat           = trim(\App\Models\Setting::get('geo_latitude', ''));
     $rawLng           = trim(\App\Models\Setting::get('geo_longitude', ''));
     $hasValidGeo      = is_numeric($rawLat) && is_numeric($rawLng) && (float)$rawLat != 0;
-    $geoLat           = $hasValidGeo ? (float)$rawLat : -7.2559626;
-    $geoLng           = $hasValidGeo ? (float)$rawLng : 112.7495876;
+    $geoLat           = $hasValidGeo ? (float)$rawLat : -7.3563;
+    $geoLng           = $hasValidGeo ? (float)$rawLng : 112.7478;
 
-    // Google Maps URL (hasMap) Fix
-    $hasMapUrl        = $cleanText(\App\Models\Setting::get('google_maps_url', ''));
-    if (empty($hasMapUrl) || str_contains($hasMapUrl, 'maps.google.com/?cid=')) {
-        $hasMapUrl    = '';
+    // Google Maps URL (hasMap)
+    $hasMapUrl        = $cleanText(\App\Models\Setting::get('google_maps_url', 'https://maps.app.goo.gl/u5rqwb9sovjyFbzj6'));
+    if (empty($hasMapUrl) || str_contains($hasMapUrl, 'maps.google.com/?cid=') || str_contains($hasMapUrl, 'automotive-equipment-supplier')) {
+        $hasMapUrl    = 'https://maps.app.goo.gl/u5rqwb9sovjyFbzj6';
     }
 
     // SEO Attributes
     $priceRange       = $cleanText(\App\Models\Setting::get('seo_price_range', ''));
-    $seoSlogan        = $cleanText(\App\Models\Setting::get('seo_slogan', 'Solusi Lengkap Peralatan Bengkel Modern untuk Bisnis Otomotif Anda'));
-    $foundingDate     = $cleanText(\App\Models\Setting::get('seo_founding_date', '2004'));
-    $founderName      = $cleanText(\App\Models\Setting::get('seo_founder_name', ''));
+    $seoSlogan        = $cleanText(\App\Models\Setting::get('seo_slogan', 'Presisi Manufaktur Logam, Kualitas Tanpa Kompromi'));
+    $foundingDate     = $cleanText(\App\Models\Setting::get('seo_founding_date', '2007'));
+    $founderName      = $cleanText(\App\Models\Setting::get('seo_founder_name', 'P. Mashudi'));
 
-    $knowsAboutRaw    = \App\Models\Setting::get('seo_knows_about', 'Car Lift, Two Post Lift, Four Post Lift, Scissor Lift, Tyre Changer, Wheel Balancer, Wheel Alignment Spooring, Nitrogen Generator, Engine Scanner, Car Wash Equipment, Workshop Tools');
+    $knowsAboutRaw    = \App\Models\Setting::get('seo_knows_about', 'Manufaktur Komponen Logam, Seal Spacer, Long Screw, Bracket TV, Bracket AC, Engsel Pintu Besi, Alat Teknik & Perkakas, Part Otomotif & Motor, Jasa Potong Logam, Jasa Plong Punching, Jasa Tekuk Bending, Jasa Swaging Pipa, Fabrikasi Logam Custom, Kontrak Industri');
     $knowsAboutArr    = array_values(array_filter(array_map($cleanText, explode(',', $knowsAboutRaw))));
 
-    $areaServedRaw    = \App\Models\Setting::get('seo_area_served', 'Surabaya, Jawa Timur, Indonesia');
+    $areaServedRaw    = \App\Models\Setting::get('seo_area_served', 'Sidoarjo, Surabaya, Jawa Timur, Indonesia');
     $areaServedItems  = array_values(array_filter(array_map($cleanText, explode(',', $areaServedRaw))));
 
     $areaServedEntities = [];
@@ -116,32 +117,20 @@
         }
     }
 
-    // SameAs Array Fix (Official Panca Jaya Equipment socials from buyle.id/pancajayaequipment)
-    $canonicalIg      = \App\Models\Setting::get('footer_social_ig') ?: (\App\Models\Setting::get('social_instagram') ?: \App\Models\Setting::get('instagram'));
-    if (empty($canonicalIg) || str_contains($canonicalIg, 'mardika')) {
-        $canonicalIg = 'https://instagram.com/pje_sby';
-    }
-    $canonicalTt      = \App\Models\Setting::get('footer_social_tiktok') ?: (\App\Models\Setting::get('social_tiktok') ?: \App\Models\Setting::get('tiktok'));
-    if (empty($canonicalTt) || str_contains($canonicalTt, 'mardika')) {
-        $canonicalTt = 'https://tiktok.com/@pancajayaequipment';
-    }
-    $canonicalFb      = \App\Models\Setting::get('footer_social_fb') ?: (\App\Models\Setting::get('social_facebook') ?: \App\Models\Setting::get('facebook'));
-    if (empty($canonicalFb) || str_contains($canonicalFb, 'mardika')) {
-        $canonicalFb = 'https://www.facebook.com/PancaJayaEquipment';
-    }
-    $canonicalYt      = \App\Models\Setting::get('footer_social_yt') ?: (\App\Models\Setting::get('social_youtube') ?: \App\Models\Setting::get('youtube'));
-    if (empty($canonicalYt) || str_contains($canonicalYt, 'mardika')) {
-        $canonicalYt = 'https://youtube.com/@pancajayaequipment1345';
-    }
-    $canonicalLi      = \App\Models\Setting::get('footer_social_linkedin') ?: (\App\Models\Setting::get('social_linkedin') ?: \App\Models\Setting::get('linkedin'));
+    // SameAs Array (Official PT Borneo Iban Jaya Perkasa socials from DB settings)
+    $isLegacyUrl = fn($u) => empty($u) || str_contains($u, 'mardika') || str_contains($u, 'pancajaya') || str_contains($u, 'pje_sby') || str_contains($u, 'PancaJayaEquipment');
+    $canonicalIg = \App\Models\Setting::get('footer_social_ig') ?: (\App\Models\Setting::get('social_instagram') ?: \App\Models\Setting::get('instagram'));
+    $canonicalTt = \App\Models\Setting::get('footer_social_tiktok') ?: (\App\Models\Setting::get('social_tiktok') ?: \App\Models\Setting::get('tiktok'));
+    $canonicalFb = \App\Models\Setting::get('footer_social_fb') ?: (\App\Models\Setting::get('social_facebook') ?: \App\Models\Setting::get('facebook'));
+    $canonicalYt = \App\Models\Setting::get('footer_social_yt') ?: (\App\Models\Setting::get('social_youtube') ?: \App\Models\Setting::get('youtube'));
+    $canonicalLi = \App\Models\Setting::get('footer_social_linkedin') ?: (\App\Models\Setting::get('social_linkedin') ?: \App\Models\Setting::get('linkedin'));
     $officialSocials  = array_values(array_filter([
-        $canonicalIg,
-        $canonicalTt,
-        $canonicalFb,
-        $canonicalYt,
-        'https://www.threads.net/@pje_sby',
-        $canonicalLi,
-    ], fn($u) => !empty($u) && filter_var($u, FILTER_VALIDATE_URL) && !str_contains($u, 'mardika')));
+        $isLegacyUrl($canonicalIg) ? null : $canonicalIg,
+        $isLegacyUrl($canonicalTt) ? null : $canonicalTt,
+        $isLegacyUrl($canonicalFb) ? null : $canonicalFb,
+        $isLegacyUrl($canonicalYt) ? null : $canonicalYt,
+        $isLegacyUrl($canonicalLi) ? null : $canonicalLi,
+    ], fn($u) => !empty($u) && filter_var($u, FILTER_VALIDATE_URL)));
     $sameAsRaw        = \App\Models\Setting::get('seo_same_as_urls', '');
     $sameAsArr        = $officialSocials;
     if (!empty($sameAsRaw)) {
@@ -149,9 +138,8 @@
         foreach ($lines as $line) {
             $line = trim($line);
             if (!empty($line) && filter_var($line, FILTER_VALIDATE_URL)) {
-                if (str_contains($line, 'mardika') || str_contains($line, '100065040881949')) continue;
+                if ($isLegacyUrl($line) || str_contains($line, '100065040881949')) continue;
                 if (str_contains($line, 'wa.me') || str_contains($line, 'whatsapp.com')) continue;
-                if (str_contains($line, 'instagram.com')) continue; // Keep single canonical Instagram account
                 if ($line !== $appUrl && $line !== $appUrl . '/' && !str_contains($line, 'maps.app.goo.gl') && !in_array($line, $sameAsArr)) {
                     $sameAsArr[] = $line;
                 }
@@ -159,16 +147,16 @@
         }
     }
 
-    // Title & Description Fix (Homepage ideal: 55-60 chars)
+    // Title & Description (Homepage ideal: 55-65 chars)
     $rawTitle         = $cleanText($seoData['title'] ?? '');
     if (empty($rawTitle)) {
-        $rawTitle = $isHomePage ? 'Panca Jaya Equipment | Distributor Alat Bengkel Otomotif Indonesia' : ($companyName . ($companyTagline ? ' | ' . $companyTagline : ''));
+        $rawTitle = $isHomePage ? 'PT Borneo Iban Jaya Perkasa | Produsen Komponen Logam & Jasa Fabrikasi' : ($companyName . ($companyTagline ? ' | ' . $companyTagline : ''));
     }
     $siteTitle        = $rawTitle;
 
     $rawDesc          = $cleanText($seoData['description'] ?? '');
     if (empty($rawDesc)) {
-        $rawDesc = $companyName . ' - Distributor alat bengkel otomotif terpercaya di Indonesia sejak 2004. Menyediakan car lift, tyre changer, wheel balancer, wheel alignment, nitrogen generator, parts & tools.';
+        $rawDesc = $companyName . ' - Produsen & distributor komponen logam, perkakas, part otomotif, serta jasa potong, plong, tekuk, dan swaging pipa di Sidoarjo, melayani grosir, satuan & kontrak ke seluruh Indonesia.';
     }
     $siteDescription  = $rawDesc;
 
@@ -200,7 +188,7 @@
             $heroSlideImg = \App\Models\HeroSlide::active()->ordered()->value('image');
             $rawOg = !empty($heroSlideImg)
                 ? $appUrl . '/storage/' . ltrim($heroSlideImg, '/')
-                : $appUrl . '/images/hero-workshop-pje.jpg';
+                : $appUrl . '/images/hero/hero-banner-ptbijp.webp';
         }
     }
 
@@ -217,23 +205,18 @@
     if (!is_array($faqItems) || count($faqItems) === 0) {
         $faqItems = [
             [
-                'question' => 'Produk apa saja yang disediakan oleh Panca Jaya Equipment?',
-                'answer'   => 'Panca Jaya Equipment menyediakan peralatan bengkel otomotif lengkap meliputi car lift (two post, four post, scissor lift), tyre changer, wheel balancer, wheel alignment (spooring), nitrogen generator, engine scanner, alat uji emisi, ATF changer, peralatan car wash, workshop tools, hingga suku cadang.',
+                'question' => 'Bisa beli grosir maupun satuan?',
+                'answer'   => 'Ya, kami melayani pembelian satuan, grosir partai besar, serta produksi kontrak industri dengan pengiriman ke seluruh Indonesia.',
                 'show'     => '1'
             ],
             [
-                'question' => 'Apakah Panca Jaya Equipment menyediakan layanan instalasi dan pelatihan?',
-                'answer'   => 'Ya, kami memiliki tenaga teknis andal yang melayani pemasangan/instalasi peralatan bengkel, pelatihan operasional (training) untuk mekanik, perawatan berkala, perbaikan, serta penyediaan suku cadang.',
+                'question' => 'Jasa fabrikasi apa saja yang tersedia?',
+                'answer'   => 'Tersedia jasa potong, plong (punching), tekuk (bending), swaging/tiruskan pipa, serta pesanan produk custom sesuai gambar kerja.',
                 'show'     => '1'
             ],
             [
-                'question' => 'Apakah melayani pengiriman dan instalasi ke luar Surabaya?',
-                'answer'   => 'Ya, berbasis di Surabaya, kami melayani pengadaan, pengiriman, serta instalasi peralatan bengkel untuk bengkel umum, dealer resmi ATPM, dan institusi pendidikan di seluruh Indonesia.',
-                'show'     => '1'
-            ],
-            [
-                'question' => 'Bagaimana cara berkonsultasi atau meminta penawaran harga?',
-                'answer'   => 'Anda dapat menghubungi tim kami melalui WhatsApp di ' . $phoneIntl . ' atau melalui halaman kontak di website kami.',
+                'question' => 'Bagaimana cara konsultasi dan pemesanan?',
+                'answer'   => 'Hubungi tim kami melalui WhatsApp di ' . $phoneIntl . ' atau kunjungi workshop kami di Jl. Ngingas Selatan No.31, Waru, Sidoarjo.',
                 'show'     => '1'
             ]
         ];
@@ -397,7 +380,7 @@ $graph[] = [
     '@id'           => $appUrl . '/#website',
     'url'           => rtrim($appUrl, '/') . '/',
     'name'          => $companyName,
-    'alternateName' => ['PJE', parse_url($appUrl, PHP_URL_HOST) ?: 'pancajayaequipment.com'],
+    'alternateName' => ['PT BIJP', 'Borneo Iban Jaya Perkasa', parse_url($appUrl, PHP_URL_HOST) ?: 'ptborneoibanjayaperkasa.com'],
     'description'   => $companyTagline,
     'publisher'     => ['@id' => $appUrl . '/#organization']
 ];
@@ -571,7 +554,7 @@ if ($isArticleDetail && isset($article)) {
             '@type'    => 'Person',
             '@id'      => route('about') . '#' . \Illuminate\Support\Str::slug($authorName),
             'name'     => $authorName,
-            'jobTitle' => 'Spesialis Peralatan Bengkel Otomotif & Hidrolik',
+            'jobTitle' => 'Tim Teknis & Fabrikasi Logam',
             'url'      => route('about') . '#' . \Illuminate\Support\Str::slug($authorName),
             'worksFor' => ['@id' => $appUrl . '/#organization'],
         ];

@@ -328,7 +328,7 @@
                 <label class="light-label" for="order-message">Pesan / Kebutuhan <span
                         style="color:#0084ff;">*</span></label>
                 <textarea class="light-input" id="order-message" name="message" rows="3" required
-                    placeholder="Contoh: Saya membutuhkan penawaran Two Post Lift / Tyre Changer / Spooring 3D..." style="resize:vertical;min-height:88px;"></textarea>
+                    placeholder="Contoh: Saya membutuhkan penawaran Seal Spacer / Long Screw / Jasa Tekuk Plat..." style="resize:vertical;min-height:88px;"></textarea>
             </div>
 
             {{-- Error --}}
@@ -556,7 +556,7 @@
                 msgInput.value = String(customMessage).trim();
             } else if (typeof source === 'string' && source.indexOf('Produk:') === 0) {
                 var prodName = source.replace(/^Produk:\s*/i, '').trim();
-                msgInput.value = 'Halo Panca Jaya Equipment, saya membutuhkan penawaran harga & spesifikasi lengkap untuk produk: ' + prodName + '.';
+                msgInput.value = 'Halo PT Borneo Iban Jaya Perkasa, saya membutuhkan penawaran harga & spesifikasi lengkap untuk produk: ' + prodName + '.';
             }
         }
         o.classList.add('active');
@@ -571,7 +571,7 @@
         document.querySelectorAll('.order-chip-btn').forEach(b => b.classList.remove('is-selected'));
         btn.classList.add('is-selected');
         if (msgEl) {
-            msgEl.value = 'Halo Panca Jaya Equipment, saya membutuhkan informasi harga & spesifikasi untuk ' + topic + '.';
+            msgEl.value = 'Halo PT Borneo Iban Jaya Perkasa, saya membutuhkan informasi harga & spesifikasi untuk ' + topic + '.';
             msgEl.focus();
         }
     }

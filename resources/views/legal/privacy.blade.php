@@ -94,14 +94,14 @@
             <p>Kami mengumpulkan data ketika Anda mengisi formulir kontak, melakukan permohonan penawaran harga (RFQ), berkonsultasi via WhatsApp, atau melakukan transaksi pengadaan peralatan dengan kami:</p>
             <ul>
                 <li><strong>Informasi Kontak:</strong> Nama lengkap, nama bengkel/perusahaan/instansi, alamat email, nomor telepon/WhatsApp, dan alamat pengiriman/instalasi.</li>
-                <li><strong>Informasi Kebutuhan Peralatan:</strong> Jenis peralatan bengkel, kapasitas bengkel, spesifikasi teknis yang dibutuhkan, serta lokasi instalasi untuk analisis rekomendasi produk dan layanan purna jual.</li>
+                <li><strong>Informasi Kebutuhan:</strong> Jenis komponen logam, jasa fabrikasi, jumlah pesanan (grosir/satuan/kontrak), spesifikasi teknis, serta alamat pengiriman.</li>
                 <li><strong>Data Kunjungan Situs:</strong> Data statistik anonim melalui log server (IP address anonim, tipe peramban, halaman yang dikunjungi) semata-mata untuk analitik kinerja dan keamanan situs.</li>
             </ul>
 
             <h2>2. Penggunaan Informasi</h2>
             <p>Informasi yang terkumpul digunakan untuk tujuan:</p>
             <ul>
-                <li>Menyusun rekomendasi produk dan penawaran harga peralatan bengkel.</li>
+                <li>Menyusun rekomendasi produk komponen logam dan penawaran harga grosir, satuan, maupun kontrak.</li>
                 <li>Koordinasi pengiriman, jadwal instalasi, dan pelatihan teknis oleh tim kami.</li>
                 <li>Layanan purna jual, perawatan berkala, perbaikan, dan penyediaan suku cadang.</li>
                 <li>Meningkatkan kualitas pelayanan pelanggan serta keandalan sistem kami.</li>
@@ -121,9 +121,9 @@
             <h2>6. Kontak Perlindungan Data</h2>
             <p>Jika ada pertanyaan atau permintaan terkait kebijakan privasi ini, silakan hubungi kami:</p>
             <ul>
-                <li><strong>Email:</strong> {{ str_ireplace('pancajayaequipment.hvmdigital.id', 'pancajayaequipment.com', $settings['email'] ?? 'info@pancajayaequipment.com') }}</li>
-                <li><strong>Telepon / WhatsApp:</strong> {{ $settings['phone'] ?? '0821-3400-0565' }}</li>
-                <li><strong>Alamat Kantor:</strong> {{ $settings['address'] ?? 'Jl. Ambengan 1P-Q, Surabaya, Jawa Timur 60272' }}</li>
+                <li><strong>Email:</strong> {{ $settings['email'] ?? 'pt.borneoibanjayaperkasa@gmail.com' }}</li>
+                <li><strong>Telepon / WhatsApp:</strong> {{ $settings['phone'] ?? '(031) 8559-7449 / 0812-5989-6884' }}</li>
+                <li><strong>Alamat Kantor:</strong> {{ $settings['address'] ?? 'Jl. Ngingas Selatan No.31, Ngingas, Kec. Waru, Kabupaten Sidoarjo, Jawa Timur 61256' }}</li>
             </ul>
         </div>
     </div>

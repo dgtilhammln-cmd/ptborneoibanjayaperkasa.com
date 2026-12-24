@@ -7,8 +7,8 @@
     }
     $dispTel = preg_replace('/^62(\d{3})(\d{4})(\d+)$/', '+62 $1-$2-$3', $rawTel) ?: ('+' . $rawTel);
     $contactEmail = !empty($settings['company_email']) ? $settings['company_email'] : ($settings['email'] ?? '');
-    if (empty($contactEmail) || str_contains($contactEmail, 'mse.co.id')) {
-        $contactEmail = 'info@' . (parse_url(config('app.url'), PHP_URL_HOST) ?: 'pancajayaequipment.com');
+    if (empty($contactEmail) || str_contains($contactEmail, 'mse.co.id') || str_contains($contactEmail, 'pancajaya')) {
+        $contactEmail = 'pt.borneoibanjayaperkasa@gmail.com';
     }
     $contactHours = !empty($settings['footer_contact_hours']) ? $settings['footer_contact_hours'] : 'Senin - Jumat: 08:00 - 17:00 WIB · Sabtu: 08:00 - 15:00 WIB';
 @endphp
@@ -534,7 +534,7 @@
 
                         <div class="ct-field">
                             <label class="ct-label" for="ct-message">Pesan <span class="ct-required">*</span></label>
-                            <textarea id="ct-message" name="message" class="ct-textarea" placeholder="Ceritakan kebutuhan peralatan bengkel Anda, lokasi pengiriman, atau pertanyaan teknis lainnya." required>{{ old('message') }}</textarea>
+                            <textarea id="ct-message" name="message" class="ct-textarea" placeholder="Ceritakan kebutuhan komponen logam, jasa fabrikasi, jumlah pesanan (grosir/satuan/kontrak), atau lokasi pengiriman." required>{{ old('message') }}</textarea>
                             @error('message')<span class="ct-error">{{ $message }}</span>@enderror
                         </div>
 
@@ -558,9 +558,9 @@
                             </svg>
                         </div>
                         <div class="ct-info-body">
-                            <div class="ct-info-label">Office &amp; Showroom</div>
-                            <span class="ct-info-value">{{ $addressFull ?: 'Jl. Ambengan 1P-Q, Kompleks Pertokoan Ambengan Indah, Surabaya, Jawa Timur 60272' }}</span>
-                            <div class="ct-info-sub">Kunjungi showroom kami pada jam kerja</div>
+                            <div class="ct-info-label">Workshop &amp; Kantor</div>
+                            <span class="ct-info-value">{{ $addressFull ?: 'Jl. Ngingas Selatan No.31, Ngingas, Kec. Waru, Kabupaten Sidoarjo, Jawa Timur 61256' }}</span>
+                            <div class="ct-info-sub">Kunjungi workshop kami pada jam kerja</div>
                         </div>
                     </div>
 

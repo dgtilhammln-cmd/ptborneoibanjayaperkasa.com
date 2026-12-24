@@ -88,15 +88,15 @@
         </div>
 
         <div class="legal-content">
-            <p>Selamat datang di situs resmi <strong>{{ $comp }}</strong> (selanjutnya disebut "Perusahaan", "Kami", atau "PJE"). Dengan mengakses, menelusuri situs ini, atau menggunakan layanan pengadaan peralatan bengkel kami, Anda menyatakan setuju untuk terikat oleh Syarat dan Ketentuan berikut.</p>
+            <p>Selamat datang di situs resmi <strong>{{ $comp }}</strong> (selanjutnya disebut "Perusahaan" atau "Kami"). Dengan mengakses situs ini atau menggunakan layanan pengadaan komponen logam serta jasa fabrikasi kami, Anda menyatakan setuju untuk terikat oleh Syarat dan Ketentuan berikut.</p>
 
             <h2>1. Ruang Lingkup Layanan</h2>
-            <p>{{ $comp }} bergerak di bidang distribusi peralatan bengkel otomotif, peralatan teknik, industrial, dan suku cadang, dengan fokus layanan:</p>
+            <p>{{ $comp }} bergerak di bidang manufaktur komponen logam, kontraktor industri, perdagangan grosir/satuan, dan jasa fabrikasi logam dengan fokus layanan:</p>
             <ul>
-                <li>Konsultasi pemilihan dan pengadaan peralatan bengkel (car lift, tyre changer, wheel balancer, spooring, scanner, compressor, car wash, workshop tools).</li>
-                <li>Pemasangan/instalasi peralatan bengkel serta pelatihan operasional (training) untuk mekanik.</li>
-                <li>Perawatan berkala (maintenance) dan perbaikan (service) peralatan bengkel.</li>
-                <li>Penyediaan suku cadang (sparepart) resmi dan aksesori pendukung.</li>
+                <li>Produksi komponen kontrak industri dan pesanan custom (Seal Spacer, Long Screw, Panggangan, Bracket TV/AC, Engsel, dan part lainnya).</li>
+                <li>Penjualan grosir dan satuan alat teknik, perkakas, part otomotif/motor, serta part sound system.</li>
+                <li>Jasa fabrikasi logam meliputi jasa potong, plong (punching), tekuk (bending), dan swaging/tiruskan pipa.</li>
+                <li>Pengiriman produk ke seluruh wilayah Indonesia.</li>
             </ul>
 
             <h2>2. Penawaran Harga &amp; Pemesanan</h2>
@@ -108,7 +108,7 @@
 
             <h2>3. Instalasi &amp; Keselamatan Kerja</h2>
             <div class="legal-highlight">
-                <strong>Standar Instalasi &amp; Keamanan:</strong> Seluruh tim teknis PJE bekerja sesuai prosedur standar instalasi pabrikan untuk memastikan peralatan bengkel beroperasi aman dan optimal.
+                <strong>Standar Mutu &amp; Presisi:</strong> Seluruh tim produksi dan fabrikasi kami bekerja sesuai prosedur standar mutu dan spesifikasi gambar kerja untuk memastikan hasil presisi.
             </div>
             <p>Klien berkewajiban menyediakan kesiapan lokasi (lantai beton, sumber daya listrik, dan akses kerja) sebelum tim teknis memulai instalasi di lapangan.</p>
 
@@ -121,9 +121,9 @@
             <h2>6. Hubungi Kami</h2>
             <p>Untuk pertanyaan mengenai syarat dan ketentuan ini, hubungi kantor kami melalui:</p>
             <ul>
-                <li><strong>Email:</strong> {{ str_ireplace('pancajayaequipment.hvmdigital.id', 'pancajayaequipment.com', $settings['email'] ?? 'info@pancajayaequipment.com') }}</li>
-                <li><strong>Telepon / WhatsApp:</strong> {{ $settings['phone'] ?? '0821-3400-0565' }}</li>
-                <li><strong>Alamat Kantor:</strong> {{ $settings['address'] ?? 'Jl. Ambengan 1P-Q, Surabaya, Jawa Timur 60272' }}</li>
+                <li><strong>Email:</strong> {{ $settings['email'] ?? 'pt.borneoibanjayaperkasa@gmail.com' }}</li>
+                <li><strong>Telepon / WhatsApp:</strong> {{ $settings['phone'] ?? '(031) 8559-7449 / 0812-5989-6884' }}</li>
+                <li><strong>Alamat Kantor:</strong> {{ $settings['address'] ?? 'Jl. Ngingas Selatan No.31, Ngingas, Kec. Waru, Kabupaten Sidoarjo, Jawa Timur 61256' }}</li>
             </ul>
         </div>
     </div>

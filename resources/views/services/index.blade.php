@@ -731,12 +731,12 @@
 
                 const svAnimatedPh = document.getElementById('svAnimatedPh');
                 const svPlaceholders = [
-                    'Cari alat bengkelmu...',
-                    'Cari: alat kuras oli matic...',
-                    'Cari: lift 2 tiang...',
-                    'Cari: mesin buka ban...',
-                    'Cari: mesin tes bospom...',
-                    'Cari: spooring 3D...'
+                    'Cari produk atau jasa logam...',
+                    'Cari: seal spacer...',
+                    'Cari: long screw...',
+                    'Cari: bracket tv & ac...',
+                    'Cari: jasa potong plat...',
+                    'Cari: jasa swaging pipa...'
                 ];
                 let svPhIdx = 0;
                 function syncSvPhVisibility() {

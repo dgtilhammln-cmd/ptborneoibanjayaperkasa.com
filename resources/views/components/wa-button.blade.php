@@ -118,7 +118,7 @@
         class="wa-float-avatar-btn"
         aria-label="Chat via WhatsApp">
         <div class="wa-float-avatar-inner">
-            <img src="{{ asset('images/wa-cs-pje.jpg') }}" alt="Customer Service Panca Jaya Equipment" width="52" height="52" data-no-blur>
+            <img src="{{ asset('images/wa-cs-pje.jpg') }}" alt="Customer Service PT Borneo Iban Jaya Perkasa" width="52" height="52" data-no-blur>
         </div>
         <span class="wa-float-online" aria-hidden="true"></span>
     </button>

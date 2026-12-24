@@ -804,7 +804,7 @@
     </style>
 
     @php
-        $companyName = \App\Models\Setting::get('company_name', 'Panca Jaya Equipment');
+        $companyName = \App\Models\Setting::get('company_name', 'PT Borneo Iban Jaya Perkasa');
         $headerLogo = $settings['logo'] ?? \App\Models\Setting::get('logo');
         $shareUrl = urlencode(url()->current());
         $shareTitle = urlencode($article->title);
@@ -993,7 +993,7 @@
                     </div>
                 </div>
                 <p class="ars-eeat-desc">
-                    Disusun oleh tim teknis {{ $companyName }} yang berpengalaman sejak 2004 dalam penyediaan peralatan bengkel otomotif, kalibrasi, instalasi, serta dukungan suku cadang untuk bengkel resmi, umum, dan institusi pendidikan di Indonesia.
+                    Disusun oleh tim teknis {{ $companyName }} yang berpengalaman sejak 2007 dalam manufaktur komponen logam, pengadaan kontrak industri, serta layanan jasa potong, plong, tekuk, dan swaging pipa di Indonesia.
                 </p>
             </div>
 

@@ -4,28 +4,27 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
 ═════════════════════════════════════════════════════════════════════ --}}
 @php
     $s = \App\Models\Setting::getAllAsArray();
-    $companyName = $s['company_name'] ?? 'Panca Jaya Equipment';
+    $companyName = $s['company_name'] ?? 'PT Borneo Iban Jaya Perkasa';
 
-    // 1. Google Maps Embed URL (Jl. Ambengan 1P-Q, Surabaya)
-    $mapsEmbed = !empty($s['maps_embed']) ? $s['maps_embed'] : 'https://www.google.com/maps?q=-7.2559626,112.7495876&hl=id&z=17&output=embed';
+    // 1. Google Maps Embed URL (Jl. Ngingas Selatan No.31, Waru, Sidoarjo)
+    $mapsEmbed = !empty($s['maps_embed']) ? $s['maps_embed'] : 'https://www.google.com/maps?q=Jl.+Ngingas+Selatan+No.31,+Ngingas,+Kec.+Waru,+Kabupaten+Sidoarjo,+Jawa+Timur+61256&hl=id&z=17&output=embed';
     $mapsHeight = !empty($s['footer_maps_height']) ? (int) $s['footer_maps_height'] : 480;
     $mapsFilter = $s['footer_maps_filter'] ?? 'grayscale';
 
-    // 2. Red Floating CTA Banner
-    $ctaTitle = !empty($s['footer_cta_title']) ? $s['footer_cta_title'] : 'Hubungi Kami untuk Konsultasi Gratis & Penawaran Harga';
-    $ctaPhone = !empty($s['footer_cta_phone']) ? $s['footer_cta_phone'] : (!empty($s['phone']) ? $s['phone'] : '+62 821-3400-0565');
-    $ctaEmailRaw = !empty($s['footer_cta_email']) ? $s['footer_cta_email'] : (!empty($s['email']) ? $s['email'] : 'info@pancajayaequipment.com');
-    $ctaEmail = str_ireplace('pancajayaequipment.hvmdigital.id', 'pancajayaequipment.com', $ctaEmailRaw);
+    // 2. CTA Settings
+    $ctaTitle = !empty($s['footer_cta_title']) ? $s['footer_cta_title'] : 'Hubungi Kami untuk Konsultasi & Penawaran Harga';
+    $ctaPhone = !empty($s['footer_cta_phone']) ? $s['footer_cta_phone'] : (!empty($s['phone']) ? $s['phone'] : '+62 812-5989-6884');
+    $ctaEmail = !empty($s['footer_cta_email']) ? $s['footer_cta_email'] : (!empty($s['email']) ? $s['email'] : 'pt.borneoibanjayaperkasa@gmail.com');
 
     // WA Setting
     $wa = \App\Models\WaSetting::primary() ?? \App\Models\WaSetting::where('is_active', true)->first();
-    $waNumber = $wa?->nomor_wa ?? ($s['company_whatsapp'] ?? ($s['phone'] ?? '6282134000565'));
+    $waNumber = $wa?->nomor_wa ?? ($s['company_whatsapp'] ?? ($s['phone'] ?? '6281259896884'));
     $cleanWa = preg_replace('/[^0-9]/', '', $waNumber);
     if (str_starts_with($cleanWa, '0')) {
         $cleanWa = '62' . substr($cleanWa, 1);
     }
     $displayPhone = preg_replace('/^62(\d{3})(\d{4})(\d+)$/', '+62 $1-$2-$3', $cleanWa) ?: ('+' . $cleanWa);
-    $defaultWaUrl = 'https://wa.me/' . $cleanWa . '?text=' . urlencode('Halo Panca Jaya Equipment, saya ingin konsultasi peralatan bengkel.');
+    $defaultWaUrl = 'https://wa.me/' . $cleanWa . '?text=' . urlencode('Halo PT Borneo Iban Jaya Perkasa, saya ingin konsultasi produk logam dan jasa fabrikasi.');
     $ctaWaUrl = !empty($s['footer_cta_wa_url']) ? $s['footer_cta_wa_url'] : $defaultWaUrl;
     $ctaWaLabel = !empty($s['footer_cta_wa_label']) ? $s['footer_cta_wa_label'] : 'WHATSAPP';
 
@@ -33,9 +32,9 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
     $ctaEmailLabel = !empty($s['footer_cta_email_label']) ? $s['footer_cta_email_label'] : 'EMAIL';
     $ctaBg = !empty($s['footer_cta_bg']) ? $s['footer_cta_bg'] : '#0084ff';
 
-    // 3. Col 1: Brand, Bio, Socials, Engineer
-    $footerLogo = !empty($s['footer_logo']) ? $s['footer_logo'] : (!empty($s['logo']) ? $s['logo'] : 'images/footer-logo-mse.png');
-    $footerBio = !empty($s['footer_brand_bio']) ? $s['footer_brand_bio'] : (!empty($s['footer_desc']) ? $s['footer_desc'] : "Distributor peralatan bengkel otomotif, peralatan teknik, industrial, dan suku cadang terpercaya di Indonesia sejak 2004.");
+    // 3. Col 1: Brand, Bio, Socials
+    $footerLogo = !empty($s['footer_logo']) ? $s['footer_logo'] : (!empty($s['logo']) ? $s['logo'] : 'images/logo-bijp.png');
+    $footerBio = !empty($s['footer_brand_bio']) ? $s['footer_brand_bio'] : (!empty($s['footer_desc']) ? $s['footer_desc'] : "Perusahaan manufaktur komponen logam, kontraktor industri, perdagangan grosir & satuan, dan jasa fabrikasi logam terpercaya di Indonesia sejak 2007.");
 
     // Centralized Social Media (max 4, synced with Navbar)
     $candidateSocials = [
@@ -48,14 +47,14 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
         [
             'type'  => 'instagram',
             'title' => 'Instagram',
-            'show'  => ($s['show_social_ig'] ?? '1') === '1',
-            'url'   => $s['footer_social_ig'] ?? ($s['instagram'] ?? 'https://instagram.com/pje_sby'),
+            'show'  => ($s['show_social_ig'] ?? '0') === '1',
+            'url'   => $s['footer_social_ig'] ?? ($s['instagram'] ?? ''),
         ],
         [
             'type'  => 'tiktok',
             'title' => 'TikTok',
-            'show'  => ($s['show_social_tiktok'] ?? '1') === '1',
-            'url'   => $s['footer_social_tiktok'] ?? ($s['tiktok'] ?? 'https://tiktok.com/@pancajayaequipment'),
+            'show'  => ($s['show_social_tiktok'] ?? '0') === '1',
+            'url'   => $s['footer_social_tiktok'] ?? ($s['tiktok'] ?? ''),
         ],
         [
             'type'  => 'facebook',
@@ -107,17 +106,12 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
 
     // 4. Columns: Useful Links & Quick Services (Bahasa Indonesia & Canonical URLs)
     $col1Title = !empty($s['footer_col_1_title']) ? $s['footer_col_1_title'] : 'Akses Cepat';
-    $defaultCol1Raw = "Tentang Kami | /about\nKatalog Produk | /product\nGaleri Proyek | /gallery\nPeralatan Kerja | /equipment\nArtikel & Berita | /articles\nHubungi Kami | /contact";
+    $defaultCol1Raw = "Beranda | /\nKatalog Produk | /product\nJasa Fabrikasi | /service\nArtikel & Insight | /articles\nHubungi Kami | /contact";
     $col1Raw = !empty($s['footer_col_1_links']) ? $s['footer_col_1_links'] : $defaultCol1Raw;
-    if (!str_contains(strtolower($col1Raw), 'equipment')) {
-        $col1Raw .= "\nPeralatan Kerja | /equipment";
-    }
 
-    $col2Title = !empty($s['footer_col_2_title']) ? $s['footer_col_2_title'] : 'Kategori Utama';
-    $defaultCol2Raw = "Two Post Lift | /products/two-post-lift-556588\nFour Post Lift | /products/four-post-lift-556594\nMesin Pembuka Ban | /products/mesin-pembuka-ban-tyre-changer-556669\nMesin Balancing | /products/mesin-balancing-wheel-balancer-556657\nMesin Spooring | /products/mesin-spooring-wheel-alignment-556680";
-    $col2Raw = (!empty($s['footer_col_2_links']) && str_contains($s['footer_col_2_links'], '/products/'))
-        ? $s['footer_col_2_links']
-        : $defaultCol2Raw;
+    $col2Title = !empty($s['footer_col_2_title']) ? $s['footer_col_2_title'] : 'Jasa Fabrikasi';
+    $defaultCol2Raw = "Jasa Potong Logam | /service\nJasa Plong Punching | /service\nJasa Tekuk Bending | /service\nJasa Swaging Pipa | /service";
+    $col2Raw = !empty($s['footer_col_2_links']) ? $s['footer_col_2_links'] : $defaultCol2Raw;
 
     // Helper parser for link lists
     $parseLinks = function ($text) {
@@ -139,13 +133,13 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
 
     // 5. Column 4: Contact Info
     $col3Title = !empty($s['footer_col_3_title']) ? $s['footer_col_3_title'] : 'Kontak & Lokasi';
-    $contactAddress = !empty($s['footer_contact_address']) ? $s['footer_contact_address'] : (!empty($s['address_full']) ? $s['address_full'] : 'Jl. Ambengan 1P-Q, Kompleks Pertokoan Ambengan Indah, Kel. Ketabang, Kec. Genteng, Surabaya 60272, Jawa Timur');
+    $contactAddress = !empty($s['footer_contact_address']) ? $s['footer_contact_address'] : (!empty($s['address_full']) ? $s['address_full'] : 'Jl. Ngingas Selatan No.31, Ngingas, Kec. Waru, Kabupaten Sidoarjo, Jawa Timur 61256');
     $contactHours = !empty($s['footer_contact_hours']) ? $s['footer_contact_hours'] : "Senin - Jumat: 08:00 - 17:00 WIB\nSabtu: 08:00 - 15:00 WIB";
 
     // 6. Footer Colors & Bottom Bar
     $footerBgColor = !empty($s['footer_bg_color']) ? $s['footer_bg_color'] : '#FFFFFF';
     $bottomBgColor = !empty($s['footer_bottom_bg']) ? $s['footer_bottom_bg'] : '#0084ff';
-    $footerCopyright = !empty($s['footer_copyright']) ? $s['footer_copyright'] : ('© 2004-' . date('Y') . ' Panca Jaya Equipment (PJE Group). All rights reserved.');
+    $footerCopyright = !empty($s['footer_copyright']) ? $s['footer_copyright'] : ('© 2007-' . date('Y') . ' PT Borneo Iban Jaya Perkasa. All rights reserved.');
 
     $defaultBottomLinks = "Syarat & Ketentuan | /terms-and-conditions\nKebijakan Privasi | /privacy-policy\nHubungi Kami | /contact";
     $bottomLinksRaw = !empty($s['footer_bottom_links']) ? $s['footer_bottom_links'] : $defaultBottomLinks;

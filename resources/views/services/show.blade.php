@@ -897,7 +897,7 @@
                                 <span>|</span>
                             @endif
                             <span>Produk Resmi &bull;
-                                {{ \App\Models\Setting::get('company_name', 'Panca Jaya Equipment') }}</span>
+                                {{ \App\Models\Setting::get('company_name', 'PT Borneo Iban Jaya Perkasa') }}</span>
                         </div>
 
                         <div class="sh-summary-lead">
@@ -905,24 +905,24 @@
                                 <div class="sh-summary-price">{{ $service->formatted_price }}</div>
                             @endif
                             <div>
-                                {{ $service->short_desc ?: 'Produk peralatan bengkel resmi bergaransi dengan dukungan instalasi & suku cadang dari Panca Jaya Equipment.' }}
+                                {{ $service->short_desc ?: 'Produk komponen logam & jasa fabrikasi presisi berkualitas dari PT Borneo Iban Jaya Perkasa.' }}
                             </div>
                         </div>
 
                         <div class="sh-meta-rows">
                             <div class="sh-meta-row">
                                 <span class="sh-meta-label">Pengiriman</span>
-                                <span class="sh-meta-val">Siap kirim &amp; instalasi ke seluruh Indonesia (berbasis di
-                                    Surabaya).</span>
+                                <span class="sh-meta-val">Siap kirim ke seluruh Indonesia (berbasis di Waru,
+                                    Sidoarjo).</span>
                             </div>
                             <div class="sh-meta-row">
-                                <span class="sh-meta-label">Garansi</span>
-                                <span class="sh-meta-val">Produk original bergaransi resmi &amp; dukungan suku
-                                    cadang.</span>
+                                <span class="sh-meta-label">Kualitas</span>
+                                <span class="sh-meta-val">Presisi standar industri, melayani grosir, satuan &amp;
+                                    kontrak.</span>
                             </div>
                             <div class="sh-meta-row">
                                 <span class="sh-meta-label">Layanan Teknis</span>
-                                <span class="sh-meta-val">Gratis konsultasi pemilihan unit &amp; training mekanik.</span>
+                                <span class="sh-meta-val">Gratis konsultasi spesifikasi &amp; pesanan custom.</span>
                             </div>
                         </div>
 
@@ -1028,7 +1028,7 @@
                             $kvSpecs = [];
                             $featList = [];
                             $inFeatures = false;
-                            $skipWords = ['jl.', 'ambengan', 'surabaya', 'website', 'http', 'hubungi', 'kontak', 'promo', 'cek produk', 'panca jaya', 'purchase order', 'silahkan hubungi'];
+                            $skipWords = ['jl.', 'ngingas', 'sidoarjo', 'website', 'http', 'hubungi', 'kontak', 'promo', 'cek produk', 'borneo', 'purchase order', 'silahkan hubungi'];
 
                             foreach (preg_split('/\r\n|\r|\n/', $plainDesc) as $line) {
                                 $clean = trim(preg_replace('/\s+/', ' ', $line));
@@ -1083,10 +1083,10 @@
 
                         if (count($specRows) === 0) {
                             $specRows = [
-                                ['key' => 'Kategori Peralatan', 'value' => $service->category->name ?? 'Peralatan Bengkel Otomotif'],
-                                ['key' => 'Aplikasi Penggunaan', 'value' => 'Bengkel Umum, Dealer Resmi ATPM, Armada & Institusi Vokasi'],
-                                ['key' => 'Kualitas & Garansi', 'value' => 'Produk Original Bergaransi Resmi & Ketersediaan Suku Cadang'],
-                                ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Pemilihan Unit, Instalasi & Training Mekanik'],
+                                ['key' => 'Kategori Produk', 'value' => $service->category->name ?? 'Komponen & Fabrikasi Logam'],
+                                ['key' => 'Pemesanan', 'value' => 'Melayani Grosir, Satuan, Pesanan Custom & Kontrak Industri'],
+                                ['key' => 'Standar Mutu', 'value' => 'Material Pilihan & Pengerjaan Presisi Berstandar Industri'],
+                                ['key' => 'Layanan Teknis', 'value' => 'Gratis Konsultasi Spesifikasi & Gambar Kerja'],
                                 ['key' => 'Pengiriman', 'value' => 'Melayani Pengiriman Aman ke Seluruh Wilayah Indonesia'],
                             ];
                         }
@@ -1132,7 +1132,7 @@
                                     <img src="{{ $sp->image_url }}" alt="{{ $sp->alt_text }}" loading="lazy">
                                 </div>
                                 <h3 class="sv-card-title">{{ $sp->name }}</h3>
-                                <div class="sv-card-meta">Panca Jaya Equipment · Surabaya</div>
+                                <div class="sv-card-meta">PT Borneo Iban Jaya Perkasa - Sidoarjo</div>
                                 <div class="sv-card-action">
                                     <span class="sv-card-detail-btn">Lihat Detail &rarr;</span>
                                 </div>
@@ -1153,7 +1153,7 @@
                                     <img src="{{ $r->image_url }}" alt="{{ $r->alt_text }}" loading="lazy">
                                 </div>
                                 <h3 class="sv-card-title">{{ $r->name }}</h3>
-                                <div class="sv-card-meta">Panca Jaya Equipment · Surabaya</div>
+                                <div class="sv-card-meta">PT Borneo Iban Jaya Perkasa - Sidoarjo</div>
                                 <div class="sv-card-action">
                                     <span class="sv-card-detail-btn">Lihat Detail &rarr;</span>
                                 </div>

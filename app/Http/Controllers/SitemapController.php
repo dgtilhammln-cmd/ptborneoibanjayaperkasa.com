@@ -18,7 +18,7 @@ class SitemapController extends Controller
      */
     public static function buildXml(): string
     {
-        $base = rtrim(config('app.url', 'https://pancajayaequipment.hvmdigital.id'), '/');
+        $base = rtrim(config('app.url', 'https://ptborneoibanjayaperkasa.com'), '/');
         try {
             $dbUrl = Setting::get('app_url');
             if (!empty($dbUrl)) {

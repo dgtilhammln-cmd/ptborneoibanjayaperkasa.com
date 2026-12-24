@@ -11,9 +11,8 @@
     $waNav = \App\Models\WaSetting::primary();
 
     $headerModel = \App\Models\Setting::get('header_model', 'model_1');
-    $rawTopbarEmail = \App\Models\Setting::get('header_topbar_email') ?: (\App\Models\Setting::get('company_email') ?: 'info@pancajayaequipment.com');
-    $topbarEmail = str_ireplace('pancajayaequipment.hvmdigital.id', 'pancajayaequipment.com', $rawTopbarEmail);
-    $topbarAddress = \App\Models\Setting::get('header_topbar_address') ?: (\App\Models\Setting::get('company_address') ?: 'Jl. Ambengan 1P-Q, Surabaya.');
+    $topbarEmail = \App\Models\Setting::get('header_topbar_email') ?: (\App\Models\Setting::get('company_email') ?: 'pt.borneoibanjayaperkasa@gmail.com');
+    $topbarAddress = \App\Models\Setting::get('header_topbar_address') ?: (\App\Models\Setting::get('company_address') ?: 'Jl. Ngingas Selatan No.31, Waru, Sidoarjo.');
     $topbarSocial = \App\Models\Setting::get('header_topbar_social_text', 'Follow us:');
     $model2SearchShow = \App\Models\Setting::get('header_model2_search_show', '1');
 
@@ -22,7 +21,7 @@
         [
             'key' => 'wa',
             'show' => (\App\Models\Setting::get('social_show_wa', '1')) === '1',
-            'url' => \App\Models\Setting::get('social_wa') ?: ($waNav?->nomor_wa ?? \App\Models\Setting::get('company_whatsapp', '6282134000565')),
+            'url' => \App\Models\Setting::get('social_wa') ?: ($waNav?->nomor_wa ?? \App\Models\Setting::get('company_whatsapp', '6281259896884')),
             'type' => 'wa',
             'title' => 'WhatsApp',
         ],
@@ -2319,13 +2318,13 @@
             var reloadBtn = document.getElementById('pjeSearchReloadBtn');
             var timer = null;
             var logTimer = null;
-            var navWaNum = '{{ preg_replace('/[^0-9]/', '', \App\Models\Setting::get('whatsapp_number', '6282134000565')) }}';
+            var navWaNum = '{{ preg_replace('/[^0-9]/', '', \App\Models\Setting::get('whatsapp_number', '6281259896884')) }}';
             var placeholders = [
-                'Cari: alat kuras oli matic...',
-                'Cari: lift 2 tiang...',
-                'Cari: mesin buka ban...',
-                'Cari: mesin tes bospom...',
-                'Cari: bubut cakram rem...'
+                'Cari: seal spacer...',
+                'Cari: long screw...',
+                'Cari: bracket tv & ac...',
+                'Cari: jasa potong plat...',
+                'Cari: jasa swaging pipa...'
             ];
             var phIdx = 0;
 
@@ -2363,7 +2362,7 @@
                             targetReload.style.display = data.is_search ? 'none' : 'inline-flex';
                         }
                         if (!items.length) {
-                            var quickChips = ['alat kuras oli matic', 'lift 2 tiang', 'mesin buka ban', 'mesin tes bospom', 'spooring 3d']
+                            var quickChips = ['seal spacer', 'long screw', 'bracket tv', 'jasa potong', 'swaging pipa']
                                 .map(function(c) {
                                     return '<button type="button" class="pje-search-chip" onclick="window.quickPjeSearch(\'' + c + '\')">' + c + '</button>';
                                 }).join('');
@@ -2373,7 +2372,7 @@
                                     '</div>';
                                 return;
                             }
-                            var waMsg = 'Halo Pancajaya Equipment, saya sedang mencari ' + data.query + ', apakah tersedia?';
+                            var waMsg = 'Halo PT Borneo Iban Jaya Perkasa, saya sedang mencari ' + data.query + ', apakah tersedia?';
                             var waHref = 'https://wa.me/' + navWaNum + '?text=' + encodeURIComponent(waMsg);
                             targetGrid.innerHTML = '<div class="pje-search-empty" style="grid-column:1/-1;width:100%;">' +
                                 '<div style="display:flex;align-items:center;justify-content:center;gap:0.75rem;flex-wrap:wrap;">' +
@@ -2446,12 +2445,12 @@
 
                 var phIdx2 = 0;
                 var phTexts = [
-                    'Cari alat bengkelmu...',
-                    'Cari: alat kuras oli matic...',
-                    'Cari: lift 2 tiang...',
-                    'Cari: mesin buka ban...',
-                    'Cari: mesin tes bospom...',
-                    'Cari: spooring 3D...'
+                    'Cari produk atau jasa logam...',
+                    'Cari: seal spacer...',
+                    'Cari: long screw...',
+                    'Cari: bracket tv & ac...',
+                    'Cari: jasa potong plat...',
+                    'Cari: jasa swaging pipa...'
                 ];
 
                 function syncPhVisibility() {

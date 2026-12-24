@@ -118,7 +118,7 @@ class ServiceController extends Controller
 
         $seo = [
             'title'       => $settings['meta_title_services'] ?? ('Katalog Produk | ' . $comp),
-            'description' => $settings['meta_desc_services'] ?? ($tagline ?: ('Katalog Peralatan Bengkel Otomotif ' . $comp)),
+            'description' => $settings['meta_desc_services'] ?? ($tagline ?: ('Katalog Produk & Jasa Fabrikasi Logam ' . $comp)),
             'keywords'    => $settings['meta_keywords_services'] ?? '',
             'og_image'    => !empty($settings['og_image_default']) ? asset('storage/'.$settings['og_image_default']) : (!empty($settings['logo']) ? asset('storage/'.$settings['logo']) : asset('images/og-default.jpg')),
             'canonical'   => route('products'),
@@ -296,7 +296,7 @@ class ServiceController extends Controller
         $seo = [
             'title'       => $serviceTitle,
             'description' => $serviceDesc,
-            'keywords'    => $service->meta_keywords ?? ($cleanMeta($service->name) . ', ' . ($service->category->name ?? 'peralatan bengkel') . ', ' . $comp),
+            'keywords'    => $service->meta_keywords ?? ($cleanMeta($service->name) . ', ' . ($service->category->name ?? 'komponen logam') . ', ' . $comp),
             'og_image'    => $productOgImage,
             'og_type'     => 'product',
             'canonical'   => route('products.show', $slug),
@@ -320,7 +320,7 @@ class ServiceController extends Controller
         // Complete 1-2 sentence description for Product Schema (never truncated mid-word)
         $schemaDesc = $cleanMeta($service->short_desc ?? '');
         if ($schemaDesc === '' || str_ends_with($schemaDesc, '...') || strlen($schemaDesc) < 40) {
-            $schemaDesc = $decodeText($service->name) . ' — peralatan bengkel otomotif resmi bergaransi dari ' . $decodeText($comp) . ', lengkap dengan layanan konsultasi teknis, instalasi, serta pengiriman ke seluruh Indonesia.';
+            $schemaDesc = $decodeText($service->name) . ' - produk komponen logam & layanan fabrikasi presisi dari ' . $decodeText($comp) . ', melayani grosir, satuan, dan kontrak ke seluruh Indonesia.';
         }
 
         // Collect all product images for Product Schema
@@ -351,8 +351,8 @@ class ServiceController extends Controller
             'name'             => $decodeText($service->name),
             'url'              => route('products.show', $slug),
             'description'      => $schemaDesc,
-            'sku'              => !empty($service->sku) ? $decodeText($service->sku) : ('PJE-' . $service->id),
-            'category'         => $decodeText($service->category->name ?? 'Peralatan Bengkel Otomotif'),
+            'sku'              => !empty($service->sku) ? $decodeText($service->sku) : ('BIJP-' . $service->id),
+            'category'         => $decodeText($service->category->name ?? 'Komponen & Fabrikasi Logam'),
             'brand'            => [
                 '@type' => 'Brand',
                 'name'  => $decodeText($service->brand ?? $comp),
@@ -401,9 +401,9 @@ class ServiceController extends Controller
 
         // 2. FAQ Schema (only if non-empty, with decoded HTML entities)
         $faqsRaw = is_array($service->faqs) && !empty($service->faqs) ? $service->faqs : [
-            ['q' => 'Apakah melayani pengiriman dan instalasi ke seluruh Indonesia?', 'a' => 'Ya, Panca Jaya Equipment melayani pengiriman, instalasi, serta pelatihan penggunaan alat bengkel ke seluruh wilayah Indonesia dari basis kami di Surabaya.'],
-            ['q' => 'Apakah produk bergaransi resmi dan tersedia suku cadang?', 'a' => 'Tentu saja. Seluruh unit peralatan bengkel bergaransi resmi serta didukung teknisi berpengalaman dan ketersediaan suku cadang purna jual.'],
-            ['q' => 'Bagaimana cara berkonsultasi dan mendapatkan penawaran harga?', 'a' => 'Anda dapat menghubungi tim sales & teknis kami melalui tombol WhatsApp atau halaman kontak untuk konsultasi spesifikasi dan penawaran harga resmi.']
+            ['q' => 'Bisa beli grosir maupun satuan?', 'a' => 'Ya, PT Borneo Iban Jaya Perkasa melayani pembelian satuan, grosir partai besar, serta produksi kontrak industri dengan pengiriman ke seluruh Indonesia.'],
+            ['q' => 'Apakah menerima pesanan custom atau jasa fabrikasi?', 'a' => 'Tentu, tersedia pesanan custom sesuai gambar kerja serta jasa potong, plong (punching), tekuk (bending), dan swaging pipa.'],
+            ['q' => 'Bagaimana cara konsultasi dan pemesanan?', 'a' => 'Hubungi tim kami melalui WhatsApp 0812-5989-6884 atau kunjungi workshop kami di Jl. Ngingas Selatan No.31, Waru, Sidoarjo.']
         ];
 
         $faqEntities = [];
@@ -490,7 +490,7 @@ class ServiceController extends Controller
                     'id'            => $row['service']->id,
                     'name'          => $row['service']->name,
                     'slug'          => $row['service']->slug,
-                    'category'      => $row['service']->category->name ?? 'Peralatan Bengkel',
+                    'category'      => $row['service']->category->name ?? 'Komponen & Fabrikasi Logam',
                     'image'         => $row['service']->image_url,
                     'url'           => route('products.show', $row['service']->slug),
                     'matched_alias' => $row['matched_alias'],
@@ -519,7 +519,7 @@ class ServiceController extends Controller
                 'id'            => $s->id,
                 'name'          => $s->name,
                 'slug'          => $s->slug,
-                'category'      => $s->category->name ?? 'Peralatan Bengkel',
+                'category'      => $s->category->name ?? 'Komponen & Fabrikasi Logam',
                 'image'         => $s->image_url,
                 'url'           => route('products.show', $s->slug),
                 'matched_alias' => null,
