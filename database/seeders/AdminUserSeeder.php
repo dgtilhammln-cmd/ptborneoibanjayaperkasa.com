@@ -12,15 +12,21 @@ class AdminUserSeeder extends Seeder
     {
         // Hapus akun admin lama dari proyek sebelumnya
         DB::table('users')
-            ->whereIn('email', ['superadmin@jasamaintenancetrafo.com', 'admin@jasamaintenancetrafo.com'])
+            ->whereIn('email', [
+                'superadmin@jasamaintenancetrafo.com',
+                'admin@jasamaintenancetrafo.com',
+                'superadmin@pancajayaequipment.com',
+                'admin@pancajayaequipment.com',
+            ])
             ->delete();
 
+        // 1. Super Admin PT Borneo Iban Jaya Perkasa
         DB::table('users')->updateOrInsert(
-            ['email' => 'superadmin@pancajayaequipment.com'],
+            ['email' => 'superadmin@ptborneoibanjayaperkasa.com'],
             [
-                'name'              => 'Super Admin PJE',
-                'email'             => 'superadmin@pancajayaequipment.com',
-                'password'          => Hash::make('PjeSuperAdmin2026!'),
+                'name'              => 'Super Admin PT BIJP',
+                'email'             => 'superadmin@ptborneoibanjayaperkasa.com',
+                'password'          => Hash::make('BijpSuperAdmin2026!'),
                 'role'              => 'superadmin',
                 'permissions'       => null,
                 'is_active'         => true,
@@ -30,12 +36,13 @@ class AdminUserSeeder extends Seeder
             ]
         );
 
+        // 2. Admin atas nama Karin
         DB::table('users')->updateOrInsert(
-            ['email' => 'admin@pancajayaequipment.com'],
+            ['email' => 'karin@ptborneoibanjayaperkasa.com'],
             [
-                'name'              => 'Admin Konten PJE',
-                'email'             => 'admin@pancajayaequipment.com',
-                'password'          => Hash::make('PjeAdmin2026!'),
+                'name'              => 'Karin',
+                'email'             => 'karin@ptborneoibanjayaperkasa.com',
+                'password'          => Hash::make('KarinAdmin2026!'),
                 'role'              => 'admin',
                 'permissions'       => json_encode([
                     'dashboard', 'analytics', 'services', 'service_categories',
@@ -49,9 +56,9 @@ class AdminUserSeeder extends Seeder
             ]
         );
 
-        $this->command->info('✅ Akun Admin PJE berhasil dibuat!');
-        $this->command->info('   Super Admin : superadmin@pancajayaequipment.com / PjeSuperAdmin2026!');
-        $this->command->info('   Admin       : admin@pancajayaequipment.com / PjeAdmin2026!');
-        $this->command->info('   Login       : https://pancajayaequipment.hvmdigital.id/admin/login');
+        $this->command->info('[OK] Akun Admin PT Borneo Iban Jaya Perkasa berhasil dibuat!');
+        $this->command->info('     Super Admin : superadmin@ptborneoibanjayaperkasa.com / BijpSuperAdmin2026!');
+        $this->command->info('     Admin Karin : karin@ptborneoibanjayaperkasa.com / KarinAdmin2026!');
+        $this->command->info('     Login URL   : https://ptborneoibanjayaperkasa.hvmdigital.id/admin/login');
     }
 }

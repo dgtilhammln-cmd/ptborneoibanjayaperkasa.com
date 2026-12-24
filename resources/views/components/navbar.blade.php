@@ -3216,9 +3216,6 @@
                 </div>
                 <div>
                     <div class="nav-logo-text">{{ $companyName }}</div>
-                    @if($companyTagline)
-                        <div class="nav-logo-sub">{{ $companyTagline }}</div>
-                    @endif
                 </div>
             </a>
 
