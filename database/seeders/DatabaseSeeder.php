@@ -56,6 +56,10 @@ class DatabaseSeeder extends Seeder
             // Company
             ['key'=>'company_name',       'value'=>'PT Borneo Iban Jaya Perkasa',           'type'=>'text','group'=>'general','label'=>'Nama Perusahaan'],
             ['key'=>'company_legal_name', 'value'=>'PT. Borneo Iban Jaya Perkasa',          'type'=>'text','group'=>'general','label'=>'Nama Legal Perusahaan'],
+            ['key'=>'logo',               'value'=>'settings/logo-ptbijp.png',              'type'=>'image','group'=>'general','label'=>'Logo Utama'],
+            ['key'=>'logo_white',         'value'=>'settings/logo-ptbijp.png',              'type'=>'image','group'=>'general','label'=>'Logo Putih'],
+            ['key'=>'footer_logo',        'value'=>'settings/logo-ptbijp.png',              'type'=>'image','group'=>'footer','label'=>'Logo Footer'],
+            ['key'=>'favicon',            'value'=>'settings/favicon.png',                  'type'=>'image','group'=>'general','label'=>'Favicon'],
             ['key'=>'founding_year',      'value'=>'2007',                                  'type'=>'text','group'=>'general','label'=>'Tahun Berdiri'],
             ['key'=>'app_name',           'value'=>'PT Borneo Iban Jaya Perkasa',           'type'=>'text','group'=>'seo','label'=>'Nama Aplikasi'],
             ['key'=>'app_url',            'value'=>'https://ptborneoibanjayaperkasa.hvmdigital.id', 'type'=>'text','group'=>'seo','label'=>'URL Domain'],
