@@ -1405,7 +1405,7 @@
         }
     </style>
 
-    {{-- ════ HERO SECTION: CINEMATIC FULL-BLEED WORKSHOP + GLASS MENU (100% REFERENSI) ════ --}}
+    {{-- ════ HERO SECTION: 2-COL ROUNDED SPLIT CARD (PROFILE BIJP ROYAL BLUE THEME + PHOTO) ════ --}}
     @if(($settings['section_show_hero'] ?? '1') === '1')
         <style>
             html,
@@ -1414,402 +1414,248 @@
                 max-width: 100%;
             }
 
-            .pje-cars-hero-outer {
-                background: #f8fafc;
-                padding: 96px 0 0 !important;
+            .bijp-hero-outer {
+                background: #F8FAFC;
+                padding: 102px 0 1.75rem;
                 overflow-x: clip;
+                font-family: 'Montserrat', sans-serif;
             }
 
-            .pje-cars-hero-wrap {
-                max-width: 1340px;
+            .bijp-hero-wrap {
+                max-width: 1320px;
                 margin: 0 auto;
                 padding: 0 1.25rem;
+                display: grid;
+                grid-template-columns: 1.42fr 1fr;
+                gap: 1.25rem;
+                align-items: stretch;
             }
 
-            .pje-cars-hero-card {
+            .bijp-hero-left {
                 position: relative;
-                border-radius: 26px;
+                border-radius: 22px;
                 overflow: hidden;
-                min-height: 540px;
+                background: linear-gradient(160deg, #1E44A8 0%, #153488 55%, #0C205C 100%);
+                padding: 3.5rem 3.25rem;
                 display: flex;
                 flex-direction: column;
-                justify-content: flex-end;
-                padding: 2.25rem 2.5rem;
-                background: #0f172a;
-                box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+                justify-content: center;
+                min-height: 500px;
+                box-shadow: 0 22px 54px rgba(12, 32, 92, 0.22);
             }
 
-            .pje-cars-hero-bg {
+            .bijp-hero-ribbon {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            .bijp-hero-content {
+                position: relative;
+                z-index: 2;
+            }
+
+            .bijp-hero-title {
+                font-size: clamp(1.65rem, 3.05vw, 2.7rem);
+                font-weight: 700;
+                line-height: 1.15;
+                letter-spacing: -0.02em;
+                color: #FFFFFF;
+                text-transform: uppercase;
+                margin: 0;
+            }
+
+            .bijp-hero-subtitle {
+                font-size: clamp(1rem, 1.65vw, 1.38rem);
+                font-weight: 500;
+                line-height: 1.35;
+                color: rgba(255, 255, 255, 0.94);
+                margin: 0.6rem 0 1.1rem;
+            }
+
+            .bijp-hero-desc {
+                font-size: 0.9rem;
+                line-height: 1.65;
+                color: rgba(226, 232, 240, 0.88);
+                max-width: 520px;
+                margin: 0 0 2rem;
+            }
+
+            .bijp-hero-ctas {
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 0.9rem;
+            }
+
+            .bijp-hero-btn-primary {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0.85rem 1.75rem;
+                border-radius: 10px;
+                background: #FFFFFF;
+                color: #153488;
+                font-size: 0.88rem;
+                font-weight: 700;
+                text-decoration: none;
+                box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+                transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+            }
+
+            .bijp-hero-btn-primary:hover {
+                transform: translateY(-2px);
+                background: #F1F5F9;
+                color: #0C205C;
+                box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+            }
+
+            .bijp-hero-btn-outline {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0.85rem 1.75rem;
+                border-radius: 10px;
+                background: rgba(255, 255, 255, 0.06);
+                border: 1.5px solid rgba(255, 255, 255, 0.55);
+                color: #FFFFFF;
+                font-size: 0.88rem;
+                font-weight: 600;
+                text-decoration: none;
+                transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+            }
+
+            .bijp-hero-btn-outline:hover {
+                transform: translateY(-2px);
+                background: rgba(255, 255, 255, 0.14);
+                border-color: #FFFFFF;
+                color: #FFFFFF;
+            }
+
+            .bijp-hero-right {
+                position: relative;
+                border-radius: 22px;
+                overflow: hidden;
+                min-height: 500px;
+                background: #0F172A;
+                box-shadow: 0 22px 54px rgba(15, 23, 42, 0.14);
+            }
+
+            .bijp-hero-photo {
                 position: absolute;
                 inset: 0;
                 width: 100%;
                 height: 100%;
                 object-fit: cover;
                 object-position: center;
-                z-index: 0;
-            }
-
-            .pje-cars-hero-scrim {
-                position: absolute;
-                inset: 0;
-                background:
-                    linear-gradient(180deg, rgba(15, 23, 42, 0.04) 0%, rgba(15, 23, 42, 0.06) 44%, rgba(10, 15, 28, 0.62) 72%, rgba(10, 15, 28, 0.92) 100%),
-                    linear-gradient(90deg, rgba(10, 15, 28, 0.42) 0%, rgba(10, 15, 28, 0) 60%);
-                z-index: 1;
-                pointer-events: none;
-            }
-
-            /* Top Row inside Hero */
-            .pje-cars-hero-top {
-                position: relative;
-                z-index: 3;
-                display: flex;
-                align-items: flex-start;
-                justify-content: space-between;
-                gap: 1.5rem;
-            }
-
-            .pje-cars-badge {
-                display: inline-flex;
-                align-items: center;
-                gap: 0.5rem;
-                background: rgba(15, 23, 42, 0.52);
-                backdrop-filter: blur(10px);
-                -webkit-backdrop-filter: blur(10px);
-                border: 1px solid rgba(255, 255, 255, 0.22);
-                color: #ffffff;
-                padding: 0.45rem 0.95rem;
-                border-radius: 999px;
-                font-size: 0.76rem;
-                font-weight: 700;
-                letter-spacing: 0.04em;
-            }
-
-            .pje-cars-badge-dot {
-                width: 8px;
-                height: 8px;
-                border-radius: 50%;
-                background: #0084ff;
-                box-shadow: 0 0 0 3px rgba(0, 132, 255, 0.35);
-            }
-
-            /* Floating Dark-Glass Menu Card (Right) */
-            .pje-cars-glass-nav {
-                width: 240px;
-                background: rgba(15, 23, 42, 0.58);
-                backdrop-filter: blur(18px);
-                -webkit-backdrop-filter: blur(18px);
-                border: 1px solid rgba(255, 255, 255, 0.2);
-                border-radius: 16px;
-                padding: 0.55rem 0.35rem;
-                box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
-            }
-
-            .pje-cars-glass-link {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                padding: 0.58rem 0.95rem;
-                border-radius: 10px;
-                color: rgba(255, 255, 255, 0.78);
-                text-decoration: none;
-                font-size: 0.88rem;
-                font-weight: 600;
-                transition: all 0.2s ease;
-            }
-
-            .pje-cars-glass-link:hover,
-            .pje-cars-glass-link.is-primary {
-                color: #ffffff;
-                background: rgba(255, 255, 255, 0.12);
-            }
-
-            .pje-cars-glass-link.is-primary svg {
-                color: #60a5fa;
-            }
-
-            /* Bottom Row: Headline Left + Dual Pill CTAs Right */
-            .pje-cars-hero-bottom {
-                position: relative;
-                z-index: 3;
-                display: flex;
-                align-items: flex-end;
-                justify-content: space-between;
-                gap: 1.5rem;
-                margin-top: auto;
-                padding-top: 10rem;
-            }
-
-            .pje-cars-headline {
-                font-size: clamp(1.35rem, 3.1vw, 2.75rem);
-                font-weight: 500;
-                line-height: 1.16;
-                letter-spacing: -0.02em;
-                color: #ffffff;
-                margin: 0;
-                text-shadow: 0 6px 24px rgba(0, 0, 0, 0.38);
-            }
-
-            .pje-cars-headline-line {
                 display: block;
-                white-space: nowrap;
             }
 
-            .pje-cars-headline .pje-blue-txt {
-                color: #60a5fa;
-                font-weight: 600;
-            }
-
-            .pje-cars-ctas {
-                display: flex;
-                align-items: center;
-                gap: 0.85rem;
-                flex-shrink: 0;
-            }
-
-            .pje-cars-btn-glass {
-                display: inline-flex;
-                align-items: center;
-                gap: 0.75rem;
-                padding: 0.45rem 0.5rem 0.45rem 1.25rem;
-                border-radius: 999px;
-                background: rgba(255, 255, 255, 0.18);
-                backdrop-filter: blur(12px);
-                -webkit-backdrop-filter: blur(12px);
-                border: 1px solid rgba(255, 255, 255, 0.35);
-                color: #ffffff;
-                text-decoration: none;
-                font-size: 0.86rem;
-                font-weight: 700;
-                transition: all 0.25s ease;
-                white-space: nowrap;
-            }
-
-            .pje-cars-btn-glass:hover {
-                background: rgba(255, 255, 255, 0.28);
-                color: #ffffff;
-                transform: translateY(-2px);
-            }
-
-            .pje-cars-btn-glass-circle {
-                width: 34px;
-                height: 34px;
-                border-radius: 50%;
-                background: #ffffff;
-                color: #0f172a;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-            }
-
-            .pje-cars-btn-white {
-                display: inline-flex;
-                align-items: center;
-                gap: 0.75rem;
-                padding: 0.45rem 0.5rem 0.45rem 1.25rem;
-                border-radius: 999px;
-                background: #ffffff;
-                color: #0f172a;
-                text-decoration: none;
-                font-size: 0.86rem;
-                font-weight: 700;
-                box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
-                transition: all 0.25s ease;
-                white-space: nowrap;
-                border: none;
-                cursor: pointer;
-            }
-
-            .pje-cars-btn-white:hover {
-                transform: translateY(-2px);
-                color: #0084ff;
-                box-shadow: 0 16px 34px rgba(0, 132, 255, 0.3);
-            }
-
-            .pje-cars-btn-white-circle {
-                width: 34px;
-                height: 34px;
-                border-radius: 50%;
-                background: #0084ff;
-                color: #ffffff;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-            }
-
-            /* Client Logo Strip Directly Below Hero (Single-Row Smooth Slow Marquee) */
-            .pje-hero-clients-strip {
-                max-width: 1340px;
-                margin: 0 auto;
-                padding: 1.35rem 1.25rem 1.65rem;
-                overflow: hidden;
-                -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
-                mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
-            }
-
-            .pje-hero-clients-track {
-                display: flex;
-                align-items: center;
-                gap: 2.75rem;
-                width: max-content;
-                animation: pjeClientMarquee 32s linear infinite;
-            }
-
-            .pje-hero-clients-strip:hover .pje-hero-clients-track {
-                animation-play-state: paused;
-            }
-
-            @keyframes pjeClientMarquee {
-                0% {
-                    transform: translateX(0);
+            @media (max-width: 960px) {
+                .bijp-hero-outer {
+                    padding: 92px 0 1.25rem;
                 }
 
-                100% {
-                    transform: translateX(-50%);
+                .bijp-hero-wrap {
+                    grid-template-columns: 1fr;
+                    gap: 1rem;
+                }
+
+                .bijp-hero-left {
+                    min-height: auto;
+                    padding: 2.5rem 2rem;
+                }
+
+                .bijp-hero-right {
+                    min-height: 320px;
+                    height: 320px;
                 }
             }
 
-            .pje-hero-client-item {
-                display: inline-flex;
-                align-items: center;
-                gap: 0.55rem;
-                color: #475569;
-                font-size: 0.9rem;
-                font-weight: 700;
-                opacity: 0.85;
-                white-space: nowrap;
-                flex-shrink: 0;
-                transition: opacity 0.2s ease;
-            }
-
-            .pje-hero-client-item:hover {
-                opacity: 1;
-                color: #0f172a;
-            }
-
-            .pje-hero-client-item img {
-                height: 30px;
-                max-width: 130px;
-                object-fit: contain;
-                filter: grayscale(100%);
-                opacity: 0.78;
-                transition: all 0.25s ease;
-            }
-
-            .pje-hero-client-item:hover img {
-                filter: grayscale(0%);
-                opacity: 1;
-            }
-
-            @media (max-width: 991px) {
-                .pje-cars-hero-card {
-                    min-height: 480px;
-                    padding: 1.5rem;
-                    border-radius: 20px;
+            @media (max-width: 560px) {
+                .bijp-hero-outer {
+                    padding: 84px 0 1rem;
                 }
 
-                .pje-cars-glass-nav {
-                    display: none;
+                .bijp-hero-wrap {
+                    padding: 0 0.9rem;
+                    gap: 0.85rem;
                 }
 
-                .pje-cars-hero-bottom {
-                    flex-direction: column;
-                    align-items: flex-start;
-                    gap: 1.1rem;
-                    padding-top: 8rem;
-                }
-
-                .pje-cars-ctas {
-                    flex-wrap: nowrap;
-                    width: 100%;
-                    gap: 0.55rem;
-                }
-
-                .pje-hero-clients-track {
-                    gap: 2rem;
-                }
-            }
-
-            @media (max-width: 520px) {
-                .pje-cars-hero-card {
-                    min-height: 360px;
-                    padding: 1.15rem;
+                .bijp-hero-left {
+                    padding: 1.85rem 1.35rem;
                     border-radius: 18px;
                 }
 
-                .pje-cars-hero-bottom {
-                    padding-top: 5.5rem;
-                    gap: 0.9rem;
+                .bijp-hero-title {
+                    font-size: 1.48rem;
                 }
 
-                .pje-cars-headline {
-                    font-size: clamp(1.18rem, 5.1vw, 1.5rem);
+                .bijp-hero-subtitle {
+                    font-size: 0.98rem;
+                    margin: 0.45rem 0 0.85rem;
                 }
 
-                .pje-cars-ctas {
-                    flex-wrap: nowrap;
-                    gap: 0.45rem;
+                .bijp-hero-desc {
+                    font-size: 0.84rem;
+                    margin-bottom: 1.45rem;
                 }
 
-                .pje-cars-btn-glass,
-                .pje-cars-btn-white {
-                    font-size: clamp(0.7rem, 3.1vw, 0.8rem);
-                    padding: 0.3rem 0.35rem 0.3rem 0.75rem;
-                    gap: 0.45rem;
+                .bijp-hero-ctas {
+                    flex-direction: column;
+                    align-items: stretch;
+                    gap: 0.65rem;
                 }
 
-                .pje-cars-btn-glass-circle,
-                .pje-cars-btn-white-circle {
-                    width: 26px;
-                    height: 26px;
+                .bijp-hero-btn-primary,
+                .bijp-hero-btn-outline {
+                    width: 100%;
+                    padding: 0.82rem 1.25rem;
                 }
 
-                .pje-cars-btn-glass-circle svg,
-                .pje-cars-btn-white-circle svg {
-                    width: 13px;
-                    height: 13px;
+                .bijp-hero-right {
+                    min-height: 240px;
+                    height: 240px;
+                    border-radius: 18px;
                 }
             }
         </style>
 
-        <section class="pje-cars-hero-outer" id="home">
-            <div class="pje-cars-hero-wrap">
-                <div class="pje-cars-hero-card">
-                    <img src="{{ asset('images/hero/hero-banner-ptbijp.webp') }}?v={{ file_exists(public_path('images/hero/hero-banner-ptbijp.webp')) ? filemtime(public_path('images/hero/hero-banner-ptbijp.webp')) : '1' }}"
-                        alt="PT Borneo Iban Jaya Perkasa - Manufaktur Komponen Logam, Kontraktor Industri & Jasa Fabrikasi"
-                        class="pje-cars-hero-bg" width="1280" height="720" loading="eager" fetchpriority="high">
-                    <div class="pje-cars-hero-scrim"></div>
+        <section class="bijp-hero-outer" id="home">
+            <div class="bijp-hero-wrap">
+                {{-- Left Royal-Blue Card (Matching Profile PT Borneo Iban Jaya Perkasa Theme) --}}
+                <div class="bijp-hero-left">
+                    <svg class="bijp-hero-ribbon" viewBox="0 0 760 520" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M295 -35 C420 75, 515 165, 455 240 C395 315, 225 265, 260 365 C285 435, 375 490, 440 560"
+                              stroke="rgba(255, 255, 255, 0.11)" stroke-width="58" stroke-linecap="round"/>
+                    </svg>
 
-                    {{-- Bottom Row: Bold-Medium 2-Line Headline + Dual Pill CTAs --}}
-                    <div class="pje-cars-hero-bottom">
-                        <h1 class="pje-cars-headline">
-                            <span class="pje-cars-headline-line">Presisi Manufaktur Logam,</span>
-                            <span class="pje-cars-headline-line"><span class="pje-blue-txt">Kualitas</span> Tanpa
-                                Kompromi.</span>
-                        </h1>
+                    <div class="bijp-hero-content">
+                        <h1 class="bijp-hero-title">Presisi Manufaktur Logam</h1>
+                        <p class="bijp-hero-subtitle">PT Borneo Iban Jaya Perkasa - Kualitas Tanpa Kompromi</p>
+                        <p class="bijp-hero-desc">
+                            Perusahaan kontraktor industri, perdagangan grosir &amp; satuan, serta jasa fabrikasi logam presisi (potong, plong, tekuk, swaging pipa) terpercaya sejak 2007 untuk seluruh Indonesia.
+                        </p>
 
-                        <div class="pje-cars-ctas">
-                            <a href="{{ route('products') }}" class="pje-cars-btn-glass">
-                                <span>Jelajahi Katalog</span>
-                                <span class="pje-cars-btn-glass-circle">
-                                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"
-                                        viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
-                                    </svg>
-                                </span>
+                        <div class="bijp-hero-ctas">
+                            <a href="{{ route('contact') }}" class="bijp-hero-btn-primary">
+                                Konsultasi &amp; Penawaran
                             </a>
-
-                            <a href="{{ route('contact') }}" class="pje-cars-btn-white">
-                                <span>Konsultasi &amp; Penawaran</span>
-                                <span class="pje-cars-btn-white-circle">
-                                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"
-                                        viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
-                                    </svg>
-                                </span>
+                            <a href="{{ route('products') }}" class="bijp-hero-btn-outline">
+                                Jelajahi Katalog
                             </a>
                         </div>
                     </div>
+                </div>
+
+                {{-- Right Rounded Photo Card --}}
+                <div class="bijp-hero-right">
+                    <img src="{{ asset('images/hero/hero-banner-ptbijp.webp') }}?v={{ file_exists(public_path('images/hero/hero-banner-ptbijp.webp')) ? filemtime(public_path('images/hero/hero-banner-ptbijp.webp')) : '1' }}"
+                        alt="PT Borneo Iban Jaya Perkasa - Manufaktur Komponen Logam, Kontraktor Industri & Jasa Fabrikasi"
+                        class="bijp-hero-photo" width="1000" height="800" loading="eager" fetchpriority="high">
                 </div>
             </div>
         </section>
