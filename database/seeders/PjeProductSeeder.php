@@ -7,12 +7,38 @@ use App\Models\ServiceCategory;
 use App\Models\Service;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Str;
 
 class PjeProductSeeder extends Seeder
 {
     public function run(): void
     {
+        // Pastikan kolom katalog & smart search tersedia meskipun ada migrasi tertahan
+        if (Schema::hasTable('services')) {
+            Schema::table('services', function (Blueprint $table) {
+                if (!Schema::hasColumn('services', 'show_in_catalog')) {
+                    $table->boolean('show_in_catalog')->default(true)->after('is_active');
+                }
+                if (!Schema::hasColumn('services', 'search_aliases')) {
+                    $table->text('search_aliases')->nullable();
+                }
+                if (!Schema::hasColumn('services', 'business_scenarios')) {
+                    $table->json('business_scenarios')->nullable();
+                }
+                if (!Schema::hasColumn('services', 'rating')) {
+                    $table->decimal('rating', 3, 2)->nullable();
+                }
+                if (!Schema::hasColumn('services', 'sold_count')) {
+                    $table->string('sold_count')->nullable();
+                }
+            });
+        }
+
+        $serviceCols = Schema::getColumnListing('services');
+        $catCols     = Schema::getColumnListing('service_categories');
+
         if (DB::getDriverName() === 'mysql') {
             DB::statement('SET FOREIGN_KEY_CHECKS=0;');
         }
@@ -169,15 +195,16 @@ class PjeProductSeeder extends Seeder
         $order = 1;
 
         foreach ($produkCats as $catData) {
-            $cat = ServiceCategory::create([
+            $catPayload = array_intersect_key([
                 'parent_id'     => $produkParent->id,
                 'name'          => $catData['name'],
                 'slug'          => $catData['slug'],
                 'description'   => $catData['description'],
                 'meta_title'    => $catData['name'] . ' | PT Borneo Iban Jaya Perkasa',
                 'meta_desc'     => Str::limit($catData['description'], 155),
-                'meta_keywords' => $catData['keywords'],
-            ]);
+                'meta_keywords' => Str::limit($catData['keywords'], 250, ''),
+            ], array_flip($catCols));
+            $cat = ServiceCategory::create($catPayload);
 
             foreach ($catData['items'] as $item) {
                 $name = $item['name'];
@@ -185,7 +212,7 @@ class PjeProductSeeder extends Seeder
                 $desc = "<p><strong>{$name}</strong> diproduksi langsung oleh <strong>PT Borneo Iban Jaya Perkasa</strong> (berdiri sejak 2007 di Waru, Sidoarjo) dengan komitmen kualitas terbaik dan harga kompetitif.</p>"
                       . "<p>Kami melayani pemesanan <strong>{$name}</strong> baik secara <strong>grosir (partai besar / kontrak) maupun satuan</strong>, dengan jangkauan pengiriman ke <strong>seluruh Indonesia</strong> (Surabaya, Sidoarjo, Jawa Timur, Jakarta, Kalimantan, Sumatera, Sulawesi, hingga Indonesia Timur).</p>";
 
-                Service::create([
+                $svcPayload = array_intersect_key([
                     'service_category_id' => $cat->id,
                     'name'                => $name,
                     'slug'                => $slug,
@@ -195,10 +222,10 @@ class PjeProductSeeder extends Seeder
                     'is_active'           => true,
                     'show_in_catalog'     => true,
                     'rating'              => 5.0,
-                    'sold_count'          => 1200 + ($order * 45),
-                    'meta_title'          => "{$name} Grosir & Satuan | PT Borneo Iban Jaya Perkasa",
+                    'sold_count'          => (string) (1200 + ($order * 45)),
+                    'meta_title'          => Str::limit("{$name} Grosir & Satuan | PT Borneo Iban Jaya Perkasa", 250, ''),
                     'meta_desc'           => Str::limit("{$name} berkualitas dari PT Borneo Iban Jaya Perkasa Sidoarjo. Melayani pembelian grosir & satuan, siap kirim ke seluruh Indonesia.", 155),
-                    'meta_keywords'       => "{$name}, {$item['aliases']}, grosir {$name}, satuan {$name}, pt borneo iban jaya perkasa, sidoarjo, seluruh indonesia",
+                    'meta_keywords'       => Str::limit("{$name}, {$item['aliases']}, grosir {$name}, satuan {$name}, pt borneo iban jaya perkasa, sidoarjo, seluruh indonesia", 250, ''),
                     'search_aliases'      => $item['aliases'],
                     'specifications'      => [
                         'Produsen'         => 'PT Borneo Iban Jaya Perkasa',
@@ -221,20 +248,23 @@ class PjeProductSeeder extends Seeder
                             'answer'   => "Silakan hubungi kami via WhatsApp di 0812-5989-6884, telepon (031) 8559-7449, atau email pt.borneoibanjayaperkasa@gmail.com.",
                         ],
                     ],
-                ]);
+                ], array_flip($serviceCols));
+
+                Service::create($svcPayload);
             }
         }
 
         foreach ($jasaCats as $catData) {
-            $cat = ServiceCategory::create([
+            $catPayload = array_intersect_key([
                 'parent_id'     => $jasaParent->id,
                 'name'          => $catData['name'],
                 'slug'          => $catData['slug'],
                 'description'   => $catData['description'],
                 'meta_title'    => $catData['name'] . ' | PT Borneo Iban Jaya Perkasa',
                 'meta_desc'     => Str::limit($catData['description'], 155),
-                'meta_keywords' => $catData['keywords'],
-            ]);
+                'meta_keywords' => Str::limit($catData['keywords'], 250, ''),
+            ], array_flip($catCols));
+            $cat = ServiceCategory::create($catPayload);
 
             foreach ($catData['items'] as $item) {
                 $name = $item['name'];
@@ -242,7 +272,7 @@ class PjeProductSeeder extends Seeder
                 $desc = "<p><strong>{$name}</strong> merupakan layanan fabrikasi dan pemrosesan logam profesional dari <strong>PT Borneo Iban Jaya Perkasa</strong> (Waru, Sidoarjo, berpengalaman sejak 2007).</p>"
                       . "<p>Kami melayani pengerjaan <strong>{$name}</strong> untuk kebutuhan kontraktor industri, manufaktur, konstruksi, maupun pesanan custom dari klien di <strong>seluruh Indonesia</strong> dengan hasil presisi dan harga terbaik.</p>";
 
-                Service::create([
+                $svcPayload = array_intersect_key([
                     'service_category_id' => $cat->id,
                     'name'                => $name,
                     'slug'                => $slug,
@@ -252,10 +282,10 @@ class PjeProductSeeder extends Seeder
                     'is_active'           => true,
                     'show_in_catalog'     => true,
                     'rating'              => 5.0,
-                    'sold_count'          => 1100 + ($order * 40),
-                    'meta_title'          => "{$name} Sidoarjo & Seluruh Indonesia | PT BIJP",
+                    'sold_count'          => (string) (1100 + ($order * 40)),
+                    'meta_title'          => Str::limit("{$name} Sidoarjo & Seluruh Indonesia | PT BIJP", 250, ''),
                     'meta_desc'           => Str::limit("{$name} presisi oleh PT Borneo Iban Jaya Perkasa Waru Sidoarjo. Melayani kontrak industri & custom untuk seluruh Indonesia.", 155),
-                    'meta_keywords'       => "{$name}, {$item['aliases']}, fabrikasi logam sidoarjo, seluruh indonesia, pt borneo iban jaya perkasa",
+                    'meta_keywords'       => Str::limit("{$name}, {$item['aliases']}, fabrikasi logam sidoarjo, seluruh indonesia, pt borneo iban jaya perkasa", 250, ''),
                     'search_aliases'      => $item['aliases'],
                     'specifications'      => [
                         'Penyedia Jasa'    => 'PT Borneo Iban Jaya Perkasa',
@@ -274,7 +304,9 @@ class PjeProductSeeder extends Seeder
                             'answer'   => "Workshop kami berada di Jim Ngingas Selatan RT 2 RW 1 Nomor 29, Waru, Sidoarjo, Jawa Timur, dan melayani pengerjaan serta pengiriman hasil fabrikasi ke seluruh Indonesia.",
                         ],
                     ],
-                ]);
+                ], array_flip($serviceCols));
+
+                Service::create($svcPayload);
             }
         }
 

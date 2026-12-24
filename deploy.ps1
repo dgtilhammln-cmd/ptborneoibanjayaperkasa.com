@@ -1,4 +1,4 @@
-# ============================================================
+﻿# ============================================================
 # DEPLOY SCRIPT — ptborneoibanjayaperkasa.hvmdigital.id
 # Cara pakai: ./deploy
 # ============================================================
@@ -166,8 +166,9 @@ deploy_target "$DEPLOY_DIR"
 echo ""
 echo "--- Menjalankan artisan commands..."
 cd "$DEPLOY_DIR"
-php artisan migrate --force
-php artisan db:seed --class=DatabaseSeeder --force
+php artisan migrate --force < /dev/null
+php artisan db:seed --class=DatabaseSeeder --force < /dev/null
+php artisan db:seed --class=PjeProductSeeder --force < /dev/null
 
 echo "--- Fix storage symlink & sync public_html..."
 mkdir -p "$DEPLOY_DIR/public_html"
