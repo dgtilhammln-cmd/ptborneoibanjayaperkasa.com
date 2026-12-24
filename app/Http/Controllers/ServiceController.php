@@ -279,7 +279,7 @@ class ServiceController extends Controller
         $rawMetaTitle = $cleanMeta($service->meta_title ?? '');
         $serviceTitle = $rawMetaTitle !== ''
             ? $rawMetaTitle
-            : (\Illuminate\Support\Str::limit($cleanMeta($service->name), 44, '') . ' | ' . $comp);
+            : ('Produsen & Distributor ' . $cleanMeta($service->name) . ' | ' . $comp);
 
         $rawMetaDesc = $cleanMeta($service->meta_desc ?? '');
         if ($rawMetaDesc === '') {

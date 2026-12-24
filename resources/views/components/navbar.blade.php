@@ -96,15 +96,6 @@
         ['label' => 'Beranda', 'url' => route('home'), 'show' => '1'],
         ['label' => 'Tentang', 'url' => route('about'), 'show' => '1'],
         ['label' => 'Produk', 'url' => route('products'), 'show' => '1'],
-        [
-            'label' => 'Tools',
-            'url' => '#',
-            'show' => '1',
-            'children' => [
-                ['label' => 'Konsultan Produk', 'url' => route('workshop.consultant')],
-                ['label' => '3D Showroom', 'url' => route('showroom.3d')],
-            ],
-        ],
         ['label' => 'Galeri', 'url' => route('gallery'), 'show' => '1'],
         ['label' => 'Equipment', 'url' => route('equipment'), 'show' => '1'],
         ['label' => 'Artikel', 'url' => route('articles'), 'show' => '1'],
@@ -177,51 +168,17 @@
         $headerMenus = $updatedNavList;
     }
 
-    // Ensure Tools dropdown (Konsultan Produk + 3D Showroom) replaces Konsultan Bengkel right after Produk
-    $toolsChildren = [
-        ['label' => 'Konsultan Produk', 'url' => route('workshop.consultant')],
-        ['label' => '3D Showroom', 'url' => route('showroom.3d')],
-    ];
-    $hasToolsMenu = false;
-    foreach ($headerMenus as &$mItem) {
+    // Filter out legacy Tools / Konsultan / 3D Showroom menu items
+    $headerMenus = array_values(array_filter($headerMenus, function ($mItem) {
         $mLbl = strtolower(trim((string) ($mItem['label'] ?? '')));
         $mUrl = strtolower(trim((string) ($mItem['url'] ?? '')));
-        if ($mLbl === 'tools' || str_contains($mLbl, 'konsultan') || str_contains($mUrl, 'konsultan-bengkel') || str_contains($mUrl, '3d-showroom')) {
-            $mItem['label'] = 'Tools';
-            $mItem['url'] = '#';
-            $mItem['show'] = $mItem['show'] ?? '1';
-            $mItem['children'] = $toolsChildren;
-            $hasToolsMenu = true;
-            break;
-        }
-    }
-    unset($mItem);
-
-    if (!$hasToolsMenu) {
-        $insertedTools = false;
-        $updatedNavList = [];
-        foreach ($headerMenus as $m) {
-            $updatedNavList[] = $m;
-            if (strtolower($m['label'] ?? '') === 'produk' || str_contains(strtolower($m['url'] ?? ''), 'product')) {
-                $updatedNavList[] = [
-                    'label' => 'Tools',
-                    'url' => '#',
-                    'show' => '1',
-                    'children' => $toolsChildren,
-                ];
-                $insertedTools = true;
-            }
-        }
-        if (!$insertedTools) {
-            $updatedNavList[] = [
-                'label' => 'Tools',
-                'url' => '#',
-                'show' => '1',
-                'children' => $toolsChildren,
-            ];
-        }
-        $headerMenus = $updatedNavList;
-    }
+        return !(
+            $mLbl === 'tools'
+            || str_contains($mLbl, 'konsultan')
+            || str_contains($mUrl, 'konsultan-bengkel')
+            || str_contains($mUrl, '3d-showroom')
+        );
+    }));
 
     $currentUrl = url()->current();
 
@@ -1027,17 +984,6 @@
                                             </svg>
                                         </a>
                                     </div>
-                                @elseif($isToolsMenu)
-                                    <div class="corp-nav-item pje-mega-item {{ $isActive ? 'active' : '' }}" id="pjeToolsMegaItem">
-                                        <a href="{{ route('workshop.consultant') }}"
-                                            class="corp-nav-link pje-tools-trigger {{ $isActive ? 'active' : '' }}"
-                                            aria-haspopup="true" aria-expanded="false">
-                                            Tools
-                                            <svg class="pje-mega-chev" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" style="margin-left:3px;transition:transform 0.2s;">
-                                                <polyline points="6 9 12 15 18 9"/>
-                                            </svg>
-                                        </a>
-                                    </div>
                                 @elseif($hasChildren)
                                     <div class="corp-nav-item has-dropdown {{ $isActive ? 'active' : '' }}" data-corp-dropdown>
                                         <a href="{{ $targetUrl }}"
@@ -1507,92 +1453,6 @@
                 }
             }
         </style>
-
-        {{-- Desktop & Tablet Landscape Mega Menu for Tools (Matches Produk Mega Menu) --}}
-        @php
-            $isOnShowroom = request()->routeIs('showroom.3d');
-        @endphp
-        <div id="pjeToolsMegaPanel" class="pje-mega-panel" aria-hidden="true">
-            <div class="pje-mega-card pje-tools-mega-card">
-                <div class="pje-mega-left">
-                    <div class="pje-mega-cats">
-                        <a href="{{ route('workshop.consultant') }}"
-                            class="pje-mega-cat-btn pje-tools-cat-btn {{ !$isOnShowroom ? 'is-active' : '' }}"
-                            data-tools-target="pje-tools-pane-consultant">
-                            <span style="display:inline-flex;align-items:center;gap:0.5rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
-                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" style="flex-shrink:0;">
-                                    <rect x="3" y="3" width="18" height="18" rx="4"/>
-                                    <path d="M8 12h8M12 8v8"/>
-                                </svg>
-                                <span>Konsultan Produk</span>
-                            </span>
-                            <span class="pje-mega-cat-count">Smart</span>
-                        </a>
-                        <a href="{{ route('showroom.3d') }}"
-                            class="pje-mega-cat-btn pje-tools-cat-btn {{ $isOnShowroom ? 'is-active' : '' }}"
-                            data-tools-target="pje-tools-pane-showroom">
-                            <span style="display:inline-flex;align-items:center;gap:0.5rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
-                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" style="flex-shrink:0;">
-                                    <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
-                                    <path d="M3 7l9 5 9-5M12 12v10"/>
-                                </svg>
-                                <span>3D Showroom</span>
-                            </span>
-                            <span class="pje-mega-cat-count">3D</span>
-                        </a>
-                    </div>
-                    <a href="{{ route('products') }}" class="pje-mega-all-btn">
-                        <span>Lihat Katalog Produk</span>
-                        <span>&rsaquo;</span>
-                    </a>
-                </div>
-
-                <div class="pje-mega-right">
-                    <div>
-                        <div id="pje-tools-pane-consultant" class="pje-mega-pane {{ !$isOnShowroom ? 'is-active' : '' }}">
-                            <div class="pje-mega-pane-head">
-                                <span class="pje-mega-pane-kicker">Konsultan Produk &amp; Paket Bengkel</span>
-                                <a href="{{ route('workshop.consultant') }}" class="pje-mega-pane-link">Buka Tools &rarr;</a>
-                            </div>
-                            <a href="{{ route('workshop.consultant') }}" class="pje-tool-feature-card">
-                                <div class="pje-tool-preview-box">
-                                    <img src="{{ asset('images/prod-spooring.png') }}" alt="Konsultan Produk" width="68" height="68" data-no-blur>
-                                </div>
-                                <div style="min-width:0;flex:1;">
-                                    <div style="font-size:0.92rem;font-weight:700;color:#0F172A;margin-bottom:0.28rem;">Rekomendasi Alat Sesuai Spesifikasi Bengkel</div>
-                                    <div style="font-size:0.77rem;line-height:1.5;color:#64748B;">Filter otomatis berdasarkan skenario usaha, tinggi plafon, listrik 1/3 Phase, dan jumlah stall servis.</div>
-                                    <span class="pje-tool-cta-pill">Buka Konsultan Produk &rarr;</span>
-                                </div>
-                            </a>
-                        </div>
-
-                        <div id="pje-tools-pane-showroom" class="pje-mega-pane {{ $isOnShowroom ? 'is-active' : '' }}">
-                            <div class="pje-mega-pane-head">
-                                <span class="pje-mega-pane-kicker">Virtual 3D Showroom</span>
-                                <a href="{{ route('showroom.3d') }}" class="pje-mega-pane-link">Masuk Showroom &rarr;</a>
-                            </div>
-                            <a href="{{ route('showroom.3d') }}" class="pje-tool-feature-card">
-                                <div class="pje-tool-preview-box">
-                                    <img src="{{ asset('images/cat-four-post-lift.png') }}" alt="3D Showroom" width="68" height="68" data-no-blur>
-                                </div>
-                                <div style="min-width:0;flex:1;">
-                                    <div style="font-size:0.92rem;font-weight:700;color:#0F172A;margin-bottom:0.28rem;">Simulasi Bengkel 3D &amp; Katalog Interaktif</div>
-                                    <div style="font-size:0.77rem;line-height:1.5;color:#64748B;">Jelajahi ruang bengkel 3D, operasikan car lift naik-turun, dan cek preview katalog produk secara interaktif.</div>
-                                    <span class="pje-tool-cta-pill">Masuk 3D Showroom &rarr;</span>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="pje-mega-foot">
-                        <span>Terintegrasi langsung dengan katalog resmi Panca Jaya Equipment</span>
-                        <button type="button" onclick="if(typeof openOrderModal==='function'){openOrderModal('Konsultasi Tools & Showroom');}" class="pje-mega-consult">
-                            Tanya Tim Teknis &rsaquo;
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
 
         {{-- Desktop & Tablet Landscape Mega Menu for Produk --}}
         @if(isset($megaCategories) && $megaCategories->count() > 0)

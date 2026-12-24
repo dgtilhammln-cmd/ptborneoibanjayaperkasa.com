@@ -994,7 +994,19 @@
                     @php
                         $specRows = [];
                         if (is_array($service->specifications) && count($service->specifications) > 0) {
-                            $specRows = $service->specifications;
+                            foreach ($service->specifications as $sKey => $sVal) {
+                                if (is_array($sVal) && (isset($sVal['key']) || isset($sVal['value']))) {
+                                    $specRows[] = [
+                                        'key'   => (string) ($sVal['key'] ?? ''),
+                                        'value' => (string) ($sVal['value'] ?? ''),
+                                    ];
+                                } elseif (is_string($sKey) && !is_array($sVal)) {
+                                    $specRows[] = [
+                                        'key'   => $sKey,
+                                        'value' => (string) $sVal,
+                                    ];
+                                }
+                            }
                         } else {
                             // Extract real SPECIFICATION (Key : Value) and FEATURE bullets directly from description
                             $rawDesc = (string) ($service->description ?? '');
@@ -1091,7 +1103,7 @@
                         @foreach($faqs as $f)
                             <details class="sh-faq-item">
                                 <summary class="sh-faq-q">
-                                    <span>{{ $f['q'] ?? '' }}</span>
+                                    <span>{{ $f['q'] ?? ($f['question'] ?? '') }}</span>
                                     <span class="sh-faq-chevron" aria-hidden="true">
                                         <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"
                                             viewBox="0 0 24 24">
@@ -1099,7 +1111,7 @@
                                         </svg>
                                     </span>
                                 </summary>
-                                <div class="sh-faq-a">{{ $f['a'] ?? '' }}</div>
+                                <div class="sh-faq-a">{{ $f['a'] ?? ($f['answer'] ?? '') }}</div>
                             </details>
                         @endforeach
                     </div>
