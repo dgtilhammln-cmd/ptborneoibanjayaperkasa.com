@@ -3,7 +3,7 @@
         $q = $item['question'] ?? ($item['q'] ?? '');
         $a = $item['answer'] ?? ($item['a'] ?? '');
         return !empty($q) && !empty($a);
-    })->values();
+    })->take(3)->values();
     $isEmbedded = !empty($embedded);
 @endphp
 
@@ -26,7 +26,7 @@
             }
             .bijp-faq-left {
                 background: linear-gradient(175deg, rgba(7, 23, 66, 0.96) 0%, rgba(13, 45, 125, 0.97) 55%, rgba(22, 68, 184, 1) 100%);
-                padding: 2.25rem 2.75rem 2.75rem;
+                padding: 1.75rem 2.25rem 2rem;
                 display: flex;
                 flex-direction: column;
                 justify-content: space-between;
@@ -43,26 +43,26 @@
                 font-weight: 500;
                 letter-spacing: 0.04em;
                 color: rgba(191, 219, 254, 0.72);
-                margin-bottom: 2.5rem;
+                margin-bottom: 1.5rem;
             }
             .bijp-faq-center-wrap {
-                max-width: 440px;
+                max-width: 420px;
                 margin: auto 0;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
             }
             .bijp-faq-headline {
-                font-size: clamp(1.65rem, 3vw, 2.45rem);
+                font-size: clamp(1.5rem, 2.7vw, 2.15rem);
                 font-weight: 500;
-                line-height: 1.18;
+                line-height: 1.2;
                 letter-spacing: -0.02em;
                 color: #FFFFFF;
-                margin: 0 0 2.25rem;
+                margin: 0 0 1.5rem;
             }
             .bijp-faq-gear-wrap {
-                width: clamp(150px, 18vw, 210px);
-                margin: 0 auto 2.25rem;
+                width: clamp(110px, 14vw, 155px);
+                margin: 0 auto 1.5rem;
             }
             .bijp-faq-gear-wrap img {
                 width: 100%;
@@ -86,7 +86,7 @@
                 font-weight: 500;
                 letter-spacing: 0.04em;
                 color: rgba(191, 219, 254, 0.62);
-                margin-top: 2.5rem;
+                margin-top: 1.5rem;
             }
             .bijp-faq-right {
                 background: #111318;

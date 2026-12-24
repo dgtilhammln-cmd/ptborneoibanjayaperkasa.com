@@ -117,36 +117,21 @@ class SeoSeeder extends Seeder
             Setting::set($key, $val, 'text', 'seo');
         }
 
-        // 4. AEO FAQ Schema
+        // 4. AEO FAQ Schema (3 FAQ ringkas & padat)
         $faqs = [
             [
-                'question' => 'Produk apa saja yang diproduksi dan dijual oleh PT Borneo Iban Jaya Perkasa?',
-                'answer'   => 'Kami memproduksi dan menjual komponen kontrak industri (Seal Spacer, Long Screw, Panggangan), komponen otomotif & motor (Pangkon Plat Nomor Mobil, Pedal Rem Belakang, Footstep Penumpang, Kunci Busi 2-Tak Honda), perkakas & alat tajam (Parang, Kapak, Tojok/Tombak, Lot Tukang Bandul), part pagar/pintu besi, engsel bubut as, klem gala, bracket TV & AC, serta part sound system (Grill Speaker, Terminal Salon).',
+                'question' => 'Bisa beli grosir maupun satuan?',
+                'answer'   => 'Ya, kami melayani pembelian satuan, grosir partai besar, serta produksi kontrak industri dengan pengiriman ke seluruh Indonesia.',
                 'show'     => '1',
             ],
             [
-                'question' => 'Apakah produk bisa dipesan secara grosir maupun satuan?',
-                'answer'   => 'Ya, PT Borneo Iban Jaya Perkasa melayani pembelian produk baik dalam jumlah satuan maupun grosir/partai besar serta pengadaan berbasis surat kontrak dengan harga kompetitif.',
+                'question' => 'Jasa fabrikasi apa saja yang tersedia?',
+                'answer'   => 'Tersedia jasa potong, plong (punching), tekuk (bending), swaging/tiruskan pipa, serta pesanan produk custom sesuai gambar kerja.',
                 'show'     => '1',
             ],
             [
-                'question' => 'Apakah PT Borneo Iban Jaya Perkasa menerima pesanan produk custom?',
-                'answer'   => 'Ya. Kami menerima berbagai pesanan produk custom berbahan logam sesuai syarat dan ketentuan serta gambar kerja, dengan komitmen kualitas dan ketepatan ukuran.',
-                'show'     => '1',
-            ],
-            [
-                'question' => 'Jasa fabrikasi dan pemrosesan logam apa saja yang tersedia?',
-                'answer'   => 'Kami menyediakan layanan jasa fabrikasi logam terpadu meliputi jasa potong material logam, jasa plong (punching), jasa tekuk (bending), serta jasa swaging / tiruskan pipa.',
-                'show'     => '1',
-            ],
-            [
-                'question' => 'Apakah PT Borneo Iban Jaya Perkasa memiliki legalitas resmi dan melayani seluruh Indonesia?',
-                'answer'   => 'Ya, kami berbadan hukum resmi dengan Akta Notaris No. 03 (09 September 2019), SK Kemenkumham AHU-0045445.AH.01.01 Tahun 2019, NPWP 92.781.045.7-643.000, dan NIB 9120206942602. Berlokasi di Jl. Ngingas Selatan No.31, Ngingas, Kec. Waru, Kabupaten Sidoarjo, Jawa Timur 61256, kami siap mengirim ke seluruh Indonesia.',
-                'show'     => '1',
-            ],
-            [
-                'question' => 'Bagaimana cara konsultasi atau meminta penawaran harga?',
-                'answer'   => 'Silakan hubungi tim kami melalui WhatsApp 0812-5989-6884, telepon (031) 8559-7449, email pt.borneoibanjayaperkasa@gmail.com, atau kunjungi Halaman Kontak kami.',
+                'question' => 'Bagaimana cara konsultasi & pemesanan?',
+                'answer'   => 'Hubungi WhatsApp 0812-5989-6884, telepon (031) 8559-7449, atau kunjungi Jl. Ngingas Selatan No.31, Waru, Sidoarjo.',
                 'show'     => '1',
             ],
         ];
