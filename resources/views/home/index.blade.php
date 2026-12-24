@@ -4007,10 +4007,6 @@
         @include('components.keunggulan')
     @endif
 
-    @if(($settings['section_show_aplikasi'] ?? '1') === '1')
-        @include('components.aplikasi')
-    @endif
-
     @include('components.layanan')
 
 
@@ -4836,37 +4832,28 @@
                                 <path d="M18 6L6 18M6 6l12 12"/>
                             </svg>
                         </button>
-                        <img src="{{ asset('images/pje-office-hq.jpg') }}" alt="Kantor PT Borneo Iban Jaya Perkasa Sidoarjo" class="pje-hq-card-img" loading="lazy">
+                        <img src="{{ asset('images/bijp-office-hq.jpg') }}" alt="PT Borneo Iban Jaya Perkasa Sidoarjo" class="pje-hq-card-img" loading="lazy">
                         <div class="pje-hq-card-body">
                             <h4 class="pje-hq-card-title">PT Borneo Iban Jaya Perkasa</h4>
-                            <div class="pje-hq-rating" aria-label="Rating Google 4.6 dari 5">
+                            <div class="pje-hq-rating" aria-label="Rating Google 5.0 dari 5">
                                 <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
                                     <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
                                     <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
                                     <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
                                     <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
                                 </svg>
-                                <span class="pje-hq-rating-score">4.6</span>
+                                <span class="pje-hq-rating-score">5.0</span>
                                 <span class="pje-hq-rating-stars" aria-hidden="true">
-                                    @for ($i = 0; $i < 4; $i++)
+                                    @for ($i = 0; $i < 5; $i++)
                                         <svg width="11" height="11" viewBox="0 0 20 20" fill="#F59E0B"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.17c.969 0 1.371 1.24.588 1.81l-3.374 2.452a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.374-2.451a1 1 0 00-1.175 0l-3.374 2.451c-.784.57-1.838-.196-1.539-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.05 9.394c-.783-.57-.38-1.81.588-1.81h4.17a1 1 0 00.95-.69l1.286-3.967z"/></svg>
                                     @endfor
-                                    <svg width="11" height="11" viewBox="0 0 20 20">
-                                        <defs>
-                                            <linearGradient id="pjeStar46">
-                                                <stop offset="60%" stop-color="#F59E0B"/>
-                                                <stop offset="60%" stop-color="#E2E8F0"/>
-                                            </linearGradient>
-                                        </defs>
-                                        <path fill="url(#pjeStar46)" d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.17c.969 0 1.371 1.24.588 1.81l-3.374 2.452a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.374-2.451a1 1 0 00-1.175 0l-3.374 2.451c-.784.57-1.838-.196-1.539-1.118l1.287-3.966a1 1 0 00-.364-1.118L2.05 9.394c-.783-.57-.38-1.81.588-1.81h4.17a1 1 0 00.95-.69l1.286-3.967z"/>
-                                    </svg>
                                 </span>
                                 <span class="pje-hq-rating-label">Google</span>
                             </div>
                             <p class="pje-hq-card-addr">
-                                {{ $settings['address'] ?? 'Jim Ngingas Selatan RT 2 RW 1 Nomor 29, Waru, Sidoarjo, Jawa Timur' }}
+                                {{ $settings['address'] ?? 'Jl. Ngingas Selatan No.31, Ngingas, Kec. Waru, Kabupaten Sidoarjo, Jawa Timur 61256' }}
                             </p>
-                            <a href="https://maps.google.com/maps?ll=-7.255963,112.749588&z=17&t=m&hl=id&gl=US&mapclient=embed&q=7%C2%B015%2721.5%22S%20112%C2%B044%2758.5%22E%20-7.255963%2C%20112.749588@-7.255962599999999,112.7495876"
+                            <a href="https://maps.app.goo.gl/u5rqwb9sovjyFbzj6"
                                target="_blank" rel="noopener noreferrer" class="pje-hq-maps-btn">
                                 <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />

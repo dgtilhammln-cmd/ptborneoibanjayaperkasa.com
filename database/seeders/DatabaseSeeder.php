@@ -98,9 +98,9 @@ class DatabaseSeeder extends Seeder
             ['key'=>'contact_email',      'value'=>'pt.borneoibanjayaperkasa@gmail.com',                       'type'=>'text','group'=>'contact','label'=>'Contact Email'],
             ['key'=>'company_email',      'value'=>'pt.borneoibanjayaperkasa@gmail.com',                       'type'=>'text','group'=>'contact','label'=>'Company Email'],
             ['key'=>'header_topbar_email','value'=>'pt.borneoibanjayaperkasa@gmail.com',                       'type'=>'text','group'=>'header','label'=>'Topbar Email'],
-            ['key'=>'address',            'value'=>'Jim Ngingas Selatan RT 2 RW 1 Nomor 29, Waru, Sidoarjo, Jawa Timur', 'type'=>'text','group'=>'contact','label'=>'Alamat'],
-            ['key'=>'company_address',    'value'=>'Ngingas Selatan No. 29, Waru, Sidoarjo.',                  'type'=>'text','group'=>'contact','label'=>'Company Address'],
-            ['key'=>'header_topbar_address','value'=>'Ngingas Selatan No. 29, Waru, Sidoarjo.',                'type'=>'text','group'=>'header','label'=>'Topbar Address'],
+            ['key'=>'address',            'value'=>'Jl. Ngingas Selatan No.31, Ngingas, Kec. Waru, Kabupaten Sidoarjo, Jawa Timur 61256', 'type'=>'text','group'=>'contact','label'=>'Alamat'],
+            ['key'=>'company_address',    'value'=>'Jl. Ngingas Selatan No.31, Waru, Sidoarjo 61256.',                           'type'=>'text','group'=>'contact','label'=>'Company Address'],
+            ['key'=>'header_topbar_address','value'=>'Jl. Ngingas Selatan No.31, Waru, Sidoarjo 61256.',                         'type'=>'text','group'=>'header','label'=>'Topbar Address'],
             // Footer
             ['key'=>'footer_desc',        'value'=>'Perusahaan kontraktor industri, perdagangan, dan jasa fabrikasi logam terpercaya asal Sidoarjo sejak 2007.','type'=>'text','group'=>'footer','label'=>'Footer Description'],
             ['key'=>'copyright',          'value'=>'© 2007-2026 PT Borneo Iban Jaya Perkasa. All rights reserved.','type'=>'text','group'=>'footer','label'=>'Copyright'],
@@ -188,7 +188,7 @@ class DatabaseSeeder extends Seeder
             ['key'=>'edukasi_c4_name',            'value'=>'Diagnostic & Tune-Up', 'type'=>'text','group'=>'section'],
             ['key'=>'edukasi_c4_role',            'value'=>'Workshop Equipment', 'type'=>'text','group'=>'section'],
             // Footer Overrides
-            ['key'=>'footer_contact_address',     'value'=>'Jim Ngingas Selatan RT 2 RW 1 Nomor 29, Waru, Sidoarjo, Jawa Timur', 'type'=>'text','group'=>'footer'],
+            ['key'=>'footer_contact_address',     'value'=>'Jl. Ngingas Selatan No.31, Ngingas, Kec. Waru, Kabupaten Sidoarjo, Jawa Timur 61256', 'type'=>'text','group'=>'footer'],
             ['key'=>'footer_contact_hours',       'value'=>"Senin - Jumat: 08:00 - 17:00 WIB\nSabtu: 08:00 - 15:00 WIB", 'type'=>'textarea','group'=>'footer'],
             ['key'=>'footer_brand_bio',           'value'=>'Perusahaan kontraktor industri, perdagangan, dan jasa fabrikasi logam terpercaya asal Sidoarjo sejak 2007.', 'type'=>'textarea','group'=>'footer'],
             ['key'=>'footer_col_1_title',         'value'=>'Tautan Penting', 'type'=>'text','group'=>'footer'],
@@ -199,7 +199,7 @@ class DatabaseSeeder extends Seeder
             ['key'=>'footer_bottom_bg',           'value'=>'#0084ff', 'type'=>'text','group'=>'footer'],
             ['key'=>'footer_bg_color',            'value'=>'#FFFFFF', 'type'=>'text','group'=>'footer'],
             ['key'=>'footer_copyright',           'value'=>'© 2007-2026 PT Borneo Iban Jaya Perkasa. All rights reserved.', 'type'=>'text','group'=>'footer'],
-            ['key'=>'maps_embed',                 'value'=>'https://www.google.com/maps?q=-7.2559626,112.7495876&hl=id&z=17&output=embed', 'type'=>'text','group'=>'footer'],
+            ['key'=>'maps_embed',                 'value'=>'https://www.google.com/maps?q=Jl.+Ngingas+Selatan+No.31,+Ngingas,+Kec.+Waru,+Kabupaten+Sidoarjo,+Jawa+Timur+61256&hl=id&z=17&output=embed', 'type'=>'text','group'=>'footer'],
         ];
         foreach ($settings as $s) {
             Setting::updateOrCreate(['key' => $s['key']], array_merge($s, ['created_at'=>now(),'updated_at'=>now()]));
