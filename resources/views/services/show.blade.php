@@ -778,9 +778,10 @@
         $imgs = [];
         $imgs[] = $service->image_url;
         if ($service->image) {
+            $rawImg = ltrim((string) $service->image, '/');
             $origUrl = str_starts_with((string) $service->image, 'http')
                 ? $service->image
-                : asset('storage/' . ltrim((string) $service->image, '/'));
+                : (str_starts_with($rawImg, 'images/') ? asset($rawImg) : asset('storage/' . $rawImg));
             if (!in_array($origUrl, $imgs)) {
                 $imgs[] = $origUrl;
             }

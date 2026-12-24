@@ -1,4 +1,4 @@
-# ============================================================
+﻿# ============================================================
 # DEPLOY SCRIPT — ptborneoibanjayaperkasa.hvmdigital.id
 # Cara pakai: ./deploy
 # ============================================================
@@ -195,7 +195,7 @@ rm -f "$DEPLOY_DIR/public/sitemap.xml" "$DEPLOY_DIR/public_html/sitemap.xml" "$D
 # Remove old Google Search Console HTML verification file
 rm -f "$DEPLOY_DIR/public_html/google2d6265e5f3ef15fd.html" 2>/dev/null || true
 echo "--- Copied robots.txt, llms.txt, favicon files to public_html!"
-rm -f "$DEPLOY_DIR/public_html/storage"
+rm -rf "$DEPLOY_DIR/public_html/storage"
 ln -s "$DEPLOY_DIR/storage/app/public" "$DEPLOY_DIR/public_html/storage"
 chmod -R 775 "$DEPLOY_DIR/storage" "$DEPLOY_DIR/bootstrap/cache"
 echo "--- Symlink storage & public_html OK!"

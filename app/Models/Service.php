@@ -131,9 +131,13 @@ class Service extends Model
             }
         }
         if ($this->image) {
-            return str_starts_with((string) $this->image, 'http')
-                ? $this->image
-                : asset('storage/' . ltrim((string) $this->image, '/'));
+            if (str_starts_with((string) $this->image, 'http')) {
+                return $this->image;
+            }
+            if (str_starts_with(ltrim((string) $this->image, '/'), 'images/')) {
+                return asset(ltrim((string) $this->image, '/'));
+            }
+            return asset('storage/' . ltrim((string) $this->image, '/'));
         }
         return asset('images/brand-default.svg');
     }
@@ -150,9 +154,13 @@ class Service extends Model
                 : asset('storage/' . ltrim((string) $this->og_image, '/'));
         }
         if ($this->image) {
-            return str_starts_with((string) $this->image, 'http')
-                ? $this->image
-                : asset('storage/' . ltrim((string) $this->image, '/'));
+            if (str_starts_with((string) $this->image, 'http')) {
+                return $this->image;
+            }
+            if (str_starts_with(ltrim((string) $this->image, '/'), 'images/')) {
+                return asset(ltrim((string) $this->image, '/'));
+            }
+            return asset('storage/' . ltrim((string) $this->image, '/'));
         }
         return $this->image_url;
     }
