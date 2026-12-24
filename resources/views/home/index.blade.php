@@ -2298,6 +2298,8 @@
 
     {{-- ════ ABOUT US SECTION END ════ --}}
 
+    @include('components.layanan')
+
     <style>
         /* ══ ABOUT SECTION INDUSTRIAL GEOMETRIC ══ */
         .mse-about-section * {
@@ -3695,9 +3697,6 @@
     @if(($settings['section_show_value'] ?? '1') === '1')
         @include('components.keunggulan')
     @endif
-
-    @include('components.layanan')
-
 
     {{-- ════ PREMIUM GALLERY & TESTIMONIALS CSS ════ --}}
     <style>
