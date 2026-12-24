@@ -33,7 +33,7 @@
             width: 100%;
             box-sizing: border-box;
             margin: 0 auto;
-            padding: 6.25rem 1.5rem 0.5rem;
+            padding: 105px 1.5rem 0.5rem !important;
             display: flex;
             align-items: center;
             flex-wrap: wrap;
