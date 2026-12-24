@@ -169,8 +169,8 @@
     {{-- Preloader: Animated WebP --}}
     <div id="cv-preloader">
         <div class="cv-preloader-op1">
-            <img src="{{ asset('images/pancajaya_loading.webp') }}?v={{ file_exists(public_path('images/pancajaya_loading.webp')) ? filemtime(public_path('images/pancajaya_loading.webp')) : '1' }}"
-                 alt="{{ $settings['company_name'] ?? 'Panca Jaya Equipment' }}"
+            <img src="{{ asset('images/gear_bird_loading.webp') }}?v={{ file_exists(public_path('images/gear_bird_loading.webp')) ? filemtime(public_path('images/gear_bird_loading.webp')) : '1' }}"
+                 alt="{{ $settings['company_name'] ?? 'PT Borneo Iban Jaya Perkasa' }}"
                  class="pj-loader-img"
                  loading="eager"
                  fetchpriority="high">
