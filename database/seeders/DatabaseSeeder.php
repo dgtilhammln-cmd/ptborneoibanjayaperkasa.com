@@ -223,7 +223,7 @@ class DatabaseSeeder extends Seeder
         $this->call(McpSeeder::class);
 
         // ── Testimonials (5 Testimoni PT Borneo Iban Jaya Perkasa) ───
-        Testimonial::truncate();
+        Testimonial::query()->delete();
         Testimonial::insert([
             [
                 'name'=>'Mitra Kontrak Industri',
