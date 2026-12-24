@@ -1823,9 +1823,9 @@
 
     {{-- ════ ABOUT US SECTION (50/50 SPLIT + 6 INTEGRATED CLICKABLE PRODUCT BOXES) ════ --}}
     @php
-        $aboutProducts = \App\Models\Service::active()->catalog()->whereNotNull('image')->ordered()->limit(6)->get();
+        $aboutProducts = \App\Models\Service::active()->catalog()->whereNotNull('image')->ordered()->limit(15)->get();
         if ($aboutProducts->count() < 6) {
-            $aboutProducts = \App\Models\Service::active()->catalog()->ordered()->limit(6)->get();
+            $aboutProducts = \App\Models\Service::active()->catalog()->ordered()->limit(15)->get();
         }
     @endphp
 
@@ -1910,12 +1910,27 @@
                     margin: 0 auto;
                     padding: 0 1.5rem;
                 }
+                .bijp-about-strip-shell {
+                    position: relative;
+                }
                 .bijp-about-strip {
-                    display: grid;
-                    grid-template-columns: repeat(6, minmax(0, 1fr));
+                    display: flex;
                     gap: 0.95rem;
+                    overflow-x: auto;
+                    scroll-snap-type: x mandatory;
+                    scroll-behavior: smooth;
+                    -webkit-overflow-scrolling: touch;
+                    scrollbar-width: none;
+                    touch-action: pan-x;
+                    cursor: grab;
+                    user-select: none;
+                }
+                .bijp-about-strip::-webkit-scrollbar {
+                    display: none;
                 }
                 .bijp-about-prod-box {
+                    flex: 0 0 calc((100% - (5 * 0.95rem)) / 6);
+                    scroll-snap-align: start;
                     position: relative;
                     aspect-ratio: 1 / 1;
                     background: #FFFFFF;
@@ -1926,6 +1941,37 @@
                     text-decoration: none;
                     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
                     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+                }
+                .bijp-about-nav {
+                    position: absolute;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    z-index: 6;
+                    width: 38px;
+                    height: 38px;
+                    border-radius: 50%;
+                    border: 1px solid rgba(255, 255, 255, 0.35);
+                    background: rgba(11, 20, 48, 0.85);
+                    backdrop-filter: blur(8px);
+                    -webkit-backdrop-filter: blur(8px);
+                    color: #FFFFFF;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    cursor: pointer;
+                    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+                    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+                }
+                .bijp-about-nav:hover {
+                    background: #1D4ED8;
+                    border-color: #93C5FD;
+                    transform: translateY(-50%) scale(1.06);
+                }
+                .bijp-about-prev {
+                    left: -14px;
+                }
+                .bijp-about-next {
+                    right: -14px;
                 }
                 .bijp-about-prod-box:hover {
                     transform: translateY(-4px);
@@ -1973,9 +2019,11 @@
                         padding: 0 1.5rem 2.5rem;
                         background: #0C205C;
                     }
-                    .bijp-about-strip {
-                        grid-template-columns: repeat(3, minmax(0, 1fr));
+                    .bijp-about-prod-box {
+                        flex: 0 0 calc((100% - (2 * 0.95rem)) / 3);
                     }
+                    .bijp-about-prev { left: -8px; }
+                    .bijp-about-next { right: -8px; }
                 }
                 @media (max-width: 640px) {
                     .bijp-about-left {
@@ -1988,9 +2036,17 @@
                         padding: 0 1.25rem 2.25rem;
                     }
                     .bijp-about-strip {
-                        grid-template-columns: repeat(2, minmax(0, 1fr));
                         gap: 0.75rem;
                     }
+                    .bijp-about-prod-box {
+                        flex: 0 0 calc((100% - 0.75rem) / 2);
+                    }
+                    .bijp-about-nav {
+                        width: 32px;
+                        height: 32px;
+                    }
+                    .bijp-about-prev { left: -6px; }
+                    .bijp-about-next { right: -6px; }
                 }
             </style>
 
@@ -2031,15 +2087,74 @@
 
             @if($aboutProducts->count() > 0)
                 <div class="bijp-about-strip-wrap" data-aos="fade-up">
-                    <div class="bijp-about-strip">
-                        @foreach($aboutProducts as $ap)
-                            <a href="{{ $ap->detail_url }}" class="bijp-about-prod-box" title="{{ $ap->name }}">
-                                <img src="{{ $ap->image_url }}" alt="{{ $ap->alt_text }}" loading="lazy">
-                                <span class="bijp-about-prod-cap">{{ $ap->name }}</span>
-                            </a>
-                        @endforeach
+                    <div class="bijp-about-strip-shell">
+                        <button type="button" class="bijp-about-nav bijp-about-prev" id="bijpAboutPrev" aria-label="Produk Sebelumnya">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                        </button>
+                        <div class="bijp-about-strip" id="bijpAboutStrip">
+                            @foreach($aboutProducts as $ap)
+                                <a href="{{ $ap->detail_url }}" class="bijp-about-prod-box" title="{{ $ap->name }}" draggable="false">
+                                    <img src="{{ $ap->image_url }}" alt="{{ $ap->alt_text }}" loading="lazy" draggable="false">
+                                    <span class="bijp-about-prod-cap">{{ $ap->name }}</span>
+                                </a>
+                            @endforeach
+                        </div>
+                        <button type="button" class="bijp-about-nav bijp-about-next" id="bijpAboutNext" aria-label="Produk Berikutnya">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                        </button>
                     </div>
                 </div>
+                <script>
+                    (function() {
+                        var strip = document.getElementById('bijpAboutStrip');
+                        var prev = document.getElementById('bijpAboutPrev');
+                        var next = document.getElementById('bijpAboutNext');
+                        if (!strip) return;
+
+                        function getStep() {
+                            var card = strip.querySelector('.bijp-about-prod-box');
+                            return card ? (card.offsetWidth + 15) * 2 : 360;
+                        }
+                        if (prev) prev.addEventListener('click', function() {
+                            strip.scrollBy({ left: -getStep(), behavior: 'smooth' });
+                        });
+                        if (next) next.addEventListener('click', function() {
+                            strip.scrollBy({ left: getStep(), behavior: 'smooth' });
+                        });
+
+                        var isDown = false, startX = 0, startScroll = 0, isDragged = false;
+                        strip.addEventListener('mousedown', function(e) {
+                            isDown = true;
+                            isDragged = false;
+                            startX = e.pageX - strip.offsetLeft;
+                            startScroll = strip.scrollLeft;
+                            strip.style.cursor = 'grabbing';
+                            strip.style.scrollSnapType = 'none';
+                        });
+                        window.addEventListener('mouseup', function() {
+                            if (!isDown) return;
+                            isDown = false;
+                            strip.style.cursor = 'grab';
+                            strip.style.scrollSnapType = '';
+                            setTimeout(function() { isDragged = false; }, 60);
+                        });
+                        strip.addEventListener('mousemove', function(e) {
+                            if (!isDown) return;
+                            var x = e.pageX - strip.offsetLeft;
+                            var walk = x - startX;
+                            if (Math.abs(walk) > 6) {
+                                isDragged = true;
+                                e.preventDefault();
+                                strip.scrollLeft = startScroll - walk;
+                            }
+                        });
+                        strip.querySelectorAll('a').forEach(function(link) {
+                            link.addEventListener('click', function(e) {
+                                if (isDragged) e.preventDefault();
+                            });
+                        });
+                    })();
+                </script>
             @endif
         </section>
     @endif
