@@ -241,8 +241,8 @@
         </div>
 
         <div class="bijp-layanan-visual" aria-hidden="true">
-            @if(file_exists(public_path('images/layanan-3d-metal.png')))
-                <img src="{{ asset('images/layanan-3d-metal.png') }}" alt="" loading="lazy">
+            @if(file_exists(public_path('images/layanan-3d-metal.webp')))
+                <img src="{{ asset('images/layanan-3d-metal.webp') }}?v={{ filemtime(public_path('images/layanan-3d-metal.webp')) }}" alt="Komponen Logam & Jasa Fabrikasi Presisi PT Borneo Iban Jaya Perkasa" loading="lazy">
             @else
                 <svg viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg"
                     style="width:100%;height:auto;display:block;opacity:0.88;">

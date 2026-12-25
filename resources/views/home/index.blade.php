@@ -1437,7 +1437,8 @@
                 z-index: 4;
                 display: flex;
                 flex-direction: column;
-                justify-content: space-between;
+                justify-content: center;
+                gap: 1.45rem;
                 padding: 0.25rem 0;
             }
 
@@ -1473,8 +1474,8 @@
                 position: relative;
                 z-index: 5;
                 margin-right: -13.5rem;
-                margin-bottom: 1.25rem;
-                font-weight: 400;
+                margin-bottom: 0;
+                font-weight: 700;
             }
 
             .bijp-bento-h-line {
@@ -1482,12 +1483,12 @@
                 align-items: center;
                 gap: 0.65rem;
                 background: #F2F5F8;
-                padding: 0.08rem 1.35rem 0.16rem 0;
+                padding: 0.08rem 1.35rem 0.14rem 0;
                 border-radius: 0 20px 20px 0;
-                font-size: clamp(1.6rem, 2.9vw, 2.35rem);
-                font-weight: 500;
-                line-height: 1.2;
-                letter-spacing: -0.02em;
+                font-size: clamp(1.75rem, 3.1vw, 2.75rem);
+                font-weight: 700;
+                line-height: 1.08;
+                letter-spacing: -0.03em;
                 color: #0F172A;
                 white-space: nowrap;
             }
@@ -1560,7 +1561,7 @@
 
             /* Bottom Copy + Pill CTAs */
             .bijp-bento-left-bottom {
-                margin-top: auto;
+                margin-top: 0;
             }
 
             .bijp-bento-divider-line {
@@ -1583,7 +1584,7 @@
             .bijp-bento-ctas {
                 display: flex;
                 align-items: center;
-                flex-wrap: wrap;
+                flex-wrap: nowrap;
                 gap: 0.65rem;
             }
 
@@ -1636,7 +1637,7 @@
                 position: relative;
                 border-radius: 22px;
                 overflow: hidden;
-                min-height: 525px;
+                min-height: 455px;
                 background: #0F172A;
                 z-index: 2;
             }
