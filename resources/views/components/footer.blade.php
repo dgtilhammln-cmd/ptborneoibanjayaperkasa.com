@@ -760,7 +760,26 @@ HTML MARKUP - INDUSTRIAL FOOTER
             font-family: 'Montserrat', sans-serif;
             overflow: hidden;
         }
+        .bijp-footer-glow-wrap::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('{{ asset('images/about-metal-cutting.jpg') }}') center center / cover no-repeat;
+            opacity: 0.16;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .bijp-footer-glow-wrap::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(4, 6, 13, 0.86) 0%, rgba(4, 6, 13, 0.52) 50%, rgba(29, 78, 216, 0.24) 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
         .bijp-footer-inner {
+            position: relative;
+            z-index: 2;
             max-width: 1180px;
             margin: 0 auto;
         }
