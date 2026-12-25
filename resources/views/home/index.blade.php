@@ -2027,7 +2027,7 @@
                             <span class="bijp-bento-rating-label">(Terpercaya)</span>
                         </div>
 
-                        <h1 class="bijp-bento-headline-wrap" aria-label="Pusat Fabrikasi Logam dan Komponen Custom Waru - Sidoarjo">
+                        <h1 class="bijp-bento-headline-wrap" aria-label="Pusat Fabrikasi Logam dan Komponen Custom Berpengalaman">
                             <span class="bijp-bento-h-line"><span class="bijp-bento-h-text">Pusat Fabrikasi</span></span>
                             <br>
                             <span class="bijp-bento-h-line is-step2">
@@ -2040,7 +2040,7 @@
                                 <span class="bijp-bento-h-blue bijp-bento-h-text">Logam &amp; Komponen</span>
                             </span>
                             <br>
-                            <span class="bijp-bento-h-line is-step3"><span class="bijp-bento-h-text">Custom Waru - Sidoarjo</span></span>
+                            <span class="bijp-bento-h-line is-step3"><span class="bijp-bento-h-text">Custom Berpengalaman</span></span>
                         </h1>
                     </div>
 
