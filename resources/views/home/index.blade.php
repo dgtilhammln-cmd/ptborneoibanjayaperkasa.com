@@ -1509,6 +1509,12 @@
                 border-radius: 0 20px 20px 0;
             }
 
+            .bijp-bento-h-text {
+                display: inline-block;
+                -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0.5) 100%);
+                mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0.5) 100%);
+            }
+
             .bijp-bento-h-blue {
                 color: #1D4ED8;
             }
@@ -2023,7 +2029,7 @@
                         </div>
 
                         <h1 class="bijp-bento-headline-wrap" aria-label="Pusat Fabrikasi Logam dan Komponen Custom Waru - Sidoarjo">
-                            <span class="bijp-bento-h-line">Pusat Fabrikasi</span>
+                            <span class="bijp-bento-h-line"><span class="bijp-bento-h-text">Pusat Fabrikasi</span></span>
                             <br>
                             <span class="bijp-bento-h-line is-step2">
                                 <span class="bijp-bento-h-icon" aria-hidden="true">
@@ -2032,10 +2038,10 @@
                                     </svg>
                                 </span>
                                 <span class="bijp-bento-h-sep" aria-hidden="true"></span>
-                                <span class="bijp-bento-h-blue">Logam &amp; Komponen</span>
+                                <span class="bijp-bento-h-blue bijp-bento-h-text">Logam &amp; Komponen</span>
                             </span>
                             <br>
-                            <span class="bijp-bento-h-line is-step3">Custom Waru - Sidoarjo</span>
+                            <span class="bijp-bento-h-line is-step3"><span class="bijp-bento-h-text">Custom Waru - Sidoarjo</span></span>
                         </h1>
                     </div>
 
