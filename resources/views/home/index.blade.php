@@ -1415,8 +1415,8 @@
             }
 
             .bijp-bento-hero {
-                background: #F4F6FA;
-                padding: 106px 0 2.75rem;
+                background: #F2F5F8;
+                padding: 102px 0 2.5rem;
                 font-family: 'Montserrat', sans-serif;
                 overflow-x: clip;
             }
@@ -1426,8 +1426,8 @@
                 margin: 0 auto;
                 padding: 0 1.5rem;
                 display: grid;
-                grid-template-columns: 1.05fr 1.65fr 0.88fr;
-                gap: 1.35rem;
+                grid-template-columns: 0.96fr 1.78fr 0.86fr;
+                gap: 1.25rem;
                 align-items: stretch;
             }
 
@@ -1438,7 +1438,7 @@
                 display: flex;
                 flex-direction: column;
                 justify-content: space-between;
-                padding: 0.4rem 0;
+                padding: 0.25rem 0;
             }
 
             .bijp-bento-top-pill {
@@ -1449,50 +1449,58 @@
                 background: #FFFFFF;
                 border: 1px solid #E2E8F0;
                 border-radius: 999px;
-                padding: 0.38rem 0.9rem;
-                font-size: 0.74rem;
-                font-weight: 600;
+                padding: 0.34rem 0.85rem;
+                font-size: 0.72rem;
+                font-weight: 500;
                 color: #334155;
-                box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
                 margin-bottom: 1.15rem;
             }
 
             .bijp-bento-top-pill-dot {
-                width: 6px;
-                height: 6px;
+                width: 5px;
+                height: 5px;
                 border-radius: 50%;
                 background: #1D4ED8;
             }
 
-            /* Stepped Cutout Headline Overlapping Center Photo */
+            /* Stepped Cutout Headline Overlapping Deeply into Center Photo */
             .bijp-bento-headline-wrap {
                 position: relative;
                 z-index: 5;
-                margin-right: -6.5rem;
-                margin-bottom: 1.35rem;
+                margin-right: -13.5rem;
+                margin-bottom: 1.25rem;
+                font-weight: 400;
             }
 
             .bijp-bento-h-line {
                 display: inline-flex;
                 align-items: center;
-                gap: 0.65rem;
-                background: #F4F6FA;
-                padding: 0.12rem 1.25rem 0.18rem 0;
-                border-radius: 0 18px 18px 0;
-                font-size: clamp(1.85rem, 3.25vw, 3.05rem);
-                font-weight: 600;
-                line-height: 1.14;
+                gap: 0.7rem;
+                background: #F2F5F8;
+                padding: 0.08rem 1.45rem 0.16rem 0;
+                border-radius: 0 20px 20px 0;
+                font-size: clamp(2.15rem, 3.85vw, 3.45rem);
+                font-weight: 400;
+                line-height: 1.12;
                 letter-spacing: -0.025em;
                 color: #0F172A;
                 white-space: nowrap;
             }
 
-            .bijp-bento-h-line + .bijp-bento-h-line {
+            .bijp-bento-h-line + br + .bijp-bento-h-line {
                 margin-top: -2px;
             }
 
-            .bijp-bento-h-line.is-indent {
-                padding-left: 0;
+            .bijp-bento-h-line.is-step2 {
+                padding-left: 1.1rem;
+                padding-right: 1.6rem;
+                border-radius: 0 20px 20px 0;
+            }
+
+            .bijp-bento-h-line.is-step3 {
+                padding-left: 2.15rem;
+                padding-right: 1.55rem;
+                border-radius: 0 20px 20px 0;
             }
 
             .bijp-bento-h-blue {
@@ -1551,18 +1559,20 @@
             }
 
             .bijp-bento-divider-line {
-                width: 42px;
-                height: 1.5px;
+                display: inline-block;
+                width: 48px;
+                height: 1px;
                 background: #94A3B8;
-                margin-bottom: 0.75rem;
+                vertical-align: middle;
+                margin-right: 0.45rem;
             }
 
             .bijp-bento-desc {
-                font-size: 0.8rem;
-                line-height: 1.58;
+                font-size: 0.78rem;
+                line-height: 1.55;
                 color: #475569;
-                max-width: 310px;
-                margin: 0 0 1.35rem;
+                max-width: 285px;
+                margin: 0 0 1.25rem;
             }
 
             .bijp-bento-ctas {
@@ -1621,9 +1631,8 @@
                 position: relative;
                 border-radius: 22px;
                 overflow: hidden;
-                min-height: 515px;
+                min-height: 525px;
                 background: #0F172A;
-                box-shadow: 0 22px 52px rgba(15, 23, 42, 0.14);
                 z-index: 2;
             }
 
@@ -1640,32 +1649,37 @@
             .bijp-bento-card-scrim {
                 position: absolute;
                 inset: 0;
-                background: linear-gradient(180deg, rgba(12, 32, 92, 0.16) 0%, rgba(12, 32, 92, 0.08) 45%, rgba(10, 20, 52, 0.68) 100%);
+                background: linear-gradient(180deg, rgba(12, 32, 92, 0.14) 0%, rgba(12, 32, 92, 0.04) 48%, rgba(10, 20, 52, 0.56) 100%);
                 pointer-events: none;
             }
 
             .bijp-bento-glass-tags-top {
                 position: absolute;
                 top: 1.15rem;
-                right: 3.25rem;
+                left: 11.25rem;
                 display: flex;
-                flex-wrap: wrap;
+                flex-direction: column;
+                align-items: flex-start;
                 gap: 0.45rem;
                 z-index: 3;
+            }
+
+            .bijp-bento-glass-tags-top .bijp-bento-glass-pill:nth-child(2) {
+                margin-left: 3.1rem;
             }
 
             .bijp-bento-glass-pill {
                 display: inline-flex;
                 align-items: center;
                 gap: 0.38rem;
-                padding: 0.34rem 0.78rem;
+                padding: 0.32rem 0.78rem;
                 border-radius: 999px;
-                background: rgba(15, 23, 42, 0.42);
+                background: rgba(15, 23, 42, 0.28);
                 backdrop-filter: blur(10px);
                 -webkit-backdrop-filter: blur(10px);
-                border: 1px solid rgba(255, 255, 255, 0.25);
+                border: 1px solid rgba(255, 255, 255, 0.22);
                 color: #FFFFFF;
-                font-size: 0.72rem;
+                font-size: 0.7rem;
                 font-weight: 500;
             }
 
@@ -1719,30 +1733,30 @@
 
             .bijp-bento-stat-box {
                 position: absolute;
-                right: 1.15rem;
-                bottom: 3.4rem;
-                width: 225px;
-                padding: 1.15rem 1.25rem;
+                right: 1.25rem;
+                bottom: 3.6rem;
+                width: 235px;
+                padding: 1.15rem 1.3rem;
                 border-radius: 16px;
-                background: rgba(12, 32, 92, 0.56);
-                backdrop-filter: blur(14px);
-                -webkit-backdrop-filter: blur(14px);
-                border: 1px solid rgba(255, 255, 255, 0.24);
+                background: linear-gradient(145deg, rgba(255, 255, 255, 0.16) 0%, rgba(15, 38, 108, 0.38) 100%);
+                backdrop-filter: blur(18px);
+                -webkit-backdrop-filter: blur(18px);
+                border: 1px solid rgba(255, 255, 255, 0.26);
                 color: #FFFFFF;
                 z-index: 3;
             }
 
             .bijp-bento-stat-num {
-                font-size: 2.1rem;
-                font-weight: 600;
-                line-height: 1.05;
-                letter-spacing: -0.02em;
-                margin: 0 0 0.35rem;
+                font-size: 2.45rem;
+                font-weight: 400;
+                line-height: 1.02;
+                letter-spacing: -0.025em;
+                margin: 0 0 0.4rem;
             }
 
             .bijp-bento-stat-txt {
-                font-size: 0.72rem;
-                line-height: 1.4;
+                font-size: 0.7rem;
+                line-height: 1.42;
                 color: rgba(241, 245, 249, 0.9);
                 margin: 0;
             }
@@ -1789,18 +1803,18 @@
             }
 
             .bijp-bento-offer-title {
-                font-size: clamp(1.35rem, 1.9vw, 1.75rem);
-                font-weight: 600;
-                line-height: 1.18;
+                font-size: clamp(1.35rem, 1.9vw, 1.78rem);
+                font-weight: 500;
+                line-height: 1.16;
                 letter-spacing: -0.02em;
                 color: #0F172A;
                 margin: 0 0 0.65rem;
             }
 
             .bijp-bento-offer-desc {
-                font-size: 0.79rem;
+                font-size: 0.76rem;
                 line-height: 1.55;
-                color: #475569;
+                color: #64748B;
                 margin: 0;
             }
 
@@ -1811,7 +1825,6 @@
                 min-height: 295px;
                 flex: 1;
                 background: #0B1120;
-                box-shadow: 0 18px 42px rgba(15, 23, 42, 0.14);
                 text-decoration: none;
                 display: block;
             }
@@ -1830,21 +1843,22 @@
 
             .bijp-bento-right-stat {
                 position: absolute;
-                left: 1.75rem;
+                left: 2.15rem;
                 right: 1rem;
-                bottom: 1rem;
-                padding: 1rem 1.1rem;
+                bottom: 0.95rem;
+                padding: 1rem 1.15rem;
                 border-radius: 14px;
-                background: rgba(12, 32, 92, 0.64);
-                backdrop-filter: blur(14px);
-                -webkit-backdrop-filter: blur(14px);
-                border: 1px solid rgba(255, 255, 255, 0.22);
+                background: linear-gradient(145deg, rgba(255, 255, 255, 0.16) 0%, rgba(15, 38, 108, 0.45) 100%);
+                backdrop-filter: blur(18px);
+                -webkit-backdrop-filter: blur(18px);
+                border: 1px solid rgba(255, 255, 255, 0.24);
                 color: #FFFFFF;
                 z-index: 3;
             }
 
             .bijp-bento-right-stat .bijp-bento-stat-num {
-                font-size: 1.75rem;
+                font-size: 2.05rem;
+                font-weight: 400;
             }
 
             /* ── Tablet & Mobile Responsive ── */
@@ -1861,11 +1875,24 @@
                     margin-right: 0;
                 }
 
-                .bijp-bento-h-line {
+                .bijp-bento-h-line,
+                .bijp-bento-h-line.is-step2,
+                .bijp-bento-h-line.is-step3 {
                     background: transparent;
                     padding: 0;
                     border-radius: 0;
                     white-space: normal;
+                }
+
+                .bijp-bento-glass-tags-top {
+                    left: 1rem;
+                    right: 3rem;
+                    flex-direction: row;
+                    flex-wrap: wrap;
+                }
+
+                .bijp-bento-glass-tags-top .bijp-bento-glass-pill:nth-child(2) {
+                    margin-left: 0;
                 }
 
                 .bijp-bento-desc {
@@ -1984,7 +2011,7 @@
                         <h1 class="bijp-bento-headline-wrap" aria-label="Presisi Logam Mutu Terjaga Tanpa Kompromi">
                             <span class="bijp-bento-h-line">Presisi Logam</span>
                             <br>
-                            <span class="bijp-bento-h-line is-indent">
+                            <span class="bijp-bento-h-line is-step2">
                                 <span class="bijp-bento-h-icon" aria-hidden="true">
                                     <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
@@ -1994,7 +2021,7 @@
                                 <span class="bijp-bento-h-blue">Mutu Terjaga</span>
                             </span>
                             <br>
-                            <span class="bijp-bento-h-line">Tanpa Kompromi</span>
+                            <span class="bijp-bento-h-line is-step3">Tanpa Kompromi</span>
                         </h1>
 
                         <div class="bijp-bento-icons-row" aria-hidden="true">
@@ -2017,9 +2044,8 @@
                     </div>
 
                     <div class="bijp-bento-left-bottom">
-                        <div class="bijp-bento-divider-line" aria-hidden="true"></div>
                         <p class="bijp-bento-desc">
-                            PT Borneo Iban Jaya Perkasa menghadirkan komponen logam presisi, perdagangan grosir &amp; satuan, serta jasa fabrikasi terpercaya sejak 2007.
+                            <span class="bijp-bento-divider-line" aria-hidden="true"></span>PT Borneo Iban Jaya Perkasa menghadirkan komponen logam presisi, perdagangan grosir &amp; satuan, serta jasa fabrikasi terpercaya sejak 2007.
                         </p>
                         <div class="bijp-bento-ctas">
                             <a href="{{ route('contact') }}" class="bijp-bento-btn-primary">
@@ -2061,8 +2087,8 @@
                     </div>
 
                     <div class="bijp-bento-stat-box">
-                        <div class="bijp-bento-stat-num">Sejak 2007</div>
-                        <p class="bijp-bento-stat-txt">Mitra manufaktur komponen logam presisi melayani seluruh Indonesia</p>
+                        <div class="bijp-bento-stat-num">19+ Thn</div>
+                        <p class="bijp-bento-stat-txt">Berpengalaman memproduksi komponen logam presisi sejak 2007</p>
                     </div>
 
                     <div class="bijp-bento-bottom-pills">
