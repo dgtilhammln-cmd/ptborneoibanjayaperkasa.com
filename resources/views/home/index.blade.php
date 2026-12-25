@@ -2004,9 +2004,8 @@
                     bottom: 0.85rem;
                 }
 
-                .bijp-bento-right-card {
-                    min-height: 260px;
-                    border-radius: 18px;
+                .bijp-bento-right {
+                    display: none;
                 }
             }
         </style>

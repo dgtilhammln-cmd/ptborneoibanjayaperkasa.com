@@ -28,8 +28,9 @@
         $preloaderAccent = $layoutSettings['preloader_accent_color'] ?? $headerAccent;
         $preloaderEnable = $layoutSettings['preloader_enable'] ?? '1';
         $preloaderStyle  = $layoutSettings['preloader_style'] ?? 'option_2';
-        $scrollbarThumb  = $layoutSettings['scrollbar_thumb_color'] ?? '#00875A';
-        $scrollbarTrack  = $layoutSettings['scrollbar_track_color'] ?? '#F1F5F9';
+        $rawScrollThumb = $layoutSettings['scrollbar_thumb_color'] ?? '';
+        $scrollbarThumb = (empty($rawScrollThumb) || strtolower($rawScrollThumb) === '#00875a') ? '#94A3B8' : $rawScrollThumb;
+        $scrollbarTrack = $layoutSettings['scrollbar_track_color'] ?? '#F1F5F9';
         $rawLayoutGtm    = trim((string) ($layoutSettings['google_tag_manager_id'] ?? ''));
         $layoutGtmId     = preg_match('/^GTM-[A-Z0-9]+$/i', $rawLayoutGtm) ? strtoupper($rawLayoutGtm) : '';
     @endphp

@@ -94,17 +94,17 @@
     }
     @media (max-width: 639px) {
         .wa-float {
-            bottom: 1.1rem;
-            right: 1rem;
-            gap: 0.5rem;
+            bottom: calc(1.65rem + env(safe-area-inset-bottom, 0px));
+            right: 1.15rem;
+            gap: 0.6rem;
         }
         .wa-float-pill {
-            padding: 0.52rem 0.95rem;
-            font-size: 0.76rem;
+            padding: 0.62rem 1.15rem;
+            font-size: 0.82rem;
         }
         .wa-float-avatar-btn {
-            width: 50px;
-            height: 50px;
+            width: 56px;
+            height: 56px;
         }
     }
 </style>

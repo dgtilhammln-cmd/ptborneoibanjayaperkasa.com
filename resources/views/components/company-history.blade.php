@@ -1,34 +1,34 @@
 @php
     $historyItems = [
         [
-            'year' => '2004',
-            'l1'   => 'Awal Perjalanan di Surabaya',
-            'l2'   => 'Fokus penyediaan peralatan bengkel otomotif',
+            'year' => '2007',
+            'l1'   => 'Berawal dari UD. Borneo Putra',
+            'l2'   => 'Didirikan oleh P. Mashudi dengan fokus produksi ring logam',
         ],
         [
             'year' => '2012',
-            'l1'   => 'Menjadi Usaha Mandiri (UD)',
-            'l2'   => 'Berdiri independen sebagai agen alat bengkel',
+            'l1'   => 'Perluasan Lini Komponen',
+            'l2'   => 'Merambah part otomotif, konstruksi pagar, dan perkakas',
         ],
         [
-            'year' => '2015',
-            'l1'   => 'Top Distributor Award',
-            'l2'   => 'Sole distributor resmi Lawrence Auto Machinery USA',
+            'year' => '2016',
+            'l1'   => 'Kemitraan Kontrak Industri',
+            'l2'   => 'Memproduksi Seal Spacer, Long Screw & komponen custom',
         ],
         [
-            'year' => '2018',
-            'l1'   => 'Transformasi Menjadi CV',
-            'l2'   => 'Penguatan struktur usaha & kepercayaan klien',
+            'year' => '2019',
+            'l1'   => 'Resmi Berbadan Hukum PT',
+            'l2'   => 'PT Borneo Iban Jaya Perkasa (SK AHU-0045445 & NIB)',
         ],
         [
-            'year' => '2022',
-            'l1'   => 'Berkembang Menjadi PJE Group',
-            'l2'   => 'Menaungi beberapa badan usaha & perluasan pasar',
+            'year' => '2023',
+            'l1'   => 'Jasa Fabrikasi Logam Terpadu',
+            'l2'   => 'Layanan jasa potong, plong, tekuk, dan swaging pipa',
         ],
         [
             'year' => 'Saat Ini',
-            'l1'   => 'Trusted Workshop Partner',
-            'l2'   => 'Ekspansi produk, instalasi & purna jual nasional',
+            'l1'   => 'Mitra Manufaktur Nasional',
+            'l2'   => 'Melayani grosir, satuan & kontrak ke seluruh Indonesia',
         ],
     ];
     $historyImg = asset('images/pje-company-history.jpg') . '?v=' . (file_exists(public_path('images/pje-company-history.jpg')) ? filemtime(public_path('images/pje-company-history.jpg')) : '1');
