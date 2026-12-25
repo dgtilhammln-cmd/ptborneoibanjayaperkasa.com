@@ -36,7 +36,7 @@
     $clientSectionBg = \App\Models\Setting::get('page_home_client_bg') ?? '#FFFFFF';
 @endphp
 
-@if($displayClients->count() > 0)
+@if(false && $displayClients->count() > 0)
     <style>
         .cv-clients-section {
             background: #ffffff;
