@@ -1919,6 +1919,8 @@
                 }
 
                 .bijp-about-prod-box img {
+                    position: absolute;
+                    inset: 0;
                     width: 100%;
                     height: 100%;
                     object-fit: cover;
@@ -2002,7 +2004,8 @@
                     }
 
                     .bijp-about-prod-box {
-                        flex: 0 0 calc((100% - 0.75rem) / 2);
+                        flex: 0 0 calc((100% - 0.75rem) / 1.5);
+                        aspect-ratio: 1 / 1;
                     }
 
                     .bijp-about-nav {
