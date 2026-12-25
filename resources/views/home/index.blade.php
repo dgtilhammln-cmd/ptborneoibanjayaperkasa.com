@@ -1484,10 +1484,10 @@
                 background: #F2F5F8;
                 padding: 0.08rem 1.35rem 0.16rem 0;
                 border-radius: 0 20px 20px 0;
-                font-size: clamp(1.7rem, 2.95vw, 2.65rem);
-                font-weight: 400;
-                line-height: 1.14;
-                letter-spacing: -0.025em;
+                font-size: clamp(1.6rem, 2.9vw, 2.35rem);
+                font-weight: 500;
+                line-height: 1.2;
+                letter-spacing: -0.02em;
                 color: #0F172A;
                 white-space: nowrap;
             }
@@ -1573,10 +1573,10 @@
             }
 
             .bijp-bento-desc {
-                font-size: 0.78rem;
-                line-height: 1.55;
-                color: #475569;
-                max-width: 285px;
+                font-size: 0.82rem;
+                line-height: 1.58;
+                color: #64748B;
+                max-width: 300px;
                 margin: 0 0 1.25rem;
             }
 
