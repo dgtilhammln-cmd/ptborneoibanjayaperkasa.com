@@ -6,7 +6,7 @@
     #order-modal-overlay {
         position: fixed;
         inset: 0;
-        background: rgba(15, 23, 42, 0.4);
+        background: rgba(15, 23, 42, 0.48);
         backdrop-filter: blur(8px);
         -webkit-backdrop-filter: blur(8px);
         z-index: 9999;
@@ -17,7 +17,7 @@
         box-sizing: border-box;
         opacity: 0;
         pointer-events: none;
-        transition: opacity 0.3s ease;
+        transition: opacity 0.28s ease;
     }
 
     #order-modal-overlay.active {
@@ -26,19 +26,19 @@
     }
 
     .modal-box-light {
-        background: #ffffff;
+        background: linear-gradient(180deg, #DBF1FE 0%, #EFF8FF 28%, #FFFFFF 58%);
         width: 100%;
-        max-width: 600px;
-        max-height: 90vh;
-        border-radius: 22px;
-        border: 1px solid #EEF2F6;
-        box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+        max-width: 440px;
+        max-height: 92vh;
+        border-radius: 26px;
+        border: 1px solid rgba(255, 255, 255, 0.92);
+        box-shadow: 0 28px 68px rgba(15, 23, 42, 0.24);
         display: flex;
         flex-direction: column;
         position: relative;
         overflow: hidden;
-        transform: translateY(20px) scale(0.96);
-        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        transform: translateY(18px) scale(0.96);
+        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
         font-family: 'Montserrat', sans-serif;
     }
 
@@ -46,52 +46,82 @@
         transform: translateY(0) scale(1);
     }
 
-    .order-modal-header {
-        padding: 1.5rem 1.75rem 1.25rem;
-        background: #ffffff;
-        border-bottom: 1px solid #EEF2F6;
+    .modal-close-btn {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        z-index: 4;
+        background: rgba(255, 255, 255, 0.78);
+        border: 1px solid rgba(148, 163, 184, 0.24);
+        color: #475569;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        cursor: pointer;
         display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 1rem;
-        position: relative;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+    }
+
+    .modal-close-btn:hover {
+        background: #FFFFFF;
+        color: #0F172A;
+        transform: rotate(90deg);
+    }
+
+    .order-modal-header {
+        padding: 1.55rem 1.5rem 0.9rem;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
         flex-shrink: 0;
     }
 
-    .order-modal-pill {
-        display: inline-flex;
+    .order-modal-icon-tile {
+        width: 50px;
+        height: 50px;
+        border-radius: 14px;
+        background: #FFFFFF;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+        display: flex;
         align-items: center;
-        gap: 0.45rem;
-        background: #EAF4FF;
+        justify-content: center;
         color: #0F172A;
-        border: 1px solid rgba(0, 132, 255, 0.18);
-        border-radius: 9999px;
-        padding: 0.25rem 0.75rem;
-        font-size: 0.72rem;
-        font-weight: 600;
-        margin-bottom: 0.55rem;
+        margin-bottom: 0.9rem;
     }
 
-    .order-modal-pill-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: #0084FF;
+    .order-modal-title {
+        font-size: 1.24rem;
+        font-weight: 700;
+        color: #0F172A;
+        margin: 0 0 0.3rem;
+        letter-spacing: -0.02em;
+    }
+
+    .order-modal-sub {
+        font-size: 0.76rem;
+        line-height: 1.48;
+        color: #64748B;
+        max-width: 320px;
+        margin: 0;
     }
 
     .order-modal-body {
-        padding: 1.4rem 1.75rem 1.75rem;
+        padding: 0.4rem 1.5rem 1.4rem;
         overflow-y: auto;
         flex: 1 1 auto;
         min-height: 0;
         -webkit-overflow-scrolling: touch;
         display: flex;
         flex-direction: column;
-        gap: 1.05rem;
+        gap: 0.65rem;
     }
 
     .order-modal-body::-webkit-scrollbar {
-        width: 6px;
+        width: 5px;
     }
 
     .order-modal-body::-webkit-scrollbar-thumb {
@@ -99,161 +129,190 @@
         border-radius: 9999px;
     }
 
-    .modal-close-btn {
-        background: #F1F5F9;
-        border: none;
-        color: #64748B;
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        transition: all 0.2s;
+    .order-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.6rem;
     }
 
-    .modal-close-btn:hover {
-        background: #E2E8F0;
-        color: #0F172A;
-        transform: rotate(90deg);
+    .order-input-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .order-input-icon {
+        position: absolute;
+        left: 0.8rem;
+        color: #94A3B8;
+        pointer-events: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .order-input-icon.is-top {
+        top: 0.72rem;
     }
 
     .light-input {
         width: 100%;
-        background: #F8FAFC;
-        border: 1px solid #E2E8F0;
+        background: #F1F5F9;
+        border: 1px solid transparent;
         color: #0F172A;
-        font-size: 0.875rem;
-        border-radius: 14px;
+        font-size: 0.8rem;
+        border-radius: 11px;
         outline: none;
-        padding: 0.78rem 1rem;
-        transition: all 0.2s;
+        padding: 0.64rem 0.82rem 0.64rem 2.25rem;
+        transition: all 0.2s ease;
         font-family: 'Montserrat', sans-serif;
+    }
+
+    .light-input::placeholder {
+        color: #94A3B8;
     }
 
     .light-input:focus {
-        background: #ffffff;
-        border-color: #0084FF;
-        box-shadow: 0 0 0 3px rgba(0, 132, 255, 0.14);
+        background: #FFFFFF;
+        border-color: #93C5FD;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
     }
 
-    .light-label {
-        font-size: 0.78rem;
-        font-weight: 600;
-        color: #0F172A;
-        margin-bottom: 0.4rem;
-        display: block;
-    }
-
-    .order-quick-chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.4rem;
-        margin-bottom: 0.55rem;
-    }
-
-    .order-chip-btn {
-        background: #F8FAFC;
-        border: 1px solid #E2E8F0;
-        border-radius: 9999px;
-        padding: 0.3rem 0.72rem;
-        font-size: 0.72rem;
-        font-weight: 600;
-        color: #475569;
-        font-family: 'Montserrat', sans-serif;
-        cursor: pointer;
-        transition: all 0.18s;
-    }
-
-    .order-chip-btn:hover,
-    .order-chip-btn.is-selected {
-        background: #EAF4FF;
-        border-color: #0084FF;
-        color: #0084FF;
-    }
-
-    .order-submit-btn-light {
-        background: #0084FF;
-        color: #fff;
-        width: 100%;
-        padding: 0.95rem 1.25rem;
-        border: none;
-        font-size: 0.9rem;
-        font-weight: 600;
-        font-family: 'Montserrat', sans-serif;
-        border-radius: 9999px;
-        cursor: pointer;
+    .order-loc-row {
         display: flex;
         align-items: center;
-        justify-content: center;
-        gap: 0.6rem;
-        transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-        box-shadow: 0 8px 22px rgba(0, 132, 255, 0.26);
-    }
-
-    .order-submit-btn-light:hover {
-        background: #006CE0;
-        transform: translateY(-2px);
-        box-shadow: 0 12px 28px rgba(0, 132, 255, 0.34);
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-top: -0.1rem;
     }
 
     .order-gps-pill {
         display: inline-flex;
         align-items: center;
-        gap: 0.32rem;
-        padding: 0.28rem 0.72rem;
-        margin-bottom: 0.5rem;
+        gap: 0.3rem;
+        padding: 0.22rem 0.6rem;
         border-radius: 9999px;
         background: #EFF6FF;
         border: 1px solid #BFDBFE;
-        color: #0084FF;
-        font-size: 0.72rem;
+        color: #1D4ED8;
+        font-size: 0.68rem;
         font-weight: 600;
         font-family: 'Montserrat', sans-serif;
         cursor: pointer;
         text-decoration: none;
         transition: all 0.18s ease;
+        flex-shrink: 0;
     }
+
     .order-gps-pill:hover {
-        background: #0084FF;
-        border-color: #0084FF;
-        color: #ffffff;
+        background: #1D4ED8;
+        border-color: #1D4ED8;
+        color: #FFFFFF;
     }
+
     .order-gps-pill:disabled {
         opacity: 0.65;
         cursor: wait;
     }
 
-    @media(max-width: 600px) {
+    .order-submit-btn-light {
+        background: linear-gradient(180deg, #1E293B 0%, #0F172A 100%);
+        color: #FFFFFF;
+        width: 100%;
+        padding: 0.8rem 1.15rem;
+        border: none;
+        font-size: 0.84rem;
+        font-weight: 600;
+        font-family: 'Montserrat', sans-serif;
+        border-radius: 12px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
+        margin-top: 0.15rem;
+    }
+
+    .order-submit-btn-light:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 14px 28px rgba(15, 23, 42, 0.3);
+    }
+
+    .order-divider-dotted {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        font-size: 0.7rem;
+        color: #94A3B8;
+        margin: 0.2rem 0 0.05rem;
+    }
+
+    .order-divider-dotted::before,
+    .order-divider-dotted::after {
+        content: '';
+        flex: 1;
+        border-top: 1px dotted #CBD5E1;
+    }
+
+    .order-quick-chips {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.45rem;
+    }
+
+    .order-chip-btn {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 10px;
+        padding: 0.48rem 0.4rem;
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: #334155;
+        font-family: 'Montserrat', sans-serif;
+        cursor: pointer;
+        transition: all 0.18s ease;
+        text-align: center;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .order-chip-btn:hover,
+    .order-chip-btn.is-selected {
+        background: #EFF6FF;
+        border-color: #3B82F6;
+        color: #1D4ED8;
+    }
+
+    @media (max-width: 520px) {
         #order-modal-overlay {
-            align-items: center;
             padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)) 10px;
         }
 
         .modal-box-light {
-            border-radius: 20px;
-            max-height: 90vh;
+            border-radius: 22px;
             max-height: calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
         }
 
         .order-modal-header {
-            padding: 1.15rem 1.15rem 0.95rem;
+            padding: 1.3rem 1.15rem 0.75rem;
         }
 
         .order-modal-body {
-            padding: 1rem 1.15rem 1.25rem;
-            gap: 0.85rem;
+            padding: 0.3rem 1.15rem 1.15rem;
+            gap: 0.55rem;
+        }
+
+        .order-grid-2 {
+            grid-template-columns: 1fr;
+            gap: 0.55rem;
         }
 
         .light-input {
-            padding: 0.72rem 0.9rem;
             font-size: 16px;
-        }
-
-        .order-submit-btn-light {
-            padding: 0.9rem 1rem;
+            padding: 0.62rem 0.8rem 0.62rem 2.2rem;
         }
     }
 </style>
@@ -261,22 +320,24 @@
 <div id="order-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title"
     onclick="if(event.target===this)closeOrderModal()">
     <div class="modal-box-light" onclick="event.stopPropagation()">
-        {{-- Header --}}
+        <button type="button" class="modal-close-btn" onclick="closeOrderModal()" aria-label="Tutup">
+            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+        </button>
+
+        {{-- Centered Header (Matching Compact Frosted Reference) --}}
         <div class="order-modal-header">
-            <div>
-                <h2 id="modal-title"
-                    style="font-size:clamp(1.1rem, 4vw, 1.35rem);font-weight:600;color:#0F172A;margin:0 0 0.2rem;letter-spacing:-0.02em;">
-                    Konsultasi &amp; Order</h2>
-                <p style="font-size:0.84rem;font-weight:400;color:#64748B;margin:0;">Terhubung otomatis ke tim marketing kami via WhatsApp.</p>
-            </div>
-            <button type="button" class="modal-close-btn" onclick="closeOrderModal()" aria-label="Tutup">
-                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path d="M18 6L6 18M6 6l12 12" />
+            <div class="order-modal-icon-tile" aria-hidden="true">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3" />
                 </svg>
-            </button>
+            </div>
+            <h2 id="modal-title" class="order-modal-title">Konsultasi via WhatsApp</h2>
+            <p class="order-modal-sub">Kirim detail kebutuhan Anda di bawah ini untuk terhubung langsung dengan tim kami.</p>
         </div>
 
-        {{-- Form --}}
+        {{-- Compact Form --}}
         <form id="order-form" class="order-modal-body">
             @csrf
             <input type="hidden" name="source" id="order-source" value="Website">
@@ -284,69 +345,80 @@
             <input type="hidden" name="longitude" id="order-longitude" value="">
             <input type="hidden" name="full_location" id="order-full-location" value="">
 
-            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:1.25rem;">
-                <div>
-                    <label class="light-label" for="order-name">Nama Lengkap <span
-                            style="color:#0084ff;">*</span></label>
-                    <input class="light-input" type="text" id="order-name" name="name" placeholder="Nama Anda" required
-                        autocomplete="name">
+            <div class="order-grid-2">
+                <div class="order-input-wrap">
+                    <span class="order-input-icon" aria-hidden="true">
+                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </span>
+                    <input class="light-input" type="text" id="order-name" name="name" placeholder="Nama Lengkap *" required autocomplete="name">
                 </div>
-                <div>
-                    <label class="light-label" for="order-phone">Telepon / WhatsApp <span
-                            style="color:#0084ff;">*</span></label>
-                    <input class="light-input" type="tel" id="order-phone" name="phone" placeholder="08xxxxxxxxxx"
-                        required autocomplete="tel">
-                </div>
-            </div>
-
-            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:1.25rem;">
-                <div>
-                    <label class="light-label" for="order-company">Perusahaan / Instansi <span
-                            style="color:#0084ff;">*</span></label>
-                    <input class="light-input" type="text" id="order-company" name="company"
-                        placeholder="Nama instansi/perusahaan" required autocomplete="organization">
-                </div>
-                <div>
-                    <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
-                        <label class="light-label" for="order-location" style="margin-bottom:0.5rem;">Lokasi / Kota <span
-                                style="color:#0084ff;">*</span></label>
-                        <button type="button" id="order-gps-btn" class="order-gps-pill" onclick="requestOrderGpsLocation(true)">
-                            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                                <circle cx="12" cy="11" r="3"/>
-                            </svg>
-                            <span id="order-gps-btn-text">Lokasi via GPS</span>
-                        </button>
-                    </div>
-                    <input class="light-input" type="text" id="order-location" name="location"
-                        placeholder="Contoh: Surabaya, Jawa Timur" required autocomplete="address-level2">
-                    <div id="order-gps-status" style="margin-top:4px;font-size:0.7rem;color:#64748B;">Aktifkan lokasi agar diarahkan ke tim terdekat.</div>
+                <div class="order-input-wrap">
+                    <span class="order-input-icon" aria-hidden="true">
+                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.5 12.05a19.79 19.79 0 01-3.07-8.67A2 2 0 012.41 1.5h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.4a16 16 0 006.69 6.69l1.27-.76a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+                        </svg>
+                    </span>
+                    <input class="light-input" type="tel" id="order-phone" name="phone" placeholder="No. WhatsApp *" required autocomplete="tel">
                 </div>
             </div>
 
-            <div>
-                <label class="light-label" for="order-message">Pesan / Kebutuhan <span
-                        style="color:#0084ff;">*</span></label>
-                <textarea class="light-input" id="order-message" name="message" rows="3" required
-                    placeholder="Contoh: Saya membutuhkan penawaran Seal Spacer / Long Screw / Jasa Tekuk Plat..." style="resize:vertical;min-height:88px;"></textarea>
+            <div class="order-input-wrap">
+                <span class="order-input-icon" aria-hidden="true">
+                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/>
+                    </svg>
+                </span>
+                <input class="light-input" type="text" id="order-company" name="company" placeholder="Perusahaan / Instansi *" required autocomplete="organization">
+            </div>
+
+            <div class="order-input-wrap">
+                <span class="order-input-icon" aria-hidden="true">
+                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+                    </svg>
+                </span>
+                <input class="light-input" type="text" id="order-location" name="location" placeholder="Kota / Lokasi Pengiriman *" required autocomplete="address-level2">
+            </div>
+
+            <div class="order-loc-row">
+                <div id="order-gps-status" style="font-size:0.68rem;color:#64748B;">Aktifkan GPS untuk deteksi kota otomatis.</div>
+                <button type="button" id="order-gps-btn" class="order-gps-pill" onclick="requestOrderGpsLocation(true)">
+                    <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                        <circle cx="12" cy="11" r="3"/>
+                    </svg>
+                    <span id="order-gps-btn-text">Lokasi GPS</span>
+                </button>
+            </div>
+
+            <div class="order-input-wrap">
+                <span class="order-input-icon is-top" aria-hidden="true">
+                    <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+                    </svg>
+                </span>
+                <textarea class="light-input" id="order-message" name="message" rows="2" required
+                    placeholder="Pesan / Kebutuhan (Grosir, Satuan, Custom, Jasa) *" style="resize:vertical;min-height:66px;"></textarea>
             </div>
 
             {{-- Error --}}
             <div id="order-error"
-                style="display:none;background:#FEF2F2;border:1px solid #FECACA;color:#DC2626;font-size:0.84rem;padding:0.78rem 1rem;border-radius:14px;">
+                style="display:none;background:#FEF2F2;border:1px solid #FECACA;color:#DC2626;font-size:0.78rem;padding:0.65rem 0.85rem;border-radius:10px;">
             </div>
 
-            {{-- Submit --}}
-            <div>
-                <button type="submit" id="order-submit" class="order-submit-btn-light">
-                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-                        <path
-                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
-                    </svg>
-                    Kirim & Lanjut ke WhatsApp
-                </button>
-                <p style="text-align:center;font-size:0.75rem;color:#94A3B8;margin:0.75rem 0 0;">Data Anda 100% aman dan
-                    dirahasiakan.</p>
+            {{-- Dark Obsidian Submit Button --}}
+            <button type="submit" id="order-submit" class="order-submit-btn-light">
+                <span>Kirim &amp; Lanjut ke WhatsApp</span>
+            </button>
+
+            <div class="order-divider-dotted">Atau pilih topik cepat</div>
+
+            <div class="order-quick-chips">
+                <button type="button" class="order-chip-btn" onclick="selectOrderTopic(this, 'Penawaran Grosir / Satuan')">Grosir / Satuan</button>
+                <button type="button" class="order-chip-btn" onclick="selectOrderTopic(this, 'Jasa Potong, Plong, Tekuk & Swaging')">Jasa Fabrikasi</button>
+                <button type="button" class="order-chip-btn" onclick="selectOrderTopic(this, 'Produksi Kontrak / Custom')">Kontrak / Custom</button>
             </div>
         </form>
     </div>
