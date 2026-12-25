@@ -1757,7 +1757,7 @@
                     padding: 3.5rem 2.75rem 17.5rem 1.5rem;
                     background:
                         linear-gradient(135deg, rgba(10, 14, 24, 0.78) 0%, rgba(16, 40, 102, 0.62) 60%, rgba(10, 14, 24, 0.85) 100%),
-                        url('{{ asset('images/layanan-3d-metal.png') }}') center right / cover no-repeat,
+                        url('{{ asset('images/about-metal-cutting.jpg') }}') center center / cover no-repeat,
                         #0B1120;
                     display: flex;
                     flex-direction: column;
@@ -2075,7 +2075,7 @@
                 <div class="bijp-about-left-inner">
                     <h2 class="bijp-about-headline">
                         Profile<br>
-                        PT Borneo iban<br>
+                        PT Borneo Iban<br>
                         Jaya Perkasa.
                     </h2>
                 </div>
