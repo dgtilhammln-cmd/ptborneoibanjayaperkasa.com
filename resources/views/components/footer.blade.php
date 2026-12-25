@@ -101,9 +101,6 @@ GEOMETRIC INDUSTRIAL FOOTER COMPONENT
         }
     }
 
-    $engineerImg = !empty($s['footer_engineer_image']) ? $s['footer_engineer_image'] : 'images/footer-engineer-transparent.png';
-    $showEngineer = ($s['footer_engineer_show'] ?? '1') === '1';
-
     // 4. Columns: Useful Links & Quick Services (Bahasa Indonesia & Canonical URLs)
     $col1Title = !empty($s['footer_col_1_title']) ? $s['footer_col_1_title'] : 'Akses Cepat';
     $defaultCol1Raw = "Beranda | /\nKatalog Produk | /product\nJasa Fabrikasi | /service\nArtikel & Insight | /articles\nHubungi Kami | /contact";

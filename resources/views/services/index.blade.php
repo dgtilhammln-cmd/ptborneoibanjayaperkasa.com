@@ -548,24 +548,6 @@
             $crumbs[] = ['label' => $isJasaView ? 'Jasa' : 'Produk'];
         }
 
-        $catThumbs = [
-            'air-compressor-135739'                => 'images/prod-compressor.png',
-            'air-conditioning-system-135899'       => 'images/prod-ac-recycler.png',
-            'peralatan-bengkel-553749'             => 'images/cat-peralatan-bengkel.png',
-            'peralatan-body-repair-135865'         => 'images/cat-body-repair.png',
-            'peralatan-cuci-mobil-motor-135757'    => 'images/cat-car-wash.png',
-            'peralatan-hidrolik-556607'            => 'images/cat-hidrolik.png',
-            'peralatan-oil-grease-pumps-556618'    => 'images/cat-oil-grease.png',
-            'peralatan-perbaikan-ban-556628'       => 'images/cat-perbaikan-ban.png',
-            'peralatan-tune-up-556637'             => 'images/cat-tune-up.png',
-            'two-post-lift-556588'                 => 'images/cat-two-post-lift.png',
-            'four-post-lift-556594'                => 'images/cat-four-post-lift.png',
-            'scissor-lift-556598'                  => 'images/pje-about-lift.png',
-            'mesin-balancing-wheel-balancer-556657'=> 'images/prod-wheel-balancer.png',
-            'mesin-pembuka-ban-tyre-changer-556669'=> 'images/prod-tyre-changer.png',
-            'mesin-spooring-wheel-alignment-556680'=> 'images/prod-spooring.png',
-            'pompa-nitrogen-nitrogen-generator-556693' => 'images/prod-nitrogen.png',
-        ];
         $allCatalogCount = \App\Models\Service::active()->catalog()->count();
     @endphp
 

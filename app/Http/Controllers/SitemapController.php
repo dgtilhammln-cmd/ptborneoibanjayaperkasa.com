@@ -37,25 +37,26 @@ class SitemapController extends Controller
 
         // Format: [$loc, $lastmod, $changefreq, $priority]
         $entries = [
-            [$base,                       $fileModDate('home/index.blade.php'),       'daily',   '1.0'],
-            [$base . '/about',            $fileModDate('about/index.blade.php'),      'monthly', '0.8'],
-            [$base . '/product',          $fileModDate('services/index.blade.php'),   'daily',   '0.9'],
-            [$base . '/konsultan-bengkel',$fileModDate('consultant/index.blade.php'), 'weekly',  '0.8'],
-            [$base . '/3d-showroom',      $fileModDate('showroom/index.blade.php'),   'weekly',  '0.8'],
-            [$base . '/gallery',          $fileModDate('gallery/index.blade.php'),    'weekly',  '0.8'],
-            [$base . '/articles',         $fileModDate('articles/index.blade.php'),   'daily',   '0.8'],
-            [$base . '/contact',          $fileModDate('contact/index.blade.php'),    'monthly', '0.7'],
+            [$base,               $fileModDate('home/index.blade.php'),     'daily',   '1.0'],
+            [$base . '/product',  $fileModDate('services/index.blade.php'), 'daily',   '0.9'],
+            [$base . '/service',  $fileModDate('services/index.blade.php'), 'daily',   '0.9'],
+            [$base . '/articles', $fileModDate('articles/index.blade.php'), 'daily',   '0.8'],
+            [$base . '/contact',  $fileModDate('contact/index.blade.php'),  'monthly', '0.7'],
         ];
 
         // ── Dynamic pages from DB ────────────────────────────────────────────
         $today = date('Y-m-d');
 
-        // 1. Categories
+        // 1. Categories (Produk -> /k/{slug}, Jasa -> /jasa/{slug})
         try {
-            foreach (ServiceCategory::all(['slug', 'updated_at']) as $c) {
-                if (!empty($c->slug)) {
+            $jasaParentId = ServiceCategory::where('slug', 'jasa')->value('id');
+            foreach (ServiceCategory::all(['id', 'parent_id', 'slug', 'updated_at']) as $c) {
+                if (!empty($c->slug) && !in_array($c->slug, ['produk', 'jasa'], true)) {
+                    $prefix = ($jasaParentId && (int) $c->parent_id === (int) $jasaParentId) || str_starts_with($c->slug, 'jasa-')
+                        ? '/jasa/'
+                        : '/k/';
                     $entries[] = [
-                        $base . '/k/' . $c->slug,
+                        $base . $prefix . $c->slug,
                         optional($c->updated_at)->toDateString() ?? $today,
                         'weekly',
                         '0.8',
@@ -66,12 +67,13 @@ class SitemapController extends Controller
             Log::warning('Sitemap categories fetch error: ' . $e->getMessage());
         }
 
-        // 2. Products
+        // 2. Products & Services (/product/{slug} or /service/{slug})
         try {
-            foreach (Service::active()->ordered()->get(['slug', 'updated_at']) as $s) {
+            foreach (Service::active()->with('category.parent')->ordered()->get(['id', 'service_category_id', 'slug', 'updated_at']) as $s) {
                 if (!empty($s->slug)) {
+                    $prefix = $s->isJasa() ? '/service/' : '/product/';
                     $entries[] = [
-                        $base . '/product/' . $s->slug,
+                        $base . $prefix . $s->slug,
                         optional($s->updated_at)->toDateString() ?? $today,
                         'weekly',
                         '0.8',
@@ -97,22 +99,6 @@ class SitemapController extends Controller
             }
         } catch (\Throwable $e) {
             Log::warning('Sitemap articles fetch error: ' . $e->getMessage());
-        }
-
-        // 4. Gallery Projects
-        try {
-            foreach (GalleryProject::active()->published()->ordered()->get(['slug', 'updated_at']) as $g) {
-                if (!empty($g->slug)) {
-                    $entries[] = [
-                        $base . '/gallery/' . $g->slug,
-                        optional($g->updated_at)->toDateString() ?? $today,
-                        'monthly',
-                        '0.6',
-                    ];
-                }
-            }
-        } catch (\Throwable $e) {
-            Log::warning('Sitemap gallery fetch error: ' . $e->getMessage());
         }
 
         // ── Build XML string ─────────────────────────────────────────────────
