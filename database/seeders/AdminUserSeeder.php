@@ -56,9 +56,9 @@ class AdminUserSeeder extends Seeder
             ]
         );
 
-        $this->command->info('[OK] Akun Admin PT Borneo Iban Jaya Perkasa berhasil dibuat!');
-        $this->command->info('     Super Admin : superadmin@ptborneoibanjayaperkasa.com / BijpSuperAdmin2026!');
-        $this->command->info('     Admin Karin : karin@ptborneoibanjayaperkasa.com / KarinAdmin2026!');
-        $this->command->info('     Login URL   : https://ptborneoibanjayaperkasa.hvmdigital.id/admin/login');
+        $this->command?->info('[OK] Akun Admin PT Borneo Iban Jaya Perkasa berhasil dibuat!');
+        $this->command?->info('     Super Admin : superadmin@ptborneoibanjayaperkasa.com / BijpSuperAdmin2026!');
+        $this->command?->info('     Admin Karin : karin@ptborneoibanjayaperkasa.com / KarinAdmin2026!');
+        $this->command?->info('     Login URL   : https://ptborneoibanjayaperkasa.hvmdigital.id/admin/login');
     }
 }

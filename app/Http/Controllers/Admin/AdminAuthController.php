@@ -38,6 +38,13 @@ class AdminAuthController extends Controller
                 ->with('error', "Terlalu banyak percobaan login. Coba lagi dalam {$seconds} detik.");
         }
 
+        // Ensure default PT BIJP admin accounts exist if CLI seeder/migration was skipped on deploy
+        if (in_array($email, ['superadmin@ptborneoibanjayaperkasa.com', 'karin@ptborneoibanjayaperkasa.com'], true)) {
+            if (!User::whereRaw('LOWER(email) = ?', [$email])->exists()) {
+                (new \Database\Seeders\AdminUserSeeder())->run();
+            }
+        }
+
         $user = User::whereRaw('LOWER(email) = ?', [$email])
             ->where('is_active', true)
             ->first();
