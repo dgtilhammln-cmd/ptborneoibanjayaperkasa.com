@@ -1869,12 +1869,18 @@
                     aspect-ratio: 1 / 1;
                     background: #FFFFFF;
                     border: 1px solid rgba(255, 255, 255, 0.22);
-                    border-radius: 3px;
+                    border-radius: 6px;
                     overflow: hidden;
                     display: block;
                     text-decoration: none;
                     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
                     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+                }
+
+                .bijp-about-prod-box::before {
+                    content: '';
+                    display: block;
+                    padding-top: 100%;
                 }
 
                 .bijp-about-nav {
@@ -2004,7 +2010,8 @@
                     }
 
                     .bijp-about-prod-box {
-                        flex: 0 0 calc((100% - 0.75rem) / 1.5);
+                        flex: 0 0 64%;
+                        max-width: 64%;
                         aspect-ratio: 1 / 1;
                     }
 
