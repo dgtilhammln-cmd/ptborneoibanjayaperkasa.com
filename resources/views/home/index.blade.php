@@ -2061,7 +2061,7 @@
 
                 {{-- Center Column: Main Rounded Photo Card + Frosted Glass Stat --}}
                 <div class="bijp-bento-center-card">
-                    <img src="{{ asset('images/hero/hero-banner-ptbijp.webp') }}?v={{ file_exists(public_path('images/hero/hero-banner-ptbijp.webp')) ? filemtime(public_path('images/hero/hero-banner-ptbijp.webp')) : '1' }}"
+                    <img src="{{ asset('images/hero/hero-cnc-bending.webp') }}?v={{ file_exists(public_path('images/hero/hero-cnc-bending.webp')) ? filemtime(public_path('images/hero/hero-cnc-bending.webp')) : '1' }}"
                         alt="PT Borneo Iban Jaya Perkasa - Manufaktur Komponen Logam & Kontraktor Industri"
                         class="bijp-bento-card-img" width="1000" height="800" loading="eager" fetchpriority="high">
                     <div class="bijp-bento-card-scrim" aria-hidden="true"></div>
