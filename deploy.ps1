@@ -1,4 +1,4 @@
-# ============================================================
+﻿# ============================================================
 # DEPLOY SCRIPT — ptborneoibanjayaperkasa.hvmdigital.id
 # Cara pakai: ./deploy
 # ============================================================
@@ -21,13 +21,19 @@ git commit -m "Deploy: update terbaru"
 # ── STEP 2: Push ke GitHub ───────────────────────────────
 Write-Host ""
 Write-Host "[2/3] Push ke GitHub..." -ForegroundColor Yellow
-git push origin main
-if ($LASTEXITCODE -ne 0) {
-    Write-Host "[ERROR] Gagal push ke GitHub!" -ForegroundColor Red
-    pause
-    exit 1
+$unpushedCount = 0
+try { $unpushedCount = [int](git rev-list "@{u}..HEAD" --count 2>$null) } catch { $unpushedCount = 1 }
+if ($unpushedCount -eq 0) {
+    Write-Host "Sudah sinkron dengan origin/main, lanjut ke Step 3..." -ForegroundColor Green
+} else {
+    git push origin main
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "[ERROR] Gagal push ke GitHub! Cek koneksi internet/DNS lalu coba lagi." -ForegroundColor Red
+        pause
+        exit 1
+    }
+    Write-Host "Push berhasil!" -ForegroundColor Green
 }
-Write-Host "Push berhasil!" -ForegroundColor Green
 
 # ── STEP 3: Deploy ke Hosting ────────────────────────────
 Write-Host ""
