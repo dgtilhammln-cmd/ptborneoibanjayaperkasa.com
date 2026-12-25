@@ -39,7 +39,7 @@ class ClientSeeder extends Seeder
             Client::create([
                 'name'      => $c['name'],
                 'logo'      => 'clients/' . $c['slug'] . '.png',
-                'alt_text'  => 'Logo ' . $c['name'] . ' - Klien Panca Jaya Equipment',
+                'alt_text'  => 'Logo ' . $c['name'] . ' - Mitra PT Borneo Iban Jaya Perkasa',
                 'city'      => $c['city'],
                 'industry'  => $c['industry'],
                 'order'     => $idx + 1,

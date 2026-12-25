@@ -39,6 +39,19 @@ class DatabaseSeeder extends Seeder
 
         // ── Admin users are seeded via AdminUserSeeder (called above) ─
 
+        // ── Testimonials (Clean legacy & seed 5 PT BIJP testimonials) ─
+        Testimonial::query()->delete();
+        $bijpTestimonials = [
+            ['name'=>'Mitra Kontrak Industri',  'company'=>'Manufaktur Jawa Timur', 'position'=>'Procurement Manager', 'content'=>'Produksi Seal Spacer dan Long Screw sesuai surat kontrak selalu presisi, rapi, dan tepat jadwal pengiriman.', 'rating'=>5, 'order'=>1, 'is_active'=>true],
+            ['name'=>'Distributor Perdagangan', 'company'=>'Surabaya & Sidoarjo',   'position'=>'Supply Partner',      'content'=>'Kualitas Bracket TV, Bracket AC, dan perkakas dari PT Borneo Iban Jaya Perkasa konsisten dengan harga yang sangat kompetitif.', 'rating'=>5, 'order'=>2, 'is_active'=>true],
+            ['name'=>'Bengkel & Part Otomotif', 'company'=>'Jawa Timur',            'position'=>'Purchasing Lead',     'content'=>'Pedal rem belakang, pangkon plat nomor, dan kunci busi selalu kokoh dan siap memenuhi kebutuhan stok rutin kami.', 'rating'=>5, 'order'=>3, 'is_active'=>true],
+            ['name'=>'Kontraktor Konstruksi',   'company'=>'Sidoarjo',              'position'=>'Project Coordinator', 'content'=>'Jasa potong, plong, tekuk, dan swaging pipa sangat membantu mempercepat fabrikasi part pagar dan komponen proyek kami.', 'rating'=>5, 'order'=>4, 'is_active'=>true],
+            ['name'=>'Produsen Audio & Custom', 'company'=>'Indonesia',             'position'=>'Production Owner',    'content'=>'Pengerjaan grill speaker, terminal salon, dan pesanan custom logam selalu responsif dengan hasil akhir yang presisi.', 'rating'=>5, 'order'=>5, 'is_active'=>true],
+        ];
+        foreach ($bijpTestimonials as $tData) {
+            Testimonial::create($tData);
+        }
+
         // ── WA Settings ─────────────────────────────────────────────
         WaSetting::query()->delete();
         WaSetting::updateOrCreate(['nomor_wa' => '081259896884'], [

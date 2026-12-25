@@ -7,7 +7,16 @@
             (object)['name'=>'Kontraktor Konstruksi',   'company'=>'Sidoarjo',              'position'=>'Project Coordinator', 'content'=>'Jasa potong, plong, tekuk, dan swaging pipa sangat membantu mempercepat fabrikasi part pagar dan komponen proyek kami.', 'rating'=>5],
             (object)['name'=>'Produsen Audio & Custom', 'company'=>'Indonesia',             'position'=>'Production Owner',    'content'=>'Pengerjaan grill speaker, terminal salon, dan pesanan custom logam selalu responsif dengan hasil akhir yang presisi.', 'rating'=>5],
         ]);
-        $dbTestis = $testimonials->filter(fn($t) => !empty($t->content) || !empty($t->name))->values();
+        $dbTestis = $testimonials->filter(function ($t) {
+            if (empty($t->content) && empty($t->name)) {
+                return false;
+            }
+            $blob = strtolower(($t->name ?? '') . ' ' . ($t->company ?? '') . ' ' . ($t->position ?? '') . ' ' . ($t->content ?? ''));
+            return !str_contains($blob, 'mardika')
+                && !str_contains($blob, 'panca jaya')
+                && !str_contains($blob, 'pancajaya')
+                && !str_contains($blob, 'trafo');
+        })->values();
         $testiItems = $dbTestis->count() >= 5
             ? $dbTestis->take(5)
             : $dbTestis->concat($fallbackTestis->slice(0, 5 - $dbTestis->count()))->values();

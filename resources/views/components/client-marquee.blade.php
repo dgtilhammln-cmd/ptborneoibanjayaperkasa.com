@@ -29,7 +29,7 @@
         ? $dbLogoClients
         : collect(\Database\Seeders\ClientSeeder::clientData())->map(fn($c) => [
             'src'  => asset('images/clients/' . $c['slug'] . '.png'),
-            'alt'  => 'Logo ' . $c['name'] . ' customer ' . (\App\Models\Setting::get('company_name', 'Panca Jaya Equipment')),
+            'alt'  => 'Logo ' . $c['name'] . ' - Mitra ' . (\App\Models\Setting::get('company_name', 'PT Borneo Iban Jaya Perkasa')),
             'name' => $c['name'],
         ]);
 
