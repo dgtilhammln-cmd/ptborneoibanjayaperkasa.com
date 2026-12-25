@@ -57,7 +57,7 @@ class ArticleController extends Controller
         $seo = [
             'title'       => $settings['meta_title_articles'] ?? ('Artikel & Informasi | Blog ' . $comp),
             'description' => $settings['meta_desc_articles'] ?? ($tagline ?: ('Kumpulan artikel dan informasi dari ' . $comp)),
-            'og_image'    => !empty($settings['og_image_default']) ? $appUrl.'/storage/'.$settings['og_image_default'] : (!empty($settings['logo']) ? $appUrl.'/storage/'.$settings['logo'] : $appUrl.'/images/og-default.jpg'),
+            'og_image'    => !empty($settings['og_image_default']) ? $appUrl.'/storage/'.$settings['og_image_default'] : $appUrl.'/images/hero/hero-banner-ptbijp.webp',
             'canonical'   => route('articles'),
             'keywords'    => $settings['meta_keywords_articles'] ?? '',
         ];
@@ -99,10 +99,16 @@ class ArticleController extends Controller
         $settings = Setting::getAllAsArray();
         $appUrl   = rtrim(config('app.url'), '/');
 
-        // OG image — absolute URL using app.url
-        $ogImg = $article->og_image
-            ? $appUrl.'/storage/'.$article->og_image
-            : ($article->image ? $appUrl.'/storage/'.$article->image : (!empty($settings['og_image_default']) ? $appUrl.'/storage/'.$settings['og_image_default'] : $appUrl.'/images/og-default.jpg'));
+        // OG image — absolute URL using app.url (preserving external URLs or images/ paths)
+        $resolveArtOg = function ($img) use ($appUrl) {
+            if (empty($img)) return null;
+            if (str_starts_with($img, 'http')) return $img;
+            if (str_starts_with(ltrim($img, '/'), 'images/')) return $appUrl . '/' . ltrim($img, '/');
+            return $appUrl . '/storage/' . ltrim($img, '/');
+        };
+        $ogImg = $resolveArtOg($article->og_image)
+            ?? $resolveArtOg($article->image)
+            ?? (!empty($settings['og_image_default']) ? $appUrl.'/storage/'.$settings['og_image_default'] : $appUrl.'/images/hero/hero-banner-ptbijp.webp');
 
         // Fix reading time from actual word count
         $wordCount  = str_word_count(strip_tags($article->content ?? ''));

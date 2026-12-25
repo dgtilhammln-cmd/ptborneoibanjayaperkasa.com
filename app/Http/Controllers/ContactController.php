@@ -20,7 +20,7 @@ class ContactController extends Controller
             'title'       => $settings['meta_title_contact'] ?? ('Hubungi Kami | ' . $comp),
             'description' => $settings['meta_desc_contact'] ?? ($tagline ?: ('Hubungi ' . $comp . ' untuk konsultasi dan informasi lebih lanjut.')),
             'keywords'    => $settings['meta_keywords_contact'] ?? '',
-            'og_image'    => !empty($settings['og_image_default']) ? asset('storage/'.$settings['og_image_default']) : (!empty($settings['logo']) ? asset('storage/'.$settings['logo']) : asset('images/og-default.jpg')),
+            'og_image'    => !empty($settings['og_image_default']) ? asset('storage/'.$settings['og_image_default']) : asset('images/hero/hero-banner-ptbijp.webp'),
             'canonical'   => route('contact'),
         ];
 

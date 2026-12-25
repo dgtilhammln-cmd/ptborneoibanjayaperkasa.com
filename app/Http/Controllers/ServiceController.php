@@ -120,7 +120,7 @@ class ServiceController extends Controller
             'title'       => $settings['meta_title_services'] ?? ('Katalog Produk | ' . $comp),
             'description' => $settings['meta_desc_services'] ?? ($tagline ?: ('Katalog Produk & Jasa Fabrikasi Logam ' . $comp)),
             'keywords'    => $settings['meta_keywords_services'] ?? '',
-            'og_image'    => !empty($settings['og_image_default']) ? asset('storage/'.$settings['og_image_default']) : (!empty($settings['logo']) ? asset('storage/'.$settings['logo']) : asset('images/og-default.jpg')),
+            'og_image'    => !empty($settings['og_image_default']) ? asset('storage/'.$settings['og_image_default']) : asset('images/hero/hero-banner-ptbijp.webp'),
             'canonical'   => route('products'),
         ];
 
@@ -191,7 +191,7 @@ class ServiceController extends Controller
         if (!empty($rawCatImg)) {
             $catOgImage = str_starts_with($rawCatImg, 'http') ? $rawCatImg : asset('storage/' . ltrim($rawCatImg, '/'));
         } else {
-            $catOgImage = !empty($settings['og_image_default']) ? asset('storage/' . ltrim($settings['og_image_default'], '/')) : (!empty($settings['logo']) ? asset('storage/' . ltrim($settings['logo'], '/')) : asset('images/footer-logo-mse.png'));
+            $catOgImage = !empty($settings['og_image_default']) ? asset('storage/' . ltrim($settings['og_image_default'], '/')) : asset('images/hero/hero-banner-ptbijp.webp');
         }
 
         $seo = [
@@ -259,11 +259,10 @@ class ServiceController extends Controller
         }
         $testimonials = Testimonial::active()->ordered()->get()->unique('name');
 
-        $rawServiceImg = !empty($service->og_image) ? $service->og_image : $service->image;
-        if (!empty($rawServiceImg)) {
-            $productOgImage = str_starts_with($rawServiceImg, 'http')
-                ? $rawServiceImg
-                : asset('storage/' . ltrim($rawServiceImg, '/'));
+        if (!empty($service->og_image)) {
+            $productOgImage = str_starts_with($service->og_image, 'http')
+                ? $service->og_image
+                : asset('storage/' . ltrim($service->og_image, '/'));
         } else {
             $productOgImage = $service->image_url;
         }

@@ -176,23 +176,36 @@
             ? asset('storage/' . ltrim($service->og_image, '/'))
             : $service->image_url;
     }
-    // If controller fell back to square logo or empty, use landscape hero image for og:image
+    // If controller fell back to square logo, missing og-default.jpg, or empty, use landscape hero image for og:image
     $normalizedRawOg = $rawOg ? preg_replace('#^https?://[^/]+#', $appUrl, $rawOg) : null;
-    if (empty($rawOg) || $normalizedRawOg === $logoUrl) {
+    $isBrokenFallback = empty($rawOg)
+        || $normalizedRawOg === $logoUrl
+        || str_contains((string) $rawOg, 'og-default.jpg')
+        || str_contains((string) $rawOg, 'footer-logo-mse.png');
+
+    if ($isBrokenFallback) {
         $defaultOgPath = \App\Models\Setting::get('og_image_default');
-        if (!empty($defaultOgPath)) {
+        if (!empty($defaultOgPath) && file_exists(public_path('storage/' . ltrim($defaultOgPath, '/')))) {
             $rawOg = $appUrl . '/storage/' . ltrim($defaultOgPath, '/');
         } else {
             $heroSlideImg = \App\Models\HeroSlide::active()->ordered()->value('image');
-            $rawOg = !empty($heroSlideImg)
+            $rawOg = (!empty($heroSlideImg) && file_exists(public_path('storage/' . ltrim($heroSlideImg, '/'))))
                 ? $appUrl . '/storage/' . ltrim($heroSlideImg, '/')
                 : $appUrl . '/images/hero/hero-banner-ptbijp.webp';
         }
     }
 
-    $ogImage          = preg_match('#^https?://#', $rawOg)
-                          ? preg_replace('#^https?://[^/]+#', $appUrl, $rawOg)
-                          : $appUrl . '/' . ltrim($rawOg, '/');
+    if (preg_match('#^https?://([^/]+)#i', (string) $rawOg, $ogHostMatch)) {
+        $ogHost = strtolower($ogHostMatch[1]);
+        $isLocalOrLegacyHost = str_contains($ogHost, 'localhost')
+            || str_starts_with($ogHost, '127.0.0.1')
+            || str_contains($ogHost, 'pancajayaequipment');
+        $ogImage = $isLocalOrLegacyHost
+            ? preg_replace('#^https?://[^/]+#', $appUrl, $rawOg)
+            : $rawOg;
+    } else {
+        $ogImage = $appUrl . '/' . ltrim((string) $rawOg, '/');
+    }
 
     // Store FAQs (Only shown on Homepage & Contact page)
     $faqRaw = \App\Models\Setting::get('seo_faq_json');

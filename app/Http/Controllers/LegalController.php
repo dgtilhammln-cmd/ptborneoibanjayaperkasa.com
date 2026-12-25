@@ -15,7 +15,7 @@ class LegalController extends Controller
             'title'       => 'Syarat & Ketentuan (Terms & Conditions) | ' . $comp,
             'description' => 'Syarat dan ketentuan layanan manufaktur, perdagangan, dan jasa fabrikasi logam oleh ' . $comp . '.',
             'keywords'    => 'terms and conditions, syarat dan ketentuan, pt borneo iban jaya perkasa, bijp',
-            'og_image'    => !empty($settings['og_image_default']) ? asset('storage/'.$settings['og_image_default']) : (!empty($settings['logo']) ? asset('storage/'.$settings['logo']) : asset('images/og-default.jpg')),
+            'og_image'    => !empty($settings['og_image_default']) ? asset('storage/'.$settings['og_image_default']) : asset('images/hero/hero-banner-ptbijp.webp'),
             'canonical'   => url('/terms-and-conditions'),
         ];
 
@@ -31,7 +31,7 @@ class LegalController extends Controller
             'title'       => 'Kebijakan Privasi (Privacy Policy) | ' . $comp,
             'description' => 'Kebijakan privasi dan perlindungan data pelanggan serta mitra kerja ' . $comp . '.',
             'keywords'    => 'privacy policy, kebijakan privasi, pt borneo iban jaya perkasa, perlindungan data',
-            'og_image'    => !empty($settings['og_image_default']) ? asset('storage/'.$settings['og_image_default']) : (!empty($settings['logo']) ? asset('storage/'.$settings['logo']) : asset('images/og-default.jpg')),
+            'og_image'    => !empty($settings['og_image_default']) ? asset('storage/'.$settings['og_image_default']) : asset('images/hero/hero-banner-ptbijp.webp'),
             'canonical'   => url('/privacy-policy'),
         ];
 

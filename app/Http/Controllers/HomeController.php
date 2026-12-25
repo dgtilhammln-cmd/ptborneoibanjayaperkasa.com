@@ -102,10 +102,10 @@ class HomeController extends Controller
         $comp    = Setting::get('company_name', config('app.name'));
         $tagline = Setting::get('company_tagline', '');
         $seo = [
-            'title'       => $settings['meta_title_home'] ?? ($comp . ($tagline ? ' — ' . $tagline : '')),
+            'title'       => $settings['meta_title_home'] ?? ($comp . ($tagline ? ' - ' . $tagline : '')),
             'description' => $settings['meta_desc_home']  ?? ($tagline ?: $comp),
             'keywords'    => $settings['meta_keywords_home'] ?? '',
-            'og_image'    => !empty($settings['og_image_default']) ? asset('storage/'.$settings['og_image_default']) : (!empty($settings['logo']) ? asset('storage/'.$settings['logo']) : asset('favicon.ico')),
+            'og_image'    => !empty($settings['og_image_default']) ? asset('storage/'.$settings['og_image_default']) : asset('images/hero/hero-banner-ptbijp.webp'),
             'canonical'   => route('home'),
         ];
 

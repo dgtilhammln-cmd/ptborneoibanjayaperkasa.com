@@ -20,7 +20,7 @@ class GalleryController extends Controller
             'title'      => $settings['meta_title_gallery'] ?? ('Galeri Pengerjaan & Produk | ' . $comp),
             'description'=> $settings['meta_desc_gallery'] ?? ('Dokumentasi produk dan pengiriman ' . $comp . ' di seluruh Indonesia.'),
             'keywords'   => $settings['meta_keywords_gallery'] ?? '',
-            'og_image'   => !empty($settings['og_image_default']) ? asset('storage/'.$settings['og_image_default']) : (!empty($settings['logo']) ? asset('storage/'.$settings['logo']) : asset('images/og-default.jpg')),
+            'og_image'   => !empty($settings['og_image_default']) ? asset('storage/'.$settings['og_image_default']) : asset('images/hero/hero-banner-ptbijp.webp'),
             'canonical'  => route('gallery'),
         ];
 
@@ -44,7 +44,7 @@ class GalleryController extends Controller
         $seo = [
             'title'      => $item->meta_title,
             'description'=> $item->meta_desc,
-            'og_image'   => $item->og_image_url ?: (!empty($settings['og_image_default']) ? asset('storage/'.$settings['og_image_default']) : asset('images/og-default.jpg')),
+            'og_image'   => $item->og_image_url ?: (!empty($settings['og_image_default']) ? asset('storage/'.$settings['og_image_default']) : asset('images/hero/hero-banner-ptbijp.webp')),
             'canonical'  => route('gallery.show', $slug),
             'og_type'    => 'article',
             'robots'     => 'noindex, nofollow',

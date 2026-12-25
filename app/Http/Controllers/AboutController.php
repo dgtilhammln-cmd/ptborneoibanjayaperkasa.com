@@ -22,7 +22,7 @@ class AboutController extends Controller
             'title'       => $settings['meta_title_about'] ?? ('Tentang Kami | ' . $comp),
             'description' => $settings['meta_desc_about'] ?? ($tagline ?: ('Profil Perusahaan ' . $comp)),
             'keywords'    => $settings['meta_keywords_about'] ?? '',
-            'og_image'    => !empty($settings['og_image_default']) ? asset('storage/'.$settings['og_image_default']) : (!empty($settings['logo']) ? asset('storage/'.$settings['logo']) : asset('images/og-default.jpg')),
+            'og_image'    => !empty($settings['og_image_default']) ? asset('storage/'.$settings['og_image_default']) : asset('images/hero/hero-banner-ptbijp.webp'),
             'canonical'   => route('about'),
         ];
 
