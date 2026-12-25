@@ -1441,26 +1441,31 @@
                 padding: 0.25rem 0;
             }
 
-            .bijp-bento-top-pill {
+            .bijp-bento-rating-row {
                 display: inline-flex;
                 align-items: center;
                 gap: 0.45rem;
                 align-self: flex-start;
-                background: #FFFFFF;
-                border: 1px solid #E2E8F0;
-                border-radius: 999px;
-                padding: 0.34rem 0.85rem;
-                font-size: 0.72rem;
-                font-weight: 500;
-                color: #334155;
-                margin-bottom: 1.15rem;
+                margin-bottom: 1.05rem;
+                font-size: 0.84rem;
+                color: #0F172A;
             }
 
-            .bijp-bento-top-pill-dot {
-                width: 5px;
-                height: 5px;
-                border-radius: 50%;
-                background: #1D4ED8;
+            .bijp-bento-rating-stars {
+                display: inline-flex;
+                align-items: center;
+                gap: 2px;
+                color: #F59E0B;
+            }
+
+            .bijp-bento-rating-score {
+                font-weight: 700;
+                color: #0F172A;
+            }
+
+            .bijp-bento-rating-label {
+                font-weight: 500;
+                color: #475569;
             }
 
             /* Stepped Cutout Headline Overlapping Deeply into Center Photo */
@@ -1475,13 +1480,13 @@
             .bijp-bento-h-line {
                 display: inline-flex;
                 align-items: center;
-                gap: 0.7rem;
+                gap: 0.65rem;
                 background: #F2F5F8;
-                padding: 0.08rem 1.45rem 0.16rem 0;
+                padding: 0.08rem 1.35rem 0.16rem 0;
                 border-radius: 0 20px 20px 0;
-                font-size: clamp(2.15rem, 3.85vw, 3.45rem);
+                font-size: clamp(1.7rem, 2.95vw, 2.65rem);
                 font-weight: 400;
-                line-height: 1.12;
+                line-height: 1.14;
                 letter-spacing: -0.025em;
                 color: #0F172A;
                 white-space: nowrap;
@@ -1923,8 +1928,9 @@
                     gap: 1.15rem;
                 }
 
-                .bijp-bento-top-pill {
-                    margin-bottom: 0.85rem;
+                .bijp-bento-rating-row {
+                    margin-bottom: 0.8rem;
+                    font-size: 0.78rem;
                 }
 
                 .bijp-bento-h-line {
@@ -2003,13 +2009,20 @@
                 {{-- Left Column: Pill + Stepped Cutout Headline + 3 Icons + Copy + Dual Pills --}}
                 <div class="bijp-bento-left">
                     <div>
-                        <span class="bijp-bento-top-pill">
-                            <span class="bijp-bento-top-pill-dot"></span>
-                            manufaktur logam
-                        </span>
+                        <div class="bijp-bento-rating-row" aria-label="Rating 5.0 Terpercaya">
+                            <span class="bijp-bento-rating-stars" aria-hidden="true">
+                                @for($st = 0; $st < 5; $st++)
+                                    <svg width="15" height="15" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                    </svg>
+                                @endfor
+                            </span>
+                            <span class="bijp-bento-rating-score">5.0</span>
+                            <span class="bijp-bento-rating-label">(Terpercaya)</span>
+                        </div>
 
-                        <h1 class="bijp-bento-headline-wrap" aria-label="Presisi Logam Mutu Terjaga Tanpa Kompromi">
-                            <span class="bijp-bento-h-line">Presisi Logam</span>
+                        <h1 class="bijp-bento-headline-wrap" aria-label="Pusat Fabrikasi Logam dan Komponen Custom Waru - Sidoarjo">
+                            <span class="bijp-bento-h-line">Pusat Fabrikasi</span>
                             <br>
                             <span class="bijp-bento-h-line is-step2">
                                 <span class="bijp-bento-h-icon" aria-hidden="true">
@@ -2018,10 +2031,10 @@
                                     </svg>
                                 </span>
                                 <span class="bijp-bento-h-sep" aria-hidden="true"></span>
-                                <span class="bijp-bento-h-blue">Mutu Terjaga</span>
+                                <span class="bijp-bento-h-blue">Logam &amp; Komponen</span>
                             </span>
                             <br>
-                            <span class="bijp-bento-h-line is-step3">Tanpa Kompromi</span>
+                            <span class="bijp-bento-h-line is-step3">Custom Waru - Sidoarjo</span>
                         </h1>
 
                         <div class="bijp-bento-icons-row" aria-hidden="true">
@@ -2045,7 +2058,7 @@
 
                     <div class="bijp-bento-left-bottom">
                         <p class="bijp-bento-desc">
-                            <span class="bijp-bento-divider-line" aria-hidden="true"></span>PT Borneo Iban Jaya Perkasa menghadirkan komponen logam presisi, perdagangan grosir &amp; satuan, serta jasa fabrikasi terpercaya sejak 2007.
+                            <span class="bijp-bento-divider-line" aria-hidden="true"></span>Menangani segala kebutuhan olah logam mulai dari jasa maklon hingga produksi massal komponen audio, bangunan, dan otomotif dengan harga kompetitif.
                         </p>
                         <div class="bijp-bento-ctas">
                             <a href="{{ route('contact') }}" class="bijp-bento-btn-primary">
