@@ -5787,7 +5787,7 @@
                 var landDots = [];
                 var seaCanvas = null;
                 var cities = [
-                    { name: 'SURABAYA (HQ)', lon: 112.75, lat: -7.25, hq: true },
+                    { name: 'SIDOARJO (HQ)', lon: 112.75, lat: -7.36, hq: true },
                     { name: 'JAKARTA', lon: 106.85, lat: -6.21, hq: false },
                     { name: 'MEDAN', lon: 98.67, lat: 3.59, hq: false },
                     { name: 'BALIKPAPAN', lon: 116.83, lat: -1.27, hq: false },
