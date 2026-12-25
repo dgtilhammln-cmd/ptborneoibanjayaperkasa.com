@@ -402,7 +402,7 @@ class ServiceController extends Controller
         $faqsRaw = is_array($service->faqs) && !empty($service->faqs) ? $service->faqs : [
             ['q' => 'Bisa beli grosir maupun satuan?', 'a' => 'Ya, PT Borneo Iban Jaya Perkasa melayani pembelian satuan, grosir partai besar, serta produksi kontrak industri dengan pengiriman ke seluruh Indonesia.'],
             ['q' => 'Apakah menerima pesanan custom atau jasa fabrikasi?', 'a' => 'Tentu, tersedia pesanan custom sesuai gambar kerja serta jasa potong, plong (punching), tekuk (bending), dan swaging pipa.'],
-            ['q' => 'Bagaimana cara konsultasi dan pemesanan?', 'a' => 'Hubungi tim kami melalui WhatsApp 0812-5989-6884 atau kunjungi workshop kami di Jl. Ngingas Selatan No.31, Waru, Sidoarjo.']
+            ['q' => 'Bagaimana cara konsultasi dan pemesanan?', 'a' => 'Cukup klik tombol WhatsApp di pojok kanan bawah untuk terhubung langsung dengan tim kami.']
         ];
 
         $faqEntities = [];

@@ -128,7 +128,7 @@ class SeoSeeder extends Seeder
             ],
             [
                 'question' => 'Bagaimana cara konsultasi & pemesanan?',
-                'answer'   => 'Hubungi WhatsApp 0812-5989-6884, telepon (031) 8559-7449, atau kunjungi Jl. Ngingas Selatan No.31, Waru, Sidoarjo.',
+                'answer'   => 'Cukup klik tombol WhatsApp di pojok kanan bawah untuk konsultasi spesifikasi, penawaran harga, dan pemesanan.',
                 'show'     => '1',
             ],
         ];

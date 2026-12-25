@@ -4898,12 +4898,12 @@
                 ],
                 [
                     'question' => 'Di mana lokasi kantor dan workshop PT Borneo Iban Jaya Perkasa?',
-                    'answer' => 'Kami berlokasi di Jim Ngingas Selatan RT 2 RW 1 Nomor 29, Waru, Sidoarjo, Jawa Timur, dan siap melayani kemitraan bisnis serta pengiriman ke berbagai wilayah di Indonesia.',
+                    'answer' => 'Kami berbasis di Waru, Sidoarjo, Jawa Timur, dan siap melayani kemitraan bisnis serta pengiriman ke berbagai wilayah di Indonesia.',
                     'show' => '1'
                 ],
                 [
                     'question' => 'Bagaimana cara konsultasi atau meminta penawaran harga?',
-                    'answer' => 'Silakan hubungi tim kami melalui telepon (031) 8559-7449, WhatsApp 0812-5989-6884, email pt.borneoibanjayaperkasa@gmail.com, atau kunjungi <a href="/contact" style="color:#0084ff;font-weight:700;text-decoration:underline;">Halaman Kontak</a> kami.',
+                    'answer' => 'Cukup klik tombol WhatsApp di pojok kanan bawah atau kunjungi <a href="/contact" style="color:#0084ff;font-weight:700;text-decoration:underline;">Halaman Kontak</a> kami.',
                     'show' => '1'
                 ]
             ];

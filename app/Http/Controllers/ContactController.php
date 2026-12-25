@@ -35,7 +35,7 @@ class ContactController extends Controller
             ],
             [
                 'q' => 'Bagaimana cara konsultasi atau meminta penawaran harga?',
-                'a' => 'Hubungi WhatsApp 0812-5989-6884, telepon (031) 8559-7449, atau kunjungi Jl. Ngingas Selatan No.31, Ngingas, Kec. Waru, Sidoarjo.'
+                'a' => 'Cukup klik tombol WhatsApp di pojok kanan bawah atau isi formulir kontak di halaman ini untuk konsultasi dan penawaran harga.'
             ]
         ];
 

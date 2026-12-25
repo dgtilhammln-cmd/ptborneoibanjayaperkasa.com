@@ -227,7 +227,7 @@
             ],
             [
                 'question' => 'Bagaimana cara konsultasi dan pemesanan?',
-                'answer'   => 'Hubungi tim kami melalui WhatsApp di ' . $phoneIntl . ' atau kunjungi workshop kami di Jl. Ngingas Selatan No.31, Waru, Sidoarjo.',
+                'answer'   => 'Cukup klik tombol WhatsApp di pojok kanan bawah untuk terhubung langsung dengan tim kami.',
                 'show'     => '1'
             ]
         ];

@@ -27,7 +27,7 @@ class PjeArticleSeeder extends Seeder
             ['key' => 'page_articles_side_card_btn_url', 'value' => '/contact', 'type' => 'text', 'group' => 'page_hero'],
             ['key' => 'page_articles_cta_label',         'value' => 'MITRA MANUFAKTUR TERPERCAYA', 'type' => 'text', 'group' => 'page_hero'],
             ['key' => 'page_articles_cta_title',         'value' => 'Siap Diskusikan Kebutuhan Produk & Fabrikasi Anda?', 'type' => 'text', 'group' => 'page_hero'],
-            ['key' => 'page_articles_cta_desc',          'value' => 'Hubungi PT Borneo Iban Jaya Perkasa via WhatsApp 0812-5989-6884 atau (031) 8559-7449. Melayani pengiriman dan kemitraan ke seluruh Indonesia.', 'type' => 'text', 'group' => 'page_hero'],
+            ['key' => 'page_articles_cta_desc',          'value' => 'Klik tombol WhatsApp di pojok kanan bawah untuk konsultasi produk & jasa fabrikasi. Melayani pengiriman dan kemitraan ke seluruh Indonesia.', 'type' => 'text', 'group' => 'page_hero'],
         ];
 
         foreach ($settings as $s) {
@@ -68,7 +68,7 @@ class PjeArticleSeeder extends Seeder
                     . '<li><strong>Perdagangan Berkelanjutan:</strong> Menyuplai produk siap jual seperti <em>Pedal Rem Belakang</em>, <em>Bracket TV Dinding</em>, perkakas tukang, hingga part sound system.</li>'
                     . '<li><strong>Jasa Fabrikasi Logam:</strong> Membantu pelaku usaha dan kontraktor lewat layanan jasa potong, plong, tekuk, dan swaging pipa.</li>'
                     . '</ul>'
-                    . '<p>Berlokasi di <strong>Jl. Ngingas Selatan No.31, Waru, Sidoarjo</strong>, kami percaya bahwa hubungan bisnis jangka panjang selalu dimulai dari dua hal sederhana: kualitas yang konsisten dan harga yang masuk akal.</p>',
+                    . '<p>Berbasis di <strong>Waru, Sidoarjo</strong>, kami percaya bahwa hubungan bisnis jangka panjang selalu dimulai dari dua hal sederhana: kualitas yang konsisten dan harga yang masuk akal.</p>',
             ],
             [
                 'title'        => 'Mengenal Jasa Potong, Plong, Tekuk & Swaging Pipa: Biar Proyek Gak Buang Waktu',
@@ -200,13 +200,13 @@ class PjeArticleSeeder extends Seeder
                 'faqs'         => [
                     [
                         'q' => 'Bagaimana alur pemesanan custom produk di PT Borneo Iban Jaya Perkasa?',
-                        'a' => 'Anda dapat mengirimkan contoh barang, sketsa ukuran, atau gambar kerja ke tim kami via WhatsApp 0812-5989-6884 atau datang ke Jl. Ngingas Selatan No.31, Waru, Sidoarjo untuk diskusi spesifikasi dan penawaran harga.',
+                        'a' => 'Anda dapat mengirimkan contoh barang, sketsa ukuran, atau gambar kerja dengan menekan tombol WhatsApp di pojok kanan bawah untuk diskusi spesifikasi dan penawaran harga.',
                     ],
                 ],
                 'content'      => '<p>Kebutuhan tiap usaha berbeda-beda. Ada bengkel audio yang butuh <strong>Grill Speaker</strong> dan <strong>Terminal Salon</strong> dengan ukuran tertentu, ada pula usaha otomotif yang membutuhkan <strong>Kunci Busi Motor 2-Tak</strong> atau <strong>Pangkon Plat Nomor</strong> dengan spesifikasi khusus.</p>'
                     . '<h2>Fleksibel Sesuai Kebutuhan Anda</h2>'
                     . '<p>Di <strong>PT Borneo Iban Jaya Perkasa</strong>, selain memproduksi lini produk standar yang siap kirim, kami juga menerima <strong>pesanan produk custom</strong> sesuai syarat dan ketentuan. Tim kami akan membantu mengecek kelayakan produksi agar hasilnya presisi dan tetap ekonomis.</p>'
-                    . '<p>Tertarik berdiskusi? Hubungi kami di <strong>(031) 8559-7449</strong>, WhatsApp <strong>0812-5989-6884</strong>, atau email <strong>pt.borneoibanjayaperkasa@gmail.com</strong>.</p>',
+                    . '<p>Tertarik berdiskusi? Klik <strong>tombol WhatsApp di pojok kanan bawah</strong> untuk terhubung langsung dengan tim kami.</p>',
             ],
         ];
 

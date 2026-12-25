@@ -235,7 +235,7 @@ class PjeProductSeeder extends Seeder
                       . "<h4>Aplikasi Penggunaan &amp; Tips Pemilihan</h4>"
                       . "<p>{$name} sangat ideal digunakan untuk {$useCase}. Saat memilih {$name}, pastikan spesifikasi ketebalan, ukuran, dan finishing sesuai dengan beban kerja di lapangan-tim kami siap membantu merekomendasikan varian terbaik maupun menerima penyesuaian custom sesuai kebutuhan Anda.</p>"
                       . "<h4>Area Layanan &amp; Pemesanan Seluruh Indonesia</h4>"
-                      . "<p>Berlokasi di <strong>Jim Ngingas Selatan RT 2 RW 1 Nomor 29, Waru, Sidoarjo, Jawa Timur</strong>, kami melayani pengiriman aman dan tepat waktu ke <strong>seluruh Indonesia</strong> (Surabaya, Sidoarjo, Jawa Timur, Jabodetabek, Jawa Tengah, Jawa Barat, Sumatera, Kalimantan, Sulawesi, Bali, hingga Indonesia Timur). Hubungi tim kami di <strong>(031) 8559-7449</strong>, WhatsApp <strong>0812-5989-6884</strong>, atau email <strong>pt.borneoibanjayaperkasa@gmail.com</strong> untuk konsultasi dan penawaran harga terbaik.</p>";
+                      . "<p>Berbasis di <strong>Waru, Sidoarjo, Jawa Timur</strong>, kami melayani pengiriman aman dan tepat waktu ke <strong>seluruh Indonesia</strong> (Surabaya, Sidoarjo, Jawa Timur, Jabodetabek, Jawa Tengah, Jawa Barat, Sumatera, Kalimantan, Sulawesi, Bali, hingga Indonesia Timur). Klik <strong>tombol WhatsApp di pojok kanan bawah</strong> untuk konsultasi dan penawaran harga terbaik.</p>";
 
                 $svcPayload = array_intersect_key([
                     'service_category_id' => $cat->id,
@@ -257,7 +257,7 @@ class PjeProductSeeder extends Seeder
                         ['key' => 'Produsen & Distributor', 'value' => 'PT Borneo Iban Jaya Perkasa'],
                         ['key' => 'Skala Pemesanan',        'value' => 'Grosir & Satuan'],
                         ['key' => 'Area Layanan',           'value' => 'Seluruh Indonesia'],
-                        ['key' => 'Lokasi Workshop',        'value' => 'Jim Ngingas Selatan RT 2 RW 1 No. 29, Waru, Sidoarjo'],
+                        ['key' => 'Lokasi Workshop',        'value' => 'Waru, Sidoarjo, Jawa Timur'],
                         ['key' => 'Legalitas Resmi',        'value' => 'NIB 9120206942602'],
                     ],
                     'faqs' => [
@@ -267,11 +267,11 @@ class PjeProductSeeder extends Seeder
                         ],
                         [
                             'question' => "Apakah melayani pengiriman {$name} ke seluruh Indonesia?",
-                            'answer'   => "Ya. Workshop kami berlokasi di Jim Ngingas Selatan RT 2 RW 1 Nomor 29, Waru, Sidoarjo, dan siap mengirimkan {$name} ke seluruh wilayah Indonesia.",
+                            'answer'   => "Ya. Berbasis di Waru, Sidoarjo, kami siap mengirimkan {$name} ke seluruh wilayah Indonesia.",
                         ],
                         [
                             'question' => "Bagaimana cara memesan atau meminta penawaran harga {$name}?",
-                            'answer'   => "Silakan hubungi kami via WhatsApp di 0812-5989-6884, telepon (031) 8559-7449, atau email pt.borneoibanjayaperkasa@gmail.com.",
+                            'answer'   => "Cukup klik tombol WhatsApp di pojok kanan bawah untuk konsultasi langsung dan penawaran harga terbaik.",
                         ],
                     ],
                 ], array_flip($serviceCols));
@@ -306,7 +306,7 @@ class PjeProductSeeder extends Seeder
                       . "<li><strong>Legalitas Lengkap:</strong> Didukung badan hukum resmi PT dengan SK Kemenkumham <strong>AHU-0045445.AH.01.01 Tahun 2019</strong> dan NIB <strong>9120206942602</strong>.</li>"
                       . "</ul>"
                       . "<h4>Cara Pemesanan &amp; Jangkauan Layanan Seluruh Indonesia</h4>"
-                      . "<p>Workshop kami berlokasi di <strong>Jim Ngingas Selatan RT 2 RW 1 Nomor 29, Waru, Sidoarjo, Jawa Timur</strong> dan melayani mitra bisnis di <strong>seluruh Indonesia</strong>. Kirimkan spesifikasi ukuran atau kebutuhan proyek Anda melalui WhatsApp <strong>0812-5989-6884</strong>, telepon <strong>(031) 8559-7449</strong>, atau email <strong>pt.borneoibanjayaperkasa@gmail.com</strong> untuk konsultasi teknis dan estimasi harga terbaik.</p>";
+                      . "<p>Berbasis di <strong>Waru, Sidoarjo, Jawa Timur</strong>, kami melayani mitra bisnis di <strong>seluruh Indonesia</strong>. Klik <strong>tombol WhatsApp di pojok kanan bawah</strong> untuk mengirimkan spesifikasi ukuran, gambar kerja, dan mendapatkan estimasi harga terbaik.</p>";
 
                 $svcPayload = array_intersect_key([
                     'service_category_id' => $cat->id,
