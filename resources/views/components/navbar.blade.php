@@ -2984,6 +2984,7 @@
         }
 
         .nav-logo-img-wrap {
+            position: relative;
             width: 42px;
             height: 42px;
             border-radius: 50%;
@@ -2996,10 +2997,33 @@
         }
 
         .nav-logo-img-wrap img {
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
             object-fit: contain;
             padding: 4px;
+        }
+
+        @keyframes bijpLogoStaticCycle {
+            0%, 44%   { opacity: 1; transform: scale(1); }
+            50%, 92%  { opacity: 0; transform: scale(0.88); }
+            98%, 100% { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes bijpLogoAnimCycle {
+            0%, 44%   { opacity: 0; transform: scale(0.88); }
+            50%, 92%  { opacity: 1; transform: scale(1); }
+            98%, 100% { opacity: 0; transform: scale(0.88); }
+        }
+
+        .nav-logo-static {
+            animation: bijpLogoStaticCycle 8s ease-in-out infinite;
+        }
+
+        .nav-logo-anim {
+            opacity: 0;
+            animation: bijpLogoAnimCycle 8s ease-in-out infinite;
         }
 
         .nav-logo-text {
@@ -3209,7 +3233,10 @@
             <a href="{{ route('home') }}" class="nav-pill-box nav-pill-logo">
                 <div class="nav-logo-img-wrap">
                     @if($logo)
-                        <img src="{{ asset('storage/' . $logo) }}" alt="{{ $companyName }}" loading="eager" decoding="async" fetchpriority="high">
+                        <img src="{{ asset('storage/' . $logo) }}" alt="{{ $companyName }}" class="nav-logo-static" loading="eager" decoding="async" fetchpriority="high" data-no-blur>
+                        @if(file_exists(public_path('images/gear_bird_loading.webp')))
+                            <img src="{{ asset('images/gear_bird_loading.webp') }}" alt="{{ $companyName }}" class="nav-logo-anim" loading="eager" decoding="async" data-no-blur>
+                        @endif
                     @else
                         <span style="font-weight:800;color:{{ $headerAccent }};font-size:1rem;">{{ $companyName }}</span>
                     @endif
