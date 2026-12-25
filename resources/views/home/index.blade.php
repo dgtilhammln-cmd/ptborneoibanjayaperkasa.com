@@ -1497,13 +1497,13 @@
             }
 
             .bijp-bento-h-line.is-step2 {
-                padding-left: 1.1rem;
+                padding-left: 0;
                 padding-right: 1.6rem;
                 border-radius: 0 20px 20px 0;
             }
 
             .bijp-bento-h-line.is-step3 {
-                padding-left: 2.15rem;
+                padding-left: 0;
                 padding-right: 1.55rem;
                 border-radius: 0 20px 20px 0;
             }
@@ -2068,11 +2068,6 @@
                     <div class="bijp-bento-dots-bl" aria-hidden="true">
                         <span class="is-on"></span>
                         <span></span>
-                    </div>
-
-                    <div class="bijp-bento-stat-box">
-                        <div class="bijp-bento-stat-num">19+ Thn</div>
-                        <p class="bijp-bento-stat-txt">Berpengalaman memproduksi komponen logam presisi sejak 2007</p>
                     </div>
 
                     <div class="bijp-bento-bottom-pills">
