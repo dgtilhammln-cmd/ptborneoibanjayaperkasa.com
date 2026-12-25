@@ -241,7 +241,7 @@
                 </p>
             </div>
             <div class="pje-hist-pill-img">
-                <img src="{{ $historyImg }}" alt="Sejarah Panca Jaya Equipment" loading="lazy">
+                <img src="{{ $historyImg }}" alt="Hasil Fabrikasi Logam Presisi - Sejarah PT Borneo Iban Jaya Perkasa" loading="lazy">
             </div>
         </div>
 
