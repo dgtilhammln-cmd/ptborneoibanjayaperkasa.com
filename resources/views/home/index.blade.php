@@ -2036,24 +2036,6 @@
                             <br>
                             <span class="bijp-bento-h-line is-step3">Custom Waru - Sidoarjo</span>
                         </h1>
-
-                        <div class="bijp-bento-icons-row" aria-hidden="true">
-                            <span class="bijp-bento-circle-badge" title="Kontrak Industri">
-                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                                </svg>
-                            </span>
-                            <span class="bijp-bento-circle-badge" title="Grosir & Satuan">
-                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
-                                </svg>
-                            </span>
-                            <span class="bijp-bento-circle-badge" title="Jasa Fabrikasi Presisi">
-                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
-                                </svg>
-                            </span>
-                        </div>
                     </div>
 
                     <div class="bijp-bento-left-bottom">
@@ -2077,17 +2059,6 @@
                         alt="PT Borneo Iban Jaya Perkasa - Manufaktur Komponen Logam & Kontraktor Industri"
                         class="bijp-bento-card-img" width="1000" height="800" loading="eager" fetchpriority="high">
                     <div class="bijp-bento-card-scrim" aria-hidden="true"></div>
-
-                    <div class="bijp-bento-glass-tags-top">
-                        <span class="bijp-bento-glass-pill">
-                            <span class="bijp-bento-glass-pill-dot"></span>
-                            Kontrak Industri
-                        </span>
-                        <span class="bijp-bento-glass-pill">
-                            <span class="bijp-bento-glass-pill-dot"></span>
-                            Produk Custom
-                        </span>
-                    </div>
 
                     <div class="bijp-bento-dots-tr" aria-hidden="true">
                         <span></span>
