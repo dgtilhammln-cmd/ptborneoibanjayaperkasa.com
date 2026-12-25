@@ -1754,7 +1754,7 @@
 
                 .bijp-about-left {
                     position: relative;
-                    padding: 3.5rem 2.75rem 15.5rem 1.5rem;
+                    padding: 3.5rem 2.75rem 17.5rem 1.5rem;
                     background:
                         linear-gradient(135deg, rgba(10, 14, 24, 0.78) 0%, rgba(16, 40, 102, 0.62) 60%, rgba(10, 14, 24, 0.85) 100%),
                         url('{{ asset('images/layanan-3d-metal.png') }}') center right / cover no-repeat,
@@ -1782,7 +1782,7 @@
 
                 .bijp-about-right {
                     position: relative;
-                    padding: 3.5rem 1.5rem 15.5rem 3rem;
+                    padding: 3.5rem 1.5rem 17.5rem 3rem;
                     background: linear-gradient(160deg, #1E44A8 0%, #153488 55%, #0C205C 100%);
                     color: #FFFFFF;
                     display: flex;
@@ -1839,6 +1839,38 @@
                     max-width: 1280px;
                     margin: 0 auto;
                     padding: 0 1.5rem;
+                }
+
+                .bijp-about-strip-head {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 1rem;
+                    margin-bottom: 0.9rem;
+                }
+
+                .bijp-about-strip-title {
+                    font-size: 0.98rem;
+                    font-weight: 700;
+                    color: #FFFFFF;
+                    margin: 0;
+                    letter-spacing: -0.01em;
+                }
+
+                .bijp-about-strip-all {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.35rem;
+                    font-size: 0.84rem;
+                    font-weight: 600;
+                    color: #93C5FD;
+                    text-decoration: none;
+                    transition: color 0.2s ease, transform 0.2s ease;
+                }
+
+                .bijp-about-strip-all:hover {
+                    color: #FFFFFF;
+                    transform: translateX(3px);
                 }
 
                 .bijp-about-strip-shell {
@@ -2007,6 +2039,10 @@
                         padding: 0 0 2.25rem 1.25rem;
                     }
 
+                    .bijp-about-strip-head {
+                        padding-right: 1.25rem;
+                    }
+
                     .bijp-about-strip {
                         gap: 0.85rem;
                         padding-right: 1.25rem;
@@ -2089,6 +2125,12 @@
 
             @if($aboutProducts->count() > 0)
                 <div class="bijp-about-strip-wrap" data-aos="fade-up">
+                    <div class="bijp-about-strip-head">
+                        <h3 class="bijp-about-strip-title">Produk Kami</h3>
+                        <a href="{{ route('products') }}" class="bijp-about-strip-all">
+                            Lihat Semua &rarr;
+                        </a>
+                    </div>
                     <div class="bijp-about-strip-shell">
                         <button type="button" class="bijp-about-nav bijp-about-prev" id="bijpAboutPrev"
                             aria-label="Produk Sebelumnya">
