@@ -1975,6 +1975,8 @@
 
                     .bijp-about-strip-wrap {
                         position: static;
+                        min-width: 0;
+                        width: 100%;
                         padding: 0 1.5rem 2.5rem;
                         background: #0C205C;
                     }
@@ -2002,30 +2004,33 @@
                     }
 
                     .bijp-about-strip-wrap {
-                        padding: 0 1.25rem 2.25rem;
+                        padding: 0 0 2.25rem 1.25rem;
                     }
 
                     .bijp-about-strip {
-                        gap: 0.75rem;
+                        gap: 0.85rem;
+                        padding-right: 1.25rem;
                     }
 
                     .bijp-about-prod-box {
-                        flex: 0 0 64%;
-                        max-width: 64%;
+                        flex: 0 0 66vw;
+                        width: 66vw;
+                        height: 66vw;
+                        max-width: 66vw;
                         aspect-ratio: 1 / 1;
                     }
 
                     .bijp-about-nav {
-                        width: 32px;
-                        height: 32px;
+                        width: 34px;
+                        height: 34px;
                     }
 
                     .bijp-about-prev {
-                        left: -6px;
+                        left: -4px;
                     }
 
                     .bijp-about-next {
-                        right: -6px;
+                        right: 10px;
                     }
                 }
             </style>
