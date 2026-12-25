@@ -865,11 +865,12 @@ HTML MARKUP - INDUSTRIAL FOOTER
             margin-bottom: 0;
         }
         .bijp-footer-right-block a {
-            color: #93C5FD;
-            text-decoration: underline;
+            color: #60A5FA;
+            text-decoration: none;
         }
         .bijp-footer-right-block a:hover {
-            color: #FFFFFF;
+            color: #93C5FD;
+            text-decoration: none;
         }
         .bijp-footer-socials-dark {
             display: flex;
