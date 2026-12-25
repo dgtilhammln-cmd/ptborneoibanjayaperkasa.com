@@ -946,31 +946,37 @@ HTML MARKUP - INDUSTRIAL FOOTER
                 padding: 3.5rem 1.25rem 0;
             }
             .bijp-footer-manifesto {
-                margin-bottom: 2.5rem;
+                margin-bottom: 2.25rem;
                 font-size: 1.2rem;
+                text-align: left;
             }
             .bijp-footer-3col {
                 grid-template-columns: 1fr;
-                text-align: center;
+                text-align: left;
+                justify-items: start;
                 gap: 2rem;
                 padding-bottom: 2.75rem;
             }
             .bijp-footer-left-col,
             .bijp-footer-right-col {
                 max-width: 100%;
-                margin: 0 auto;
-                text-align: center;
+                margin: 0;
+                text-align: left;
+            }
+            .bijp-footer-center-col {
+                justify-content: flex-start;
             }
             .bijp-footer-nav-inline,
             .bijp-footer-socials-dark {
-                justify-content: center;
+                justify-content: flex-start;
             }
             .bijp-footer-bottom-dark {
                 flex-direction: column;
-                text-align: center;
+                align-items: flex-start;
+                text-align: left;
             }
             .bijp-footer-legal-dark {
-                justify-content: center;
+                justify-content: flex-start;
             }
         }
     </style>
@@ -978,7 +984,7 @@ HTML MARKUP - INDUSTRIAL FOOTER
     <div class="bijp-footer-glow-wrap">
         <div class="bijp-footer-inner">
             <h2 class="bijp-footer-manifesto">
-                {{ $companyName }} - Sejak 2007.
+                {{ $companyName }}.
             </h2>
 
             <div class="bijp-footer-3col">
@@ -1040,9 +1046,9 @@ HTML MARKUP - INDUSTRIAL FOOTER
 
             <div class="bijp-footer-bottom-dark">
                 <div>
-                    {{ $footerCopyright }}
+                    &copy; {{ date('Y') }} {{ $companyName }}. All rights reserved.
                     <span style="margin-left:6px;">
-                        | <a href="https://hvm-digital.id/layanan/jasa-website/jasa-pembuatan-website-surabaya" target="_blank" rel="noopener">HVM Digital</a>
+                        | Developed by <a href="https://hvm-digital.id/layanan/jasa-website/jasa-pembuatan-website-surabaya" target="_blank" rel="noopener">HVM Digital</a>
                     </span>
                 </div>
                 <div class="bijp-footer-legal-dark">
