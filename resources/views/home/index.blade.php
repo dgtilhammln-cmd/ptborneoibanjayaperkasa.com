@@ -2163,7 +2163,7 @@
             ? $dbLogoClients
             : collect(\Database\Seeders\ClientSeeder::clientData())->map(fn($c) => [
                 'src' => asset('images/clients/' . $c['slug'] . '.png'),
-                'alt' => 'Logo ' . $c['name'] . ' customer ' . ($companyName ?? 'Panca Jaya Equipment'),
+                'alt' => 'Logo ' . $c['name'] . ' customer ' . ($companyName ?? 'PT Borneo Iban Jaya Perkasa'),
                 'name' => $c['name'],
             ]);
     @endphp

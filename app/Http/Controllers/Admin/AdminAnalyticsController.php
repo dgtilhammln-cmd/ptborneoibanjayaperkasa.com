@@ -51,7 +51,7 @@ class AdminAnalyticsController extends Controller
         $geojson = \Illuminate\Support\Facades\Cache::remember($cacheKey, now()->addDays(30), function () use ($searchQuery) {
             try {
                 $res = \Illuminate\Support\Facades\Http::timeout(8)
-                    ->withHeaders(['User-Agent' => 'PancaJayaEquipmentAdmin/1.0'])
+                    ->withHeaders(['User-Agent' => 'PTBorneoIbanJayaPerkasaAdmin/1.0'])
                     ->get('https://nominatim.openstreetmap.org/search', [
                         'q'               => $searchQuery,
                         'format'          => 'geojson',
@@ -452,7 +452,7 @@ class AdminAnalyticsController extends Controller
         $days    = max(1, min(180, (int) $request->query('days', 14)));
         $device  = (string) $request->query('device', 'all');
         $summary = $this->buildUxSummary($days, $device);
-        $company = \App\Models\Setting::get('company_name', 'Panca Jaya Equipment');
+        $company = \App\Models\Setting::get('company_name', 'PT Borneo Iban Jaya Perkasa');
 
         $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('admin.exports.ux_journey_pdf', [
             'summary' => $summary,

@@ -38,7 +38,7 @@ class McpController extends Controller
         }
 
         return response()->json([
-            'name'     => 'Panca Jaya Equipment MCP Server',
+            'name'     => 'PT Borneo Iban Jaya Perkasa MCP Server',
             'protocol' => 'MCP JSON-RPC 2.0 (Streamable HTTP)',
             'auth'     => 'OAuth 2.0 PKCE + Bearer Token',
             'status'   => Setting::get('mcp_enabled', '0') === '1' ? 'online' : 'disabled',
@@ -425,7 +425,7 @@ class McpController extends Controller
                 $this->requireAccess($token, $user, 'write', 'clients');
                 return Client::create([
                     'name'      => $args['name'],
-                    'alt_text'  => $args['alt_text'] ?? ($args['name'] . ' customer Panca Jaya Equipment'),
+                    'alt_text'  => $args['alt_text'] ?? ($args['name'] . ' customer PT Borneo Iban Jaya Perkasa'),
                     'city'      => $args['city'] ?? null,
                     'industry'  => $args['industry'] ?? null,
                     'order'     => $args['order'] ?? 0,

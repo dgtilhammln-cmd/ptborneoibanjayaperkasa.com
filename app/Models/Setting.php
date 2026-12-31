@@ -34,7 +34,7 @@ class Setting extends Model
         if (!empty(trim($appName))) {
             return trim($appName);
         }
-        return trim(static::get('company_name', config('app.name', 'PT. Mardika Sarana Engineering')));
+        return trim(static::get('company_name', config('app.name', 'PT Borneo Iban Jaya Perkasa')));
     }
 
     /**
@@ -50,7 +50,7 @@ class Setting extends Model
         if (!empty(trim($appUrl)) && str_starts_with($appUrl, 'http')) {
             return rtrim(trim($appUrl), '/');
         }
-        return 'https://pancajayaequipment.hvmdigital.id';
+        return 'https://ptborneoibanjayaperkasa.com';
     }
 
     /**

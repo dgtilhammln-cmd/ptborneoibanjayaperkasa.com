@@ -8,7 +8,7 @@ use App\Models\HeroSlide;
 class HeroSlideSeeder extends Seeder
 {
     /**
-     * Seed 3 Hero Slides untuk homepage Panca Jaya Equipment (PJE).
+     * Seed 3 Hero Slides untuk homepage PT Borneo Iban Jaya Perkasa.
      * Upload gambar via: Admin -> Page Management -> Tab "Hero Section" -> Edit slide.
      */
     public function run(): void

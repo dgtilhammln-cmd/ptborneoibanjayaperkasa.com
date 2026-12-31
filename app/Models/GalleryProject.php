@@ -53,7 +53,7 @@ class GalleryProject extends Model
 
     public function getImageUrlAttribute(): string
     {
-        return $this->image ? asset('storage/'.$this->image) : (\App\Models\Setting::get('logo') ? asset('storage/'.\App\Models\Setting::get('logo')) : asset('images/og-default.jpg'));
+        return $this->image ? asset('storage/'.$this->image) : (\App\Models\Setting::get('logo') ? asset('storage/'.\App\Models\Setting::get('logo')) : asset('images/hero/hero-banner-ptbijp.webp'));
     }
     public function getOgImageUrlAttribute(): string
     {
@@ -61,7 +61,7 @@ class GalleryProject extends Model
     }
     public function getAutoAltAttribute(): string
     {
-        $comp = \App\Models\Setting::get('company_name', 'PT. Mardika Sarana Engineering');
+        $comp = \App\Models\Setting::get('company_name', 'PT Borneo Iban Jaya Perkasa');
         if (!empty($this->attributes['alt_text'] ?? null)) {
             $alt = $this->attributes['alt_text'];
             if (str_contains(strtolower($alt), strtolower($comp))) {

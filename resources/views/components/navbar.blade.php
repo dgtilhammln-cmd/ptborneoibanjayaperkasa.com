@@ -28,21 +28,21 @@
         [
             'key' => 'instagram',
             'show' => (\App\Models\Setting::get('social_show_instagram', '1')) === '1',
-            'url' => \App\Models\Setting::get('social_instagram') ?: (\App\Models\Setting::get('instagram') ?: \App\Models\Setting::get('footer_social_ig', 'https://instagram.com/pje_sby')),
+            'url' => \App\Models\Setting::get('social_instagram') ?: (\App\Models\Setting::get('instagram') ?: \App\Models\Setting::get('footer_social_ig', '')),
             'type' => 'instagram',
             'title' => 'Instagram',
         ],
         [
             'key' => 'tiktok',
             'show' => (\App\Models\Setting::get('social_show_tiktok', '1')) === '1',
-            'url' => \App\Models\Setting::get('social_tiktok') ?: (\App\Models\Setting::get('tiktok') ?: \App\Models\Setting::get('footer_social_tiktok', 'https://tiktok.com/@pancajayaequipment')),
+            'url' => \App\Models\Setting::get('social_tiktok') ?: (\App\Models\Setting::get('tiktok') ?: \App\Models\Setting::get('footer_social_tiktok', '')),
             'type' => 'tiktok',
             'title' => 'TikTok',
         ],
         [
             'key' => 'facebook',
             'show' => (\App\Models\Setting::get('social_show_facebook', '1')) === '1',
-            'url' => \App\Models\Setting::get('social_facebook') ?: (\App\Models\Setting::get('facebook') ?: \App\Models\Setting::get('footer_social_fb', 'https://www.facebook.com/profile.php?id=100065040881949')),
+            'url' => \App\Models\Setting::get('social_facebook') ?: (\App\Models\Setting::get('facebook') ?: \App\Models\Setting::get('footer_social_fb', '')),
             'type' => 'facebook',
             'title' => 'Facebook',
         ],
@@ -1113,12 +1113,12 @@
                                     <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" fill="rgba(0,132,255,0.24)" stroke="#0084FF" stroke-width="1.8"/>
                                 </svg>
                             </div>
-                            <span class="pje-val-label">Katalog Lengkap PJE</span>
+                            <span class="pje-val-label">Katalog Lengkap BIJP</span>
                         </a>
                     </div>
                     <div style="padding:0.85rem 1.5rem 1.1rem;display:flex;align-items:center;justify-content:center;gap:0.5rem;flex-wrap:wrap;">
                         <span style="font-size:0.75rem;font-weight:700;color:#64748B;margin-right:0.25rem;">Pencarian Populer:</span>
-                        @foreach(['alat kuras oli matic', 'lift 2 tiang', 'mesin buka ban', 'mesin tes bospom', 'spooring 3d'] as $chipKw)
+                        @foreach(['jasa laser cutting', 'jasa plong logam', 'jasa swaging pipa', 'seal spacer', 'bracket tv'] as $chipKw)
                             <button type="button" class="pje-search-chip" onclick="window.quickPjeSearch('{{ $chipKw }}')">{{ $chipKw }}</button>
                         @endforeach
                     </div>
@@ -2080,7 +2080,7 @@
             <div class="pje-search-card" onclick="event.stopPropagation()">
                 <form action="{{ route('products') }}" method="GET" class="pje-search-top">
                     <input type="text" id="pjeSearchInput" name="q" autocomplete="off"
-                        placeholder="Cari two post lift, spooring 3D, tyre changer, heshbon..."
+                        placeholder="Cari jasa laser cutting, plong, swaging pipa, seal spacer, bracket..."
                         class="pje-search-input">
                     <button type="submit" class="pje-search-go" aria-label="Cari Produk">
                         <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
