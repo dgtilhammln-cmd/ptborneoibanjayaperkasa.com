@@ -127,7 +127,14 @@ class Service extends Model
             }
             return asset('storage/' . ltrim((string) $this->image, '/'));
         }
-        return asset('images/brand-default.svg');
+        $logo = \App\Models\Setting::get('logo');
+        if (!empty($logo) && file_exists(public_path('storage/' . ltrim((string) $logo, '/')))) {
+            return asset('storage/' . ltrim((string) $logo, '/'));
+        }
+        if (file_exists(public_path('images/logo-ptbijp.png'))) {
+            return asset('images/logo-ptbijp.png');
+        }
+        return asset('favicon.png');
     }
     public function getAltTextAttribute($v): string
     {
