@@ -277,8 +277,10 @@ class ServiceController extends Controller
 
         $rawMetaTitle = $cleanMeta($service->meta_title ?? '');
         $serviceTitle = $rawMetaTitle !== ''
-            ? $rawMetaTitle
-            : ('Produsen & Distributor ' . $cleanMeta($service->name) . ' | ' . $comp);
+            ? ($service->isJasa() ? trim(preg_replace('/^Produsen\s*&\s*Distributor\s+/i', '', $rawMetaTitle)) : $rawMetaTitle)
+            : ($service->isJasa()
+                ? ($cleanMeta($service->name) . ' | ' . $comp)
+                : ('Produsen & Distributor ' . $cleanMeta($service->name) . ' | ' . $comp));
 
         $rawMetaDesc = $cleanMeta($service->meta_desc ?? '');
         if ($rawMetaDesc === '') {
@@ -292,13 +294,17 @@ class ServiceController extends Controller
         }
         $serviceDesc = $rawMetaDesc;
 
+        $canonicalUrl = $service->isJasa()
+            ? route('services.show', $slug)
+            : route('products.show', $slug);
+
         $seo = [
             'title'       => $serviceTitle,
             'description' => $serviceDesc,
             'keywords'    => $service->meta_keywords ?? ($cleanMeta($service->name) . ', ' . ($service->category->name ?? 'komponen logam') . ', ' . $comp),
             'og_image'    => $productOgImage,
             'og_type'     => 'product',
-            'canonical'   => route('products.show', $slug),
+            'canonical'   => $canonicalUrl,
         ];
 
         // Clean text helper to decode &amp; -> & and trim

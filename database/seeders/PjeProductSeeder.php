@@ -321,7 +321,7 @@ class PjeProductSeeder extends Seeder
                     'show_in_catalog'     => empty($item['archived']),
                     'rating'              => 5.0,
                     'sold_count'          => (string) (1100 + ($order * 40)),
-                    'meta_title'          => Str::limit("Produsen & Distributor {$name} | PT Borneo Iban Jaya Perkasa", 250, ''),
+                    'meta_title'          => Str::limit("{$name} | PT Borneo Iban Jaya Perkasa", 250, ''),
                     'meta_desc'           => Str::limit("{$name} presisi oleh PT Borneo Iban Jaya Perkasa. Melayani Surabaya, Sidoarjo, Jawa Timur & seluruh Indonesia.", 155),
                     'meta_keywords'       => Str::limit("{$name}, {$item['aliases']}, fabrikasi logam surabaya sidoarjo jawa timur, seluruh indonesia, pt borneo iban jaya perkasa", 250, ''),
                     'search_aliases'      => $item['aliases'],
