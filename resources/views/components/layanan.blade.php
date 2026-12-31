@@ -1,31 +1,25 @@
 @php
-    $jasaSlugs = ['jasa-potong-logam', 'jasa-plong-logam', 'jasa-tekuk-logam', 'jasa-swaging-pipa'];
+    $jasaSlugs = ['jasa-potong-logam', 'jasa-plong-logam', 'jasa-swaging-pipa'];
     $dbJasa = \App\Models\ServiceCategory::whereIn('slug', $jasaSlugs)->get()->keyBy('slug');
 
     $jasaDefaults = [
         [
             'slug' => 'jasa-potong-logam',
-            'title' => "Jasa Potong\nMaterial Logam",
+            'title' => "Jasa Laser\nCutting",
             'img' => 'images/services/jasa-potong.webp',
-            'desc' => 'Pemotongan plat dan material logam secara presisi sesuai ukuran, gambar kerja, dan spesifikasi kontrak industri.',
+            'desc' => 'Jasa laser cutting plat, besi, dan material logam presisi tinggi sesuai gambar kerja. Melayani Surabaya, Sidoarjo, Jawa Timur & seluruh Indonesia.',
         ],
         [
             'slug' => 'jasa-plong-logam',
             'title' => "Jasa Plong\n(Punching Logam)",
             'img' => 'images/services/jasa-plong.webp',
-            'desc' => 'Pelubangan plat dan komponen logam dengan tingkat akurasi konsisten untuk produksi massal maupun pesanan custom.',
-        ],
-        [
-            'slug' => 'jasa-tekuk-logam',
-            'title' => "Jasa Tekuk\n(Bending Presisi)",
-            'img' => 'images/services/jasa-tekuk.webp',
-            'desc' => 'Pembentukan sudut dan lipatan plat logam yang rapi dan presisi untuk bracket, part pagar, dan komponen manufaktur.',
+            'desc' => 'Pelubangan plat dan komponen logam dengan tingkat akurasi konsisten untuk produksi massal maupun pesanan custom di seluruh Indonesia.',
         ],
         [
             'slug' => 'jasa-swaging-pipa',
             'title' => "Jasa Swaging &\nTiruskan Pipa",
             'img' => 'images/services/jasa-swaging.webp',
-            'desc' => 'Pembentukan dan penirusan diameter ujung pipa secara presisi untuk kebutuhan sambungan pipa industri dan konstruksi.',
+            'desc' => 'Pembentukan dan penirusan diameter ujung pipa secara presisi untuk kebutuhan sambungan pipa industri dan konstruksi di seluruh Indonesia.',
         ],
     ];
 
@@ -95,8 +89,8 @@
             position: relative;
             z-index: 2;
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 1rem;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.25rem;
         }
 
         .bijp-layanan-card {

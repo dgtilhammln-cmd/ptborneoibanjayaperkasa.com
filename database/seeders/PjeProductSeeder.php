@@ -155,33 +155,34 @@ class PjeProductSeeder extends Seeder
         // ── Child Categories: JASA ──────────────────────────────────
         $jasaCats = [
             [
-                'name'        => 'Jasa Potong Material Logam',
+                'name'        => 'Jasa Laser Cutting',
                 'slug'        => 'jasa-potong-logam',
                 'image'       => 'images/services/jasa-potong.webp',
-                'description' => 'Jasa potong plat, besi, dan material logam secara presisi sesuai ukuran gambar kerja dan kontrak industri. Berbasis di Waru, Sidoarjo, melayani klien di seluruh Indonesia.',
-                'keywords'    => 'jasa potong logam, jasa potong plat besi, pemotongan logam sidoarjo, seluruh indonesia',
+                'description' => 'Jasa laser cutting dan pemotongan plat, besi, serta material logam presisi tinggi sesuai gambar kerja & kontrak industri. Melayani Surabaya, Sidoarjo, Jawa Timur & seluruh Indonesia.',
+                'keywords'    => 'jasa laser cutting, jasa potong logam, jasa potong plat besi, laser cutting surabaya sidoarjo jawa timur, seluruh indonesia',
                 'items'       => [
-                    ['name' => 'Jasa Potong Plat & Material Logam', 'image' => 'images/services/jasa-potong.webp', 'short' => 'Layanan pemotongan plat dan material logam presisi sesuai ukuran kontrak maupun custom. Melayani seluruh Indonesia.', 'aliases' => 'jasa potong, potong plat, potong besi presisi'],
+                    ['name' => 'Jasa Laser Cutting Plat & Material Logam', 'image' => 'images/services/jasa-potong.webp', 'short' => 'Layanan jasa laser cutting plat dan material logam presisi sesuai ukuran kontrak maupun custom. Melayani Surabaya, Sidoarjo, Jawa Timur & seluruh Indonesia.', 'aliases' => 'jasa laser cutting, laser cutting plat, jasa potong plat, potong besi presisi'],
                 ],
             ],
             [
                 'name'        => 'Jasa Plong (Punching Logam)',
                 'slug'        => 'jasa-plong-logam',
                 'image'       => 'images/services/jasa-plong.webp',
-                'description' => 'Jasa plong atau pelubangan plat dan komponen logam secara akurat dan konsisten. Berlokasi di Waru, Sidoarjo, siap melayani kebutuhan manufaktur di seluruh Indonesia.',
-                'keywords'    => 'jasa plong logam, jasa punching plat, pelubangan besi sidoarjo, seluruh indonesia',
+                'description' => 'Jasa plong atau pelubangan plat dan komponen logam secara akurat dan konsisten. Melayani Surabaya, Sidoarjo, Jawa Timur & seluruh Indonesia.',
+                'keywords'    => 'jasa plong logam, jasa punching plat, pelubangan besi surabaya sidoarjo jawa timur, seluruh indonesia',
                 'items'       => [
-                    ['name' => 'Jasa Plong / Punching Komponen Logam', 'image' => 'images/services/jasa-plong.webp', 'short' => 'Layanan pelubangan (punching) plat dan komponen logam presisi untuk skala industri maupun custom di seluruh Indonesia.', 'aliases' => 'jasa plong, punching logam, jasa lubangi plat'],
+                    ['name' => 'Jasa Plong / Punching Komponen Logam', 'image' => 'images/services/jasa-plong.webp', 'short' => 'Layanan pelubangan (punching) plat dan komponen logam presisi untuk skala industri maupun custom di Surabaya, Sidoarjo, Jawa Timur & seluruh Indonesia.', 'aliases' => 'jasa plong, punching logam, jasa lubangi plat'],
                 ],
             ],
             [
                 'name'        => 'Jasa Tekuk (Bending Presisi)',
                 'slug'        => 'jasa-tekuk-logam',
                 'image'       => 'images/services/jasa-tekuk.webp',
-                'description' => 'Jasa tekuk (bending) plat dan besi dengan sudut presisi untuk kebutuhan bracket, part pagar, komponen otomotif, dan industri. Melayani seluruh Indonesia.',
+                'archived'    => true,
+                'description' => 'Jasa tekuk (bending) plat dan besi dengan sudut presisi untuk kebutuhan bracket, part pagar, komponen otomotif, dan industri. Melayani Surabaya, Sidoarjo, Jawa Timur & seluruh Indonesia.',
                 'keywords'    => 'jasa tekuk logam, jasa bending plat, tekuk besi sidoarjo, seluruh indonesia',
                 'items'       => [
-                    ['name' => 'Jasa Tekuk / Bending Plat & Besi', 'image' => 'images/services/jasa-tekuk.webp', 'short' => 'Layanan tekuk (bending) plat dan material logam presisi untuk bracket, pagar, dan komponen industri seluruh Indonesia.', 'aliases' => 'jasa tekuk, jasa bending, tekuk plat presisi'],
+                    ['name' => 'Jasa Tekuk / Bending Plat & Besi', 'image' => 'images/services/jasa-tekuk.webp', 'archived' => true, 'short' => 'Layanan tekuk (bending) plat dan material logam presisi untuk bracket, pagar, dan komponen industri seluruh Indonesia.', 'aliases' => 'jasa tekuk, jasa bending, tekuk plat presisi'],
                 ],
             ],
             [
@@ -250,7 +251,7 @@ class PjeProductSeeder extends Seeder
                     'rating'              => 5.0,
                     'sold_count'          => (string) (1200 + ($order * 45)),
                     'meta_title'          => Str::limit("Produsen & Distributor {$name} | PT Borneo Iban Jaya Perkasa", 250, ''),
-                    'meta_desc'           => Str::limit("{$name} berkualitas dari PT Borneo Iban Jaya Perkasa Sidoarjo. Melayani pembelian grosir & satuan, siap kirim ke seluruh Indonesia.", 155),
+                    'meta_desc'           => Str::limit("{$name} berkualitas dari PT Borneo Iban Jaya Perkasa. Melayani grosir & satuan untuk Surabaya, Sidoarjo, Jawa Timur & seluruh Indonesia.", 155),
                     'meta_keywords'       => Str::limit("{$name}, {$item['aliases']}, grosir {$name}, satuan {$name}, pt borneo iban jaya perkasa, sidoarjo, seluruh indonesia", 250, ''),
                     'search_aliases'      => $item['aliases'],
                     'specifications'      => [
@@ -316,19 +317,19 @@ class PjeProductSeeder extends Seeder
                     'description'         => $desc,
                     'image'               => $item['image'] ?? null,
                     'order'               => $order++,
-                    'is_active'           => true,
-                    'show_in_catalog'     => true,
+                    'is_active'           => empty($item['archived']),
+                    'show_in_catalog'     => empty($item['archived']),
                     'rating'              => 5.0,
                     'sold_count'          => (string) (1100 + ($order * 40)),
                     'meta_title'          => Str::limit("Produsen & Distributor {$name} | PT Borneo Iban Jaya Perkasa", 250, ''),
-                    'meta_desc'           => Str::limit("{$name} presisi oleh PT Borneo Iban Jaya Perkasa Waru Sidoarjo. Melayani kontrak industri & custom untuk seluruh Indonesia.", 155),
-                    'meta_keywords'       => Str::limit("{$name}, {$item['aliases']}, fabrikasi logam sidoarjo, seluruh indonesia, pt borneo iban jaya perkasa", 250, ''),
+                    'meta_desc'           => Str::limit("{$name} presisi oleh PT Borneo Iban Jaya Perkasa. Melayani Surabaya, Sidoarjo, Jawa Timur & seluruh Indonesia.", 155),
+                    'meta_keywords'       => Str::limit("{$name}, {$item['aliases']}, fabrikasi logam surabaya sidoarjo jawa timur, seluruh indonesia, pt borneo iban jaya perkasa", 250, ''),
                     'search_aliases'      => $item['aliases'],
                     'specifications'      => [
                         ['key' => 'Penyedia Jasa',   'value' => 'PT Borneo Iban Jaya Perkasa'],
                         ['key' => 'Skala Layanan',   'value' => 'Kontrak Industri & Custom'],
-                        ['key' => 'Area Layanan',    'value' => 'Seluruh Indonesia'],
-                        ['key' => 'Lokasi Workshop', 'value' => 'Jim Ngingas Selatan RT 2 RW 1 No. 29, Waru, Sidoarjo'],
+                        ['key' => 'Area Layanan',    'value' => 'Surabaya, Sidoarjo, Jawa Timur & Seluruh Indonesia'],
+                        ['key' => 'Lokasi Workshop', 'value' => 'Waru, Sidoarjo, Jawa Timur'],
                         ['key' => 'Legalitas Resmi', 'value' => 'NIB 9120206942602'],
                     ],
                     'faqs' => [
@@ -337,8 +338,8 @@ class PjeProductSeeder extends Seeder
                             'answer'   => "Ya, kami mengerjakan {$name} sesuai spesifikasi ukuran, gambar kerja, maupun surat kontrak dengan tingkat presisi tinggi.",
                         ],
                         [
-                            'question' => "Di mana lokasi workshop {$name} dan apakah melayani luar kota?",
-                            'answer'   => "Workshop kami berada di Jim Ngingas Selatan RT 2 RW 1 Nomor 29, Waru, Sidoarjo, Jawa Timur, dan melayani pengerjaan serta pengiriman hasil fabrikasi ke seluruh Indonesia.",
+                            'question' => "Di mana area layanan {$name}?",
+                            'answer'   => "Berbasis di Waru, Sidoarjo, Jawa Timur, kami melayani Surabaya, Sidoarjo, Jawa Timur, hingga pengiriman ke seluruh Indonesia.",
                         ],
                     ],
                 ], array_flip($serviceCols));

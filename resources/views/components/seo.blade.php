@@ -156,7 +156,7 @@
 
     $rawDesc          = $cleanText($seoData['description'] ?? '');
     if (empty($rawDesc)) {
-        $rawDesc = $companyName . ' - Produsen & distributor komponen logam, perkakas, part otomotif, serta jasa potong, plong, tekuk, dan swaging pipa di Sidoarjo, melayani grosir, satuan & kontrak ke seluruh Indonesia.';
+        $rawDesc = $companyName . ' - Produsen & distributor komponen logam, perkakas, part otomotif, serta jasa laser cutting, plong & swaging pipa di Surabaya, Sidoarjo, Jawa Timur, melayani grosir, satuan & kontrak ke seluruh Indonesia.';
     }
     $siteDescription  = $rawDesc;
 

@@ -234,7 +234,7 @@
             <div class="pje-hist-head">
                 <div class="pje-hist-title-row">
                     <h2 class="pje-hist-title">Company History</h2>
-                    <span class="pje-hist-tag">PJE Group</span>
+                    <span class="pje-hist-tag">BIJP Group</span>
                 </div>
                 <p class="pje-hist-sub">
                     Lebih dari 20 tahun bertumbuh sebagai partner peralatan bengkel terpercaya di Indonesia.

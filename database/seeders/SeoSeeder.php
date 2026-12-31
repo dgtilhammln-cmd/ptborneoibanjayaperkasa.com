@@ -22,33 +22,33 @@ class SeoSeeder extends Seeder
         $seo = [
             'home' => [
                 'title'    => $companyName . ' | Produsen Komponen Logam & Jasa Fabrikasi Indonesia',
-                'desc'     => 'Produsen & distributor komponen logam, alat teknik, part otomotif, serta jasa potong, plong, tekuk, dan swaging pipa sejak 2007 di Waru, Sidoarjo. Melayani grosir, satuan & kontrak ke seluruh Indonesia.',
-                'keywords' => 'pt borneo iban jaya perkasa, produsen komponen logam sidoarjo, jasa potong plat logam, jasa plong punching, jasa tekuk bending, jasa swaging pipa, seal spacer, long screw, bracket tv, grosir alat teknik',
+                'desc'     => 'Produsen & distributor komponen logam, alat teknik, part otomotif, serta jasa laser cutting, plong & swaging pipa di Surabaya, Sidoarjo, Jawa Timur, melayani grosir, satuan & kontrak ke seluruh Indonesia.',
+                'keywords' => 'pt borneo iban jaya perkasa, produsen komponen logam surabaya sidoarjo jawa timur, jasa laser cutting, jasa plong punching, jasa swaging pipa, seal spacer, long screw, bracket tv, grosir alat teknik',
             ],
             'about' => [
                 'title'    => 'Tentang ' . $companyName . ' | Manufaktur & Fabrikasi Logam Sejak 2007',
-                'desc'     => 'Profil PT Borneo Iban Jaya Perkasa (berdiri sejak 2007 dari UD. Borneo Putra, resmi PT pada 2019). Mitra kontraktor industri, perdagangan grosir/satuan, dan fabrikasi logam resmi di Sidoarjo.',
-                'keywords' => 'tentang pt borneo iban jaya perkasa, ud borneo putra, pabrik komponen logam sidoarjo, kontraktor industri waru sidoarjo',
+                'desc'     => 'Profil PT Borneo Iban Jaya Perkasa (berdiri sejak 2007 dari UD. Borneo Putra, resmi PT pada 2019). Mitra kontraktor industri & fabrikasi logam di Surabaya, Sidoarjo, Jawa Timur & seluruh Indonesia.',
+                'keywords' => 'tentang pt borneo iban jaya perkasa, ud borneo putra, pabrik komponen logam surabaya sidoarjo jawa timur',
             ],
             'services' => [
                 'title'    => 'Katalog Produk & Jasa Fabrikasi Logam | ' . $companyName,
-                'desc'     => 'Katalog lengkap produk manufaktur logam (Seal Spacer, Long Screw, Bracket TV/AC, Engsel, Perkakas, Part Otomotif & Sound System) serta jasa potong, plong, tekuk & swaging pipa seluruh Indonesia.',
-                'keywords' => 'katalog komponen logam, jual seal spacer, jual long screw, jasa potong logam surabaya sidoarjo, jasa tekuk plat, grosir komponen logam',
+                'desc'     => 'Katalog lengkap produk logam (Seal Spacer, Long Screw, Bracket TV/AC, Engsel, Perkakas, Part Otomotif & Audio) serta jasa laser cutting, plong & swaging pipa di Surabaya, Sidoarjo, Jawa Timur & seluruh Indonesia.',
+                'keywords' => 'katalog komponen logam, jual seal spacer, jual long screw, jasa laser cutting surabaya sidoarjo jawa timur, grosir komponen logam seluruh indonesia',
             ],
             'gallery' => [
                 'title'    => 'Galeri Produksi & Fabrikasi | ' . $companyName,
-                'desc'     => 'Dokumentasi hasil produksi komponen logam, pesanan custom, serta pengerjaan jasa potong, plong, tekuk, dan swaging pipa oleh PT Borneo Iban Jaya Perkasa.',
-                'keywords' => 'galeri fabrikasi logam, dokumentasi produksi komponen logam, hasil swaging pipa',
+                'desc'     => 'Dokumentasi hasil produksi komponen logam, pesanan custom, serta jasa laser cutting, plong, dan swaging pipa untuk Surabaya, Sidoarjo, Jawa Timur & seluruh Indonesia.',
+                'keywords' => 'galeri fabrikasi logam, dokumentasi produksi komponen logam surabaya sidoarjo jawa timur',
             ],
             'articles' => [
                 'title'    => 'Artikel & Insight Manufaktur Logam | ' . $companyName,
-                'desc'     => 'Artikel dan panduan seputar fabrikasi logam presisi, pengadaan kontrak industri, pemilihan komponen besi & perkakas, serta solusi custom dari PT Borneo Iban Jaya Perkasa.',
-                'keywords' => 'artikel fabrikasi logam, panduan kontrak industri, tips komponen logam, jasa swaging tekuk potong plat',
+                'desc'     => 'Artikel dan panduan fabrikasi logam presisi, kontrak industri, komponen besi & perkakas untuk area Surabaya, Sidoarjo, Jawa Timur, dan seluruh Indonesia.',
+                'keywords' => 'artikel fabrikasi logam, panduan kontrak industri, jasa laser cutting swaging surabaya sidoarjo jawa timur',
             ],
             'contact' => [
                 'title'    => 'Hubungi Kami - Konsultasi & Penawaran | ' . $companyName,
-                'desc'     => 'Hubungi PT Borneo Iban Jaya Perkasa di Jl. Ngingas Selatan No.31, Waru, Sidoarjo atau via WhatsApp 0812-5989-6884 untuk penawaran grosir, satuan, kontrak industri & jasa fabrikasi.',
-                'keywords' => 'kontak pt borneo iban jaya perkasa, alamat pabrik ngingas waru sidoarjo, whatsapp 081259896884',
+                'desc'     => 'Hubungi PT Borneo Iban Jaya Perkasa untuk penawaran grosir, satuan, kontrak industri & jasa fabrikasi logam di Surabaya, Sidoarjo, Jawa Timur & seluruh Indonesia.',
+                'keywords' => 'kontak pt borneo iban jaya perkasa, fabrikasi logam surabaya sidoarjo jawa timur, seluruh indonesia',
             ],
         ];
 
